@@ -104,7 +104,8 @@ These strategies directly serve the quality goals of testability, clean layering
 ```mermaid
 flowchart TB
     subgraph CoinApp["coin-app (single binary)"]
-        Routes["Crow Routes<br/>src/main.cpp<br/>/health · / · GET/POST /coins<br/>/coins/new · /api/references/search<br/>/partials/references/search"]
+        Main["Composition root<br/>src/main.cpp<br/>loads config once, constructs repo,<br/>registers routes — no logic"]
+        Web["Web layer<br/>src/web/coin_handlers.* · coin_form_parser.*<br/>handlers · form parsing · HTTP error mapping"]
         Config["Configuration<br/>src/config/app_config.hpp/.cpp<br/>EnvironmentLoader · AppConfigValues"]
         Repo["CoinRepository<br/>src/coins/coin_repository.hpp/.cpp<br/>ALL SQL lives here"]
         Domain["Domain types<br/>src/coins/coin.hpp<br/>struct Coin"]
@@ -113,11 +114,14 @@ flowchart TB
     DB[("PostgreSQL<br/>coin_references · coins<br/>storage_locations · tags")]
     Env["Process environment<br/>COINAPP_* variables"]
 
-    Routes -->|"uses"| Config
-    Routes -->|"calls"| Repo
+    Main -->|"wires"| Web
+    Main -->|"constructs once"| Config
+    Main -->|"constructs once"| Repo
+    Web -->|"calls"| Repo
+    Web -->|"parses form into"| Domain
     Repo -->|"returns"| Domain
     Repo -->|"libpqxx"| DB
-    Routes -->|"renders"| Tpl
+    Web -->|"renders"| Tpl
     Config -->|"reads"| Env
 ```
 
@@ -125,16 +129,18 @@ flowchart TB
 
 | Building Block | Location | Responsibility |
 |----------------|----------|----------------|
-| **Crow routes** | `src/main.cpp` | Thin HTTP layer: `GET /health`, `GET /`, `GET /coins` (list), `POST /coins` (create, PRG 303 — ADR-0011), `GET /coins/new` (form), `GET /api/references/search` (JSON), `GET /partials/references/search` (HTMX fragment). Translates repository error categories to HTTP (ADR-0012). Contains **no SQL and no pqxx includes**. |
+| **Composition root** | `src/main.cpp` | Loads configuration **once**, constructs one `CoinRepository`, registers the routes (`GET /health`, `GET /`, `GET /coins`, `POST /coins` (PRG 303 — ADR-0011), `GET /coins/new`, `GET /api/references/search`, `GET /partials/references/search`) as one-line delegations, serves the CSS file. Contains **no logic, no SQL, no pqxx includes** (ADR-0013). |
+| **Web handlers** | `src/web/coin_handlers.hpp/.cpp` | One function per route: `list_coins`, `create_coin`, `search_references_json`, `search_references_partial`. Shared helpers: `to_response` (repository error category → HTTP, ADR-0012), `coin_to_wvalue` / `match_to_wvalue` (domain → mustache/JSON context), `html_response` (charset-correct header). Handlers are free functions taking `const CoinRepository&` — testable without a running server (ADR-0013). |
+| **Form parser** | `src/web/coin_form_parser.hpp/.cpp` | `parse_new_coin_form(query_string) -> expected<NewCoinData, string>`: all form-field extraction, type parsing (`stoi`/`stod`/`stoll` guards), empty→`nullopt` normalization (ADR-0012). Pure function — unit-testable without HTTP. |
 | **Configuration** | `src/config/app_config.hpp/.cpp` | `config::EnvironmentLoader` reads `COINAPP_DB_HOST/PORT/NAME/USER/PASSWORD` and `COINAPP_PORT`; `AppConfigValues` supplies defaults (typed, with safe int parsing) and an `explicit operator std::string` producing the libpqxx connection string. |
 | **CoinRepository** | `src/coins/coin_repository.hpp/.cpp` | Encapsulates all persistence: `list_all()` (JOIN + COALESCE display query), `search_references()` (ILIKE type-ahead), `add_coin()` (single transaction: insert reference if new + insert collection item). Contract validation before DB access (`InvalidData`), real exceptions logged (`std::cerr`) and translated to error categories at the boundary (ADR-0012). |
-| **Domain types** | `src/coins/coin.hpp` | `struct Coin` (full collection-item view, optionals mirror schema nullability), `struct ReferenceMatch` (type-ahead result), `struct NewCoinData` (add-coin contract: existing `reference_id` or complete `ref_*` triple). |
+| **Domain types** | `src/coins/coin.hpp` | `struct Coin` (full collection-item view, optionals mirror schema nullability), `struct ReferenceMatch` (type-ahead result), `struct NewCoinData` (add-coin contract: existing `reference_id` or complete `ref_*` triple, plus optional `mint_mark`, `grade`, `storage_location_id` — absence binds SQL NULL). |
 | **Error type** | `src/coins/coin_repository.hpp` | `enum class CoinRepositoryError { ConnectionFailed, InvalidData, QueryFailed }`, returned via `std::expected` (ADR-0004/ADR-0012). |
 | **Templates** | `templates/` | `index.html` shell, `coin_form.html` (add-coin form, HTMX type-ahead), `partials/coin_list.html`, `partials/reference_options.html`; base path via `COINAPP_TEMPLATE_DIR` env override with compile-time fallback (ADR-0010). |
-| **Schema / migrations** | `src/database/migrations/01_init.sql` | DDL for `coin_references` (catalog: title, country, `primary_metal` ENUM Gold/Silver/Copper/Platinum/Palladium/Other, composition, fineness, weights, diameter), `coins` (collection items: reference_id FK, storage_location_id FK, title_override, year, mint_mark, grade, quantity, purchase_price/currency/date, dealer, notes), `storage_locations`, `tags`, and `coin_tags` (many-to-many). |
+| **Schema / migrations** | `src/database/migrations/01_init.sql`, `02_purchase_price_required.sql` | DDL for `coin_references` (catalog: title, country, `primary_metal` ENUM Gold/Silver/Copper/Platinum/Palladium/Other, composition, fineness, weights, diameter), `coins` (collection items: reference_id FK, storage_location_id FK, title_override, year, mint_mark, grade, quantity, purchase_price/currency/date, dealer, notes), `storage_locations`, `tags`, and `coin_tags` (many-to-many). |
 | **Tests** | `tests/` | `test_db_config.cpp` (unit), `test_coin_repository.cpp` (integration vs. test DB), `e2e_tests.cpp` (spawns the real binary, `cpr` HTTP), shared fixtures `coin_fixtures.hpp`, env wrapper `run_with_env.sh` (ADR-0007). |
 
-**Key structural rules** (enforced by convention and review): routes never include pqxx headers; SQL text appears only in `CoinRepository`; errors cross the repository boundary as values, not exceptions.
+**Key structural rules** (enforced by convention and review): `main.cpp` contains no logic beyond wiring; routes never include pqxx headers; SQL text appears only in `CoinRepository`; errors cross the repository boundary as values, not exceptions.
 
 ---
 
@@ -146,23 +152,25 @@ flowchart TB
 sequenceDiagram
     actor U as Matthias (Browser)
     participant C as Crow Router<br/>(main.cpp)
+    participant W as web::list_coins<br/>(coin_handlers)
     participant R as CoinRepository
     participant P as PostgreSQL<br/>(libpqxx)
     participant M as Mustache<br/>(templates/)
 
     U->>C: GET /coins
-    C->>R: findAll()
+    C->>W: delegate
+    W->>R: list_all()
     R->>P: connect (per request) +<br/>SELECT ... JOIN coin_references<br/>COALESCE(title_override, title)
     alt success
         P-->>R: rows
-        R-->>C: std::expected with Coin list
-        C->>M: render coin_list.html<br/>(crow::mustache::set_global_base)
-        M-->>C: HTML partial
-        C-->>U: 200 OK + HTML
+        R-->>W: std::expected with Coin list
+        W->>M: render coin_list.html<br/>(crow::mustache::set_global_base)
+        M-->>W: HTML partial
+        W-->>U: 200 OK + HTML
     else connection / query failure
         P-->>R: pqxx exception
-        R-->>C: std::unexpected(ConnectionFailed | QueryFailed)
-        C-->>U: 503 / 500 + error page
+        R-->>W: std::unexpected(ConnectionFailed | QueryFailed)
+        W-->>U: 503 / 500 + error page
     end
 ```
 
@@ -263,6 +271,7 @@ All significant decisions are recorded as ADRs in `adr/`:
 | [ADR-0010](adr/0010-prod-deployment-systemd-deploy-script.md) | Prod deployment via systemd + test-gated deploy script | Prod home `~/apps/coin-app/` separated from dev repo; systemd user service ordered after the DB; `scripts/deploy.sh` gates on the full test pyramid. |
 | [ADR-0011](adr/0011-post-redirect-get.md) | Post/Redirect/Get for form submissions | Successful POSTs answer 303 to a GET route; errors render inline. E2E tests observe the raw 303 (`cpr::Redirect{false}`). |
 | [ADR-0012](adr/0012-field-contract-and-error-taxonomy.md) | Field contract (`ref_*` vs bare) and error taxonomy | One naming convention across form/route/tests/struct; empty strings normalized to nullopt at the boundary; `ConnectionFailed`→503, `InvalidData`→400, `QueryFailed`→500; real exceptions logged to journald. |
+| [ADR-0013](adr/0013-web-layer-decomposition.md) | Web layer decomposition: composition-root main, web_lib handlers + parser | `main.cpp` wires only; handlers and form parsing live in `web_lib` as testable free functions; config and repository constructed once, not per request. |
 
 ---
 
@@ -293,7 +302,7 @@ All significant decisions are recorded as ADRs in `adr/`:
 
 | # | Item | Type | Consequence | Intended remedy |
 |---|------|------|-------------|-----------------|
-| 1 | **One DB connection per HTTP request** — no pooling | Technical debt | Latency per request; will not scale beyond personal use | Introduce a small connection pool when load or phases 3–4 require it. |
+| 1 | **One DB connection per HTTP request** — no pooling (handlers share one `CoinRepository` instance since ADR-0013, but each call still opens its own pqxx connection) | Technical debt | Latency per request; will not scale beyond personal use | Introduce a small connection pool when load or phases 3–4 require it. |
 | 2 | **Migrations applied manually** — no migration runner | Technical debt | Schema drift risk between environments; error-prone releases | Adopt a migration runner (or a disciplined `migrations/` checksum script) before Phase 1 schema evolution. |
 | 3 | **No HTTPS/TLS** | Risk | Credentials and collection data in cleartext on the wire | Acceptable on the single-host hobby setup; add TLS (reverse proxy or Crow SSL) before any exposure beyond localhost/LAN. |
 | 4 | **Template path baked in at compile time** (`COINAPP_TEMPLATE_DIR`) + Crow resets `set_base` per request | Known gotcha / debt | Runtime template relocation requires recompilation; using the wrong Crow API silently breaks rendering | `crow::mustache::set_global_base` is the documented workaround (ADR-0001); revisit if Crow changes this behavior. |

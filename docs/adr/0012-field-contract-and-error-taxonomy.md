@@ -16,6 +16,8 @@ While building the add-coin flow, three related contract problems surfaced in pr
 
 **Field contract (one rule):** form/API field names are prefixed `ref_*` for catalog-reference data (`ref_title`, `ref_country`, `ref_metal`) and bare for collection-item data (`year`, `quantity`, `purchase_price`, `purchase_currency`, `dealer`). The same names are used identically in: HTML form, E2E test payloads, route parsing, and `NewCoinData` members. The E2E test is the executable contract.
 
+*Amended 2026-10-23:* optional collection-item fields (`mint_mark`, `grade`, `storage_location_id`) follow the same rule — bare names, empty string → `nullopt` at the boundary, absence binds SQL NULL via pqxx's native `std::optional` support. Parsing now lives in `web::parse_new_coin_form` (ADR-0013), so "route parsing" above reads "the form parser".
+
 **Boundary normalization:** empty strings are converted to `std::nullopt` at the route boundary (`get_nonempty` helper) — "empty" and "absent" are the same thing semantically.
 
 **Error taxonomy (three categories):**
