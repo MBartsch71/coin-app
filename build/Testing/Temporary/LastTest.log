@@ -1,22 +1,22 @@
-Start testing: Dec 19 14:52 CET
+Start testing: Dec 19 15:26 CET
 ----------------------------------------------------------
 1/1 Testing: e2e
 1/1 Test: e2e
 Command: "/home/blackeagle/projects/coin-app/tests/run_with_env.sh" "/home/blackeagle/projects/coin-app/config/.env.test" "/home/blackeagle/projects/coin-app/build/tests/e2e_tests"
 Directory: /home/blackeagle/projects/coin-app/build/tests
-"e2e" start time: Dec 19 14:52 CET
+"e2e" start time: Dec 19 15:26 CET
 Output:
 ----------------------------------------------------------
-(2026-12-19 13:52:27) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
-(2026-12-19 13:52:27) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
-(2026-12-19 13:52:27) [INFO    ] Request: 127.0.0.1:42714 0x558fd88f4320 HTTP/1.1 GET /health
-(2026-12-19 13:52:27) [INFO    ] Response: 0x558fd88f4320 /health 200 0
-(2026-12-19 13:52:27) [INFO    ] Request: 127.0.0.1:42724 0x7f8fbc000c30 HTTP/1.1 GET /health
-(2026-12-19 13:52:27) [INFO    ] Response: 0x7f8fbc000c30 /health 200 0
-(2026-12-19 13:52:27) [INFO    ] Closing IO service 0x558fd88f29f0
-(2026-12-19 13:52:27) [INFO    ] Closing main IO service (0x558fd88f20d8)
-(2026-12-19 13:52:27) [INFO    ] Exiting.
-Randomness seeded to: 2210468525
+(2026-12-19 14:26:12) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
+(2026-12-19 14:26:12) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
+(2026-12-19 14:26:12) [INFO    ] Request: 127.0.0.1:53680 0x5610c41b8320 HTTP/1.1 GET /health
+(2026-12-19 14:26:12) [INFO    ] Response: 0x5610c41b8320 /health 200 0
+(2026-12-19 14:26:12) [INFO    ] Request: 127.0.0.1:53694 0x7fef4c000c30 HTTP/1.1 GET /health
+(2026-12-19 14:26:12) [INFO    ] Response: 0x7fef4c000c30 /health 200 0
+(2026-12-19 14:26:12) [INFO    ] Closing IO service 0x5610c41b69f0
+(2026-12-19 14:26:12) [INFO    ] Closing main IO service (0x5610c41b60d8)
+(2026-12-19 14:26:12) [INFO    ] Exiting.
+Randomness seeded to: 1223030794
 ===============================================================================
 All tests passed (3 assertions in 1 test case)
 
@@ -24,8 +24,8 @@ All tests passed (3 assertions in 1 test case)
 Test time =   0.11 sec
 ----------------------------------------------------------
 Test Passed.
-"e2e" end time: Dec 19 14:52 CET
+"e2e" end time: Dec 19 15:26 CET
 "e2e" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 19 14:52 CET
+End testing: Dec 19 15:26 CET
