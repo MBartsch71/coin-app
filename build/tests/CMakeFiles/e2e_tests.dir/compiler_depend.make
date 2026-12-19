@@ -498,6 +498,48 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
   /usr/lib/linux/uapi/x86/asm/unistd.h \
   /usr/lib/linux/uapi/x86/asm/unistd_64.h
 
+tests/e2e_tests: _deps/cpr-build/cpr/libcpr.so.1.11.0 \
+  _deps/curl-build/lib/libcurl.so.4.8.0 \
+  libconfig_lib.a \
+  /lib/x86_64-linux-gnu/libc.so.6 \
+  /lib/x86_64-linux-gnu/libm.so.6 \
+  /lib/x86_64-linux-gnu/libmvec.so.1 \
+  /lib/x86_64-linux-gnu/libzstd.so.1 \
+  /lib64/ld-linux-x86-64.so.2 \
+  /usr/lib/x86_64-linux-gnu/Scrt1.o \
+  /usr/lib/x86_64-linux-gnu/crti.o \
+  /usr/lib/x86_64-linux-gnu/crtn.o \
+  /usr/lib/x86_64-linux-gnu/libc.so \
+  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 \
+  /usr/lib/x86_64-linux-gnu/libm.so \
+  /usr/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/14/crtendS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a \
+  /usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so \
+  /usr/lib/gcc/x86_64-linux-gnu/14/libstdc++.so \
+  /usr/lib/libCatch2.a \
+  /usr/lib/libCatch2Main.a \
+  /usr/lib/x86_64-linux-gnu/libc_nonshared.a \
+  /usr/lib/x86_64-linux-gnu/libcrypto.so \
+  /usr/lib/x86_64-linux-gnu/libpqxx.so \
+  /usr/lib/x86_64-linux-gnu/libssl.so \
+  /usr/lib/x86_64-linux-gnu/libz.so \
+  tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o
+
+
+/usr/lib/gcc/x86_64-linux-gnu/14/libstdc++.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a:
+
+/usr/lib/gcc/x86_64-linux-gnu/14/crtendS.o:
+
+/usr/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o:
+
+/usr/lib/x86_64-linux-gnu/libc.so:
+
+/lib64/ld-linux-x86-64.so.2:
+
+_deps/curl-build/lib/libcurl.so.4.8.0:
 
 /usr/lib/linux/uapi/x86/asm/unistd_64.h:
 
@@ -528,6 +570,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 /usr/include/x86_64-linux-gnu/c++/14/bits/time_members.h:
 
 /usr/include/x86_64-linux-gnu/c++/14/bits/os_defines.h:
+
+/usr/lib/x86_64-linux-gnu/libcrypto.so:
 
 /usr/include/x86_64-linux-gnu/c++/14/bits/messages_members.h:
 
@@ -563,6 +607,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 
 /usr/include/x86_64-linux-gnu/bits/types/time_t.h:
 
+_deps/cpr-build/cpr/libcpr.so.1.11.0:
+
 /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/stack_t.h:
@@ -583,6 +629,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
+/usr/lib/x86_64-linux-gnu/libpqxx.so:
+
 /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sigstack.h:
@@ -600,6 +648,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 /usr/include/x86_64-linux-gnu/bits/time64.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
+
+/usr/lib/libCatch2Main.a:
 
 /usr/include/x86_64-linux-gnu/bits/timex.h:
 
@@ -651,6 +701,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 
 /usr/include/x86_64-linux-gnu/bits/byteswap.h:
 
+libconfig_lib.a:
+
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
 
 /usr/include/wchar.h:
@@ -662,6 +714,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 /usr/include/time.h:
 
 /usr/include/syscall.h:
+
+/lib/x86_64-linux-gnu/libmvec.so.1:
 
 /usr/include/stdlib.h:
 
@@ -682,6 +736,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 /usr/include/linux/types.h:
 
 /usr/include/linux/posix_types.h:
+
+/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
 
 /usr/include/linux/close_range.h:
 
@@ -749,6 +805,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 
 /usr/include/c++/14/unordered_map:
 
+/usr/lib/x86_64-linux-gnu/Scrt1.o:
+
 /usr/include/c++/14/typeinfo:
 
 /usr/include/c++/14/type_traits:
@@ -760,6 +818,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 /usr/include/c++/14/thread:
 
 /usr/include/c++/14/system_error:
+
+/lib/x86_64-linux-gnu/libzstd.so.1:
 
 /usr/include/c++/14/string:
 
@@ -783,6 +843,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 
 /usr/include/c++/14/pstl/glue_numeric_defs.h:
 
+/lib/x86_64-linux-gnu/libc.so.6:
+
 /usr/include/x86_64-linux-gnu/bits/types/sigval_t.h:
 
 /usr/include/c++/14/pstl/glue_memory_defs.h:
@@ -792,6 +854,8 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
 /usr/include/c++/14/bits/streambuf.tcc:
 
 /usr/include/c++/14/bits/locale_conv.h:
+
+/lib/x86_64-linux-gnu/libm.so.6:
 
 /usr/include/c++/14/iosfwd:
 
@@ -867,9 +931,13 @@ _deps/cpr-src/include/cpr/curlmultiholder.h:
 
 /usr/include/asm-generic/posix_types.h:
 
+/usr/lib/x86_64-linux-gnu/libm.so:
+
 /usr/include/c++/14/ios:
 
 /usr/include/asm-generic/int-ll64.h:
+
+/usr/lib/x86_64-linux-gnu/crtn.o:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
 
@@ -917,6 +985,8 @@ _deps/cpr-src/include/cpr/curlmultiholder.h:
 
 /usr/include/c++/14/bits/range_access.h:
 
+/usr/lib/x86_64-linux-gnu/libc_nonshared.a:
+
 _deps/cpr-src/include/cpr/limit_rate.h:
 
 /usr/include/c++/14/bits/uses_allocator.h:
@@ -960,6 +1030,8 @@ _deps/cpr-src/include/cpr/curl_container.h:
 /usr/include/catch2/interfaces/catch_interfaces_capture.hpp:
 
 _deps/cpr-src/include/cpr/cprtypes.h:
+
+/usr/lib/x86_64-linux-gnu/libz.so:
 
 _deps/cpr-src/include/cpr/curlholder.h:
 
@@ -1271,11 +1343,15 @@ _deps/curl-src/include/curl/system.h:
 
 /usr/include/c++/14/bits/ptr_traits.h:
 
+tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o:
+
 /usr/include/c++/14/bits/ranges_uninitialized.h:
 
 /usr/include/c++/14/bits/refwrap.h:
 
 /usr/include/c++/14/bits/requires_hosted.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/14/libgcc_s.so:
 
 /usr/include/c++/14/bits/chrono.h:
 
@@ -1335,6 +1411,8 @@ _deps/cpr-src/include/cpr/cert_info.h:
 
 /usr/include/c++/14/numeric:
 
+/usr/lib/x86_64-linux-gnu/crti.o:
+
 /usr/include/c++/14/bits/stl_heap.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
@@ -1368,6 +1446,10 @@ _deps/cpr-src/include/cpr/cert_info.h:
 /usr/include/linux/stddef.h:
 
 /usr/include/c++/14/bits/stl_tempbuf.h:
+
+/usr/lib/x86_64-linux-gnu/libssl.so:
+
+/usr/lib/libCatch2.a:
 
 /usr/include/c++/14/bits/ranges_cmp.h:
 

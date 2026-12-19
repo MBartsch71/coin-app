@@ -13,7 +13,7 @@ add_executable(e2e_tests e2e_tests.cpp)
 target_compile_definitions(e2e_tests PRIVATE
     COINAPP_BINARY="$<TARGET_FILE:coin_app>"
     COINAPP_ENV_WRAPPER="${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh"
-    COINAPP_TEST_ENV="${CMAKE_CURRENT_SOURCE_DIR}/config/.env.test"
+    COINAPP_TEST_ENV="${CMAKE_SOURCE_DIR}/config/.env.test"
 )
 
 target_link_libraries(e2e_tests PRIVATE

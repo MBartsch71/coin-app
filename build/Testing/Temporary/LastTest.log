@@ -1,40 +1,31 @@
-Start testing: Dec 19 14:40 CET
+Start testing: Dec 19 14:52 CET
 ----------------------------------------------------------
 1/1 Testing: e2e
 1/1 Test: e2e
 Command: "/home/blackeagle/projects/coin-app/tests/run_with_env.sh" "/home/blackeagle/projects/coin-app/config/.env.test" "/home/blackeagle/projects/coin-app/build/tests/e2e_tests"
 Directory: /home/blackeagle/projects/coin-app/build/tests
-"e2e" start time: Dec 19 14:40 CET
+"e2e" start time: Dec 19 14:52 CET
 Output:
 ----------------------------------------------------------
-/home/blackeagle/projects/coin-app/tests/run_with_env.sh: line 10: /home/blackeagle/projects/coin-app/tests/config/.env.test: No such file or directory
-Randomness seeded to: 2875191244
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-e2e_tests is a Catch2 v3.7.1 host application.
-Run with -? for options
-
--------------------------------------------------------------------------------
-E2E: health endpoint answers
--------------------------------------------------------------------------------
-/home/blackeagle/projects/coin-app/tests/e2e_tests.cpp:56
-...............................................................................
-
-/home/blackeagle/projects/coin-app/tests/e2e_tests.cpp:62: FAILED:
-  REQUIRE( wait_until_ready(base_url) )
-with expansion:
-  false
-
+(2026-12-19 13:52:27) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
+(2026-12-19 13:52:27) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
+(2026-12-19 13:52:27) [INFO    ] Request: 127.0.0.1:42714 0x558fd88f4320 HTTP/1.1 GET /health
+(2026-12-19 13:52:27) [INFO    ] Response: 0x558fd88f4320 /health 200 0
+(2026-12-19 13:52:27) [INFO    ] Request: 127.0.0.1:42724 0x7f8fbc000c30 HTTP/1.1 GET /health
+(2026-12-19 13:52:27) [INFO    ] Response: 0x7f8fbc000c30 /health 200 0
+(2026-12-19 13:52:27) [INFO    ] Closing IO service 0x558fd88f29f0
+(2026-12-19 13:52:27) [INFO    ] Closing main IO service (0x558fd88f20d8)
+(2026-12-19 13:52:27) [INFO    ] Exiting.
+Randomness seeded to: 2210468525
 ===============================================================================
-test cases: 1 | 1 failed
-assertions: 1 | 1 failed
+All tests passed (3 assertions in 1 test case)
 
 <end of output>
-Test time =   5.08 sec
+Test time =   0.11 sec
 ----------------------------------------------------------
-Test Failed.
-"e2e" end time: Dec 19 14:40 CET
-"e2e" time elapsed: 00:00:05
+Test Passed.
+"e2e" end time: Dec 19 14:52 CET
+"e2e" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 19 14:40 CET
+End testing: Dec 19 14:52 CET

@@ -13,7 +13,7 @@
 },
 {
   "directory": "/home/blackeagle/projects/coin-app/build/tests",
-  "command": "/usr/bin/c++ -DCOINAPP_BINARY=\\\"/home/blackeagle/projects/coin-app/build/coin_app\\\" -DCOINAPP_ENV_WRAPPER=\\\"/home/blackeagle/projects/coin-app/tests/run_with_env.sh\\\" -DCOINAPP_TEST_ENV=\\\"/home/blackeagle/projects/coin-app/tests/config/.env.test\\\" -I/home/blackeagle/projects/coin-app/src -I/home/blackeagle/projects/coin-app/build/_deps/cpr-src/include -I/home/blackeagle/projects/coin-app/build/_deps/cpr-build/cpr_generated_includes -I/home/blackeagle/projects/coin-app/build/_deps/curl-src/include -O3 -DNDEBUG -std=c++26 -o CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o -c /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp",
+  "command": "/usr/bin/c++ -DCOINAPP_BINARY=\\\"/home/blackeagle/projects/coin-app/build/coin_app\\\" -DCOINAPP_ENV_WRAPPER=\\\"/home/blackeagle/projects/coin-app/tests/run_with_env.sh\\\" -DCOINAPP_TEST_ENV=\\\"/home/blackeagle/projects/coin-app/config/.env.test\\\" -I/home/blackeagle/projects/coin-app/src -I/home/blackeagle/projects/coin-app/build/_deps/cpr-src/include -I/home/blackeagle/projects/coin-app/build/_deps/cpr-build/cpr_generated_includes -I/home/blackeagle/projects/coin-app/build/_deps/curl-src/include -O3 -DNDEBUG -std=c++26 -o CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o -c /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp",
   "file": "/home/blackeagle/projects/coin-app/tests/e2e_tests.cpp",
   "output": "tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o"
 },

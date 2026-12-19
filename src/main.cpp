@@ -1,5 +1,3 @@
-#define CROW_MAIN
-
 #include <crow.h>
 #include "config/app_config.hpp"
 
@@ -9,7 +7,7 @@ int main() {
 
     CROW_ROUTE(app, "/health")
     ([]() {
-        return crow::response(200);
+        return "OK";
     });
 
     app.port(config.web_port).multithreaded().run();
