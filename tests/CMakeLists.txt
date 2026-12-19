@@ -1,0 +1,33 @@
+# --- cpr: HTTP client for E2E test (fetched at configure time) ---
+include(FetchContent)
+FetchContent_Declare(cpr
+    GIT_REPOSITORY https://github.com/libcpr/cpr.git
+    GIT_TAG 1.11.0
+)
+FetchContent_MakeAvailable(cpr)
+
+find_package(Catch2 REQUIRED)
+
+add_executable(e2e_tests e2e_tests.cpp)
+
+target_compile_definitions(e2e_tests PRIVATE
+    COINAPP_BINARY="$<TARGET_FILE:coin_app>"
+    COINAPP_ENV_WRAPPER="${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh"
+    COINAPP_TEST_ENV="${CMAKE_CURRENT_SOURCE_DIR}/config/.env.test"
+)
+
+target_link_libraries(e2e_tests PRIVATE
+    Catch2::Catch2WithMain
+    config_lib
+    cpr::cpr
+    PkgConfig::PQXX
+)
+
+add_dependencies(e2e_tests coin_app)
+
+add_test(NAME e2e
+    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh 
+            ${CMAKE_SOURCE_DIR}/config/.env.test 
+            $<TARGET_FILE:e2e_tests>
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+)

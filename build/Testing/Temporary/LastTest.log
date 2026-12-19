@@ -1,0 +1,40 @@
+Start testing: Dec 19 14:40 CET
+----------------------------------------------------------
+1/1 Testing: e2e
+1/1 Test: e2e
+Command: "/home/blackeagle/projects/coin-app/tests/run_with_env.sh" "/home/blackeagle/projects/coin-app/config/.env.test" "/home/blackeagle/projects/coin-app/build/tests/e2e_tests"
+Directory: /home/blackeagle/projects/coin-app/build/tests
+"e2e" start time: Dec 19 14:40 CET
+Output:
+----------------------------------------------------------
+/home/blackeagle/projects/coin-app/tests/run_with_env.sh: line 10: /home/blackeagle/projects/coin-app/tests/config/.env.test: No such file or directory
+Randomness seeded to: 2875191244
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+e2e_tests is a Catch2 v3.7.1 host application.
+Run with -? for options
+
+-------------------------------------------------------------------------------
+E2E: health endpoint answers
+-------------------------------------------------------------------------------
+/home/blackeagle/projects/coin-app/tests/e2e_tests.cpp:56
+...............................................................................
+
+/home/blackeagle/projects/coin-app/tests/e2e_tests.cpp:62: FAILED:
+  REQUIRE( wait_until_ready(base_url) )
+with expansion:
+  false
+
+===============================================================================
+test cases: 1 | 1 failed
+assertions: 1 | 1 failed
+
+<end of output>
+Test time =   5.08 sec
+----------------------------------------------------------
+Test Failed.
+"e2e" end time: Dec 19 14:40 CET
+"e2e" time elapsed: 00:00:05
+----------------------------------------------------------
+
+End testing: Dec 19 14:40 CET
