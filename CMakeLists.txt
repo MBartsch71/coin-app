@@ -23,11 +23,32 @@ target_link_libraries(config_lib PRIVATE
     PkgConfig::PQXX
 )
 
+add_library(collection_lib STATIC
+    src/collections/collection_repository.cpp
+)
+
+add_library(web_lib STATIC
+    src/web/collection_handlers.cpp
+)
+
+target_include_directories(web_lib PUBLIC src)
+target_link_libraries(web_lib PRIVATE
+    Crow::Crow
+    collection_lib
+)
+
+
+target_include_directories(collection_lib PUBLIC src)
+target_link_libraries(collection_lib PRIVATE
+    PkgConfig::PQXX
+)
+
 add_executable(coin_app src/main.cpp)
 
 target_link_libraries(coin_app PRIVATE
     Crow::Crow
     config_lib
+    web_lib
 )
 
 target_compile_features(coin_app PRIVATE cxx_std_26)

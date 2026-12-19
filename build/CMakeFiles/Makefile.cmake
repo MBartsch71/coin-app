@@ -179,8 +179,11 @@ set(CMAKE_MAKEFILE_PRODUCTS
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/config_lib.dir/DependInfo.cmake"
+  "CMakeFiles/collection_lib.dir/DependInfo.cmake"
+  "CMakeFiles/web_lib.dir/DependInfo.cmake"
   "CMakeFiles/coin_app.dir/DependInfo.cmake"
   "tests/CMakeFiles/e2e_tests.dir/DependInfo.cmake"
+  "tests/CMakeFiles/integration_tests.dir/DependInfo.cmake"
   "_deps/zlib-build/CMakeFiles/zlib.dir/DependInfo.cmake"
   "_deps/curl-build/CMakeFiles/curl_uninstall.dir/DependInfo.cmake"
   "_deps/curl-build/docs/CMakeFiles/curl-generate-curl-config.1.dir/DependInfo.cmake"

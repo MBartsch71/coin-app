@@ -845,4 +845,9 @@ CMakeFiles/coin_app.dir/src/main.cpp.o: \
  /usr/local/include/crow/compression.h \
  /usr/local/include/crow/http_server.h /usr/local/include/crow/version.h \
  /usr/local/include/crow/app.h /usr/include/c++/14/thread \
- /home/blackeagle/projects/coin-app/src/config/app_config.hpp
+ /home/blackeagle/projects/coin-app/src/config/app_config.hpp \
+ /home/blackeagle/projects/coin-app/src/collections/collection_repository.hpp \
+ /home/blackeagle/projects/coin-app/src/collections/collection.hpp \
+ /usr/include/c++/14/expected \
+ /home/blackeagle/projects/coin-app/src/web/collection_handlers.hpp \
+ /home/blackeagle/projects/coin-app/src/collections/collection_repository.hpp

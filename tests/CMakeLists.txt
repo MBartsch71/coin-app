@@ -31,3 +31,23 @@ add_test(NAME e2e
             $<TARGET_FILE:e2e_tests>
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
 )
+
+add_executable(integration_tests
+    test_collection_repository.cpp
+)
+
+target_link_libraries(integration_tests PRIVATE 
+    Catch2::Catch2WithMain
+    config_lib
+    collection_lib
+    PkgConfig::PQXX
+)
+
+target_include_directories(integration_tests PRIVATE §{CMAKE_SOURCE_DIR}/src)
+
+add_test(NAME integration
+    COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh 
+            ${CMAKE_SOURCE_DIR}/config/.env.test 
+            $<TARGET_FILE:integration_tests>
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+)

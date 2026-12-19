@@ -185,6 +185,32 @@ config_lib/fast:
 .PHONY : config_lib/fast
 
 #=============================================================================
+# Target rules for targets named collection_lib
+
+# Build rule for target.
+collection_lib: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 collection_lib
+.PHONY : collection_lib
+
+# fast build rule for target.
+collection_lib/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/collection_lib.dir/build.make CMakeFiles/collection_lib.dir/build
+.PHONY : collection_lib/fast
+
+#=============================================================================
+# Target rules for targets named web_lib
+
+# Build rule for target.
+web_lib: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 web_lib
+.PHONY : web_lib
+
+# fast build rule for target.
+web_lib/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/web_lib.dir/build.make CMakeFiles/web_lib.dir/build
+.PHONY : web_lib/fast
+
+#=============================================================================
 # Target rules for targets named coin_app
 
 # Build rule for target.
@@ -209,6 +235,19 @@ e2e_tests: cmake_check_build_system
 e2e_tests/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/e2e_tests.dir/build.make tests/CMakeFiles/e2e_tests.dir/build
 .PHONY : e2e_tests/fast
+
+#=============================================================================
+# Target rules for targets named integration_tests
+
+# Build rule for target.
+integration_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 integration_tests
+.PHONY : integration_tests
+
+# fast build rule for target.
+integration_tests/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/integration_tests.dir/build.make tests/CMakeFiles/integration_tests.dir/build
+.PHONY : integration_tests/fast
 
 #=============================================================================
 # Target rules for targets named zlib
@@ -314,6 +353,30 @@ cpr/fast:
 	$(MAKE) $(MAKESILENT) -f _deps/cpr-build/cpr/CMakeFiles/cpr.dir/build.make _deps/cpr-build/cpr/CMakeFiles/cpr.dir/build
 .PHONY : cpr/fast
 
+src/collections/collection_repository.o: src/collections/collection_repository.cpp.o
+.PHONY : src/collections/collection_repository.o
+
+# target to build an object file
+src/collections/collection_repository.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/collection_lib.dir/build.make CMakeFiles/collection_lib.dir/src/collections/collection_repository.cpp.o
+.PHONY : src/collections/collection_repository.cpp.o
+
+src/collections/collection_repository.i: src/collections/collection_repository.cpp.i
+.PHONY : src/collections/collection_repository.i
+
+# target to preprocess a source file
+src/collections/collection_repository.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/collection_lib.dir/build.make CMakeFiles/collection_lib.dir/src/collections/collection_repository.cpp.i
+.PHONY : src/collections/collection_repository.cpp.i
+
+src/collections/collection_repository.s: src/collections/collection_repository.cpp.s
+.PHONY : src/collections/collection_repository.s
+
+# target to generate assembly for a file
+src/collections/collection_repository.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/collection_lib.dir/build.make CMakeFiles/collection_lib.dir/src/collections/collection_repository.cpp.s
+.PHONY : src/collections/collection_repository.cpp.s
+
 src/config/app_config.o: src/config/app_config.cpp.o
 .PHONY : src/config/app_config.o
 
@@ -362,6 +425,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/coin_app.dir/build.make CMakeFiles/coin_app.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/web/collection_handlers.o: src/web/collection_handlers.cpp.o
+.PHONY : src/web/collection_handlers.o
+
+# target to build an object file
+src/web/collection_handlers.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/web_lib.dir/build.make CMakeFiles/web_lib.dir/src/web/collection_handlers.cpp.o
+.PHONY : src/web/collection_handlers.cpp.o
+
+src/web/collection_handlers.i: src/web/collection_handlers.cpp.i
+.PHONY : src/web/collection_handlers.i
+
+# target to preprocess a source file
+src/web/collection_handlers.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/web_lib.dir/build.make CMakeFiles/web_lib.dir/src/web/collection_handlers.cpp.i
+.PHONY : src/web/collection_handlers.cpp.i
+
+src/web/collection_handlers.s: src/web/collection_handlers.cpp.s
+.PHONY : src/web/collection_handlers.s
+
+# target to generate assembly for a file
+src/web/collection_handlers.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/web_lib.dir/build.make CMakeFiles/web_lib.dir/src/web/collection_handlers.cpp.s
+.PHONY : src/web/collection_handlers.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -381,17 +468,26 @@ help:
 	@echo "... curl-opts-man"
 	@echo "... curl_uninstall"
 	@echo "... coin_app"
+	@echo "... collection_lib"
 	@echo "... config_lib"
 	@echo "... cpr"
 	@echo "... e2e_tests"
+	@echo "... integration_tests"
 	@echo "... libcurl_shared"
+	@echo "... web_lib"
 	@echo "... zlib"
+	@echo "... src/collections/collection_repository.o"
+	@echo "... src/collections/collection_repository.i"
+	@echo "... src/collections/collection_repository.s"
 	@echo "... src/config/app_config.o"
 	@echo "... src/config/app_config.i"
 	@echo "... src/config/app_config.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/web/collection_handlers.o"
+	@echo "... src/web/collection_handlers.i"
+	@echo "... src/web/collection_handlers.s"
 .PHONY : help
 
 

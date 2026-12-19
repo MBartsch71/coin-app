@@ -42,8 +42,19 @@ e2e_tests: \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
   /lib64/ld-linux-x86-64.so.2 \
+  /lib/x86_64-linux-gnu/libpq.so.5 \
   /usr/lib/x86_64-linux-gnu/libz.so \
-  /lib/x86_64-linux-gnu/libzstd.so.1
+  /lib/x86_64-linux-gnu/libzstd.so.1 \
+  /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 \
+  /lib/x86_64-linux-gnu/libldap.so.2 \
+  /lib/x86_64-linux-gnu/libkrb5.so.3 \
+  /lib/x86_64-linux-gnu/libk5crypto.so.3 \
+  /lib/x86_64-linux-gnu/libcom_err.so.2 \
+  /lib/x86_64-linux-gnu/libkrb5support.so.0 \
+  /lib/x86_64-linux-gnu/liblber.so.2 \
+  /lib/x86_64-linux-gnu/libsasl2.so.2 \
+  /lib/x86_64-linux-gnu/libkeyutils.so.1 \
+  /lib/x86_64-linux-gnu/libresolv.so.2
 
 /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/Scrt1.o:
 
@@ -131,6 +142,28 @@ CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o:
 
 /lib64/ld-linux-x86-64.so.2:
 
+/lib/x86_64-linux-gnu/libpq.so.5:
+
 /usr/lib/x86_64-linux-gnu/libz.so:
 
 /lib/x86_64-linux-gnu/libzstd.so.1:
+
+/lib/x86_64-linux-gnu/libgssapi_krb5.so.2:
+
+/lib/x86_64-linux-gnu/libldap.so.2:
+
+/lib/x86_64-linux-gnu/libkrb5.so.3:
+
+/lib/x86_64-linux-gnu/libk5crypto.so.3:
+
+/lib/x86_64-linux-gnu/libcom_err.so.2:
+
+/lib/x86_64-linux-gnu/libkrb5support.so.0:
+
+/lib/x86_64-linux-gnu/liblber.so.2:
+
+/lib/x86_64-linux-gnu/libsasl2.so.2:
+
+/lib/x86_64-linux-gnu/libkeyutils.so.1:
+
+/lib/x86_64-linux-gnu/libresolv.so.2:

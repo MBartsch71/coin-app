@@ -97,9 +97,11 @@ coin_app: CMakeFiles/coin_app.dir/src/main.cpp.o
 coin_app: CMakeFiles/coin_app.dir/build.make
 coin_app: CMakeFiles/coin_app.dir/compiler_depend.ts
 coin_app: libconfig_lib.a
+coin_app: libweb_lib.a
 coin_app: /usr/lib/x86_64-linux-gnu/libssl.so
 coin_app: /usr/lib/x86_64-linux-gnu/libcrypto.so
 coin_app: /usr/lib/x86_64-linux-gnu/libz.so
+coin_app: libcollection_lib.a
 coin_app: /usr/lib/x86_64-linux-gnu/libpqxx.so
 coin_app: CMakeFiles/coin_app.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/blackeagle/projects/coin-app/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable coin_app"

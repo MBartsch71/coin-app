@@ -185,6 +185,20 @@ e2e_tests/fast:
 	cd /home/blackeagle/projects/coin-app/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/e2e_tests.dir/build.make tests/CMakeFiles/e2e_tests.dir/build
 .PHONY : e2e_tests/fast
 
+# Convenience name for target.
+tests/CMakeFiles/integration_tests.dir/rule:
+	cd /home/blackeagle/projects/coin-app/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/integration_tests.dir/rule
+.PHONY : tests/CMakeFiles/integration_tests.dir/rule
+
+# Convenience name for target.
+integration_tests: tests/CMakeFiles/integration_tests.dir/rule
+.PHONY : integration_tests
+
+# fast build rule for target.
+integration_tests/fast:
+	cd /home/blackeagle/projects/coin-app/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/integration_tests.dir/build.make tests/CMakeFiles/integration_tests.dir/build
+.PHONY : integration_tests/fast
+
 e2e_tests.o: e2e_tests.cpp.o
 .PHONY : e2e_tests.o
 
@@ -209,6 +223,30 @@ e2e_tests.cpp.s:
 	cd /home/blackeagle/projects/coin-app/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/e2e_tests.dir/build.make tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.s
 .PHONY : e2e_tests.cpp.s
 
+test_collection_repository.o: test_collection_repository.cpp.o
+.PHONY : test_collection_repository.o
+
+# target to build an object file
+test_collection_repository.cpp.o:
+	cd /home/blackeagle/projects/coin-app/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/integration_tests.dir/build.make tests/CMakeFiles/integration_tests.dir/test_collection_repository.cpp.o
+.PHONY : test_collection_repository.cpp.o
+
+test_collection_repository.i: test_collection_repository.cpp.i
+.PHONY : test_collection_repository.i
+
+# target to preprocess a source file
+test_collection_repository.cpp.i:
+	cd /home/blackeagle/projects/coin-app/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/integration_tests.dir/build.make tests/CMakeFiles/integration_tests.dir/test_collection_repository.cpp.i
+.PHONY : test_collection_repository.cpp.i
+
+test_collection_repository.s: test_collection_repository.cpp.s
+.PHONY : test_collection_repository.s
+
+# target to generate assembly for a file
+test_collection_repository.cpp.s:
+	cd /home/blackeagle/projects/coin-app/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/integration_tests.dir/build.make tests/CMakeFiles/integration_tests.dir/test_collection_repository.cpp.s
+.PHONY : test_collection_repository.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -223,9 +261,13 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... e2e_tests"
+	@echo "... integration_tests"
 	@echo "... e2e_tests.o"
 	@echo "... e2e_tests.i"
 	@echo "... e2e_tests.s"
+	@echo "... test_collection_repository.o"
+	@echo "... test_collection_repository.i"
+	@echo "... test_collection_repository.s"
 .PHONY : help
 
 

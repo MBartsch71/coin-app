@@ -1,4 +1,6 @@
 /home/blackeagle/projects/coin-app/build/CMakeFiles/config_lib.dir
+/home/blackeagle/projects/coin-app/build/CMakeFiles/collection_lib.dir
+/home/blackeagle/projects/coin-app/build/CMakeFiles/web_lib.dir
 /home/blackeagle/projects/coin-app/build/CMakeFiles/coin_app.dir
 /home/blackeagle/projects/coin-app/build/CMakeFiles/test.dir
 /home/blackeagle/projects/coin-app/build/CMakeFiles/edit_cache.dir
@@ -8,6 +10,7 @@
 /home/blackeagle/projects/coin-app/build/CMakeFiles/install/local.dir
 /home/blackeagle/projects/coin-app/build/CMakeFiles/install/strip.dir
 /home/blackeagle/projects/coin-app/build/tests/CMakeFiles/e2e_tests.dir
+/home/blackeagle/projects/coin-app/build/tests/CMakeFiles/integration_tests.dir
 /home/blackeagle/projects/coin-app/build/tests/CMakeFiles/test.dir
 /home/blackeagle/projects/coin-app/build/tests/CMakeFiles/edit_cache.dir
 /home/blackeagle/projects/coin-app/build/tests/CMakeFiles/rebuild_cache.dir

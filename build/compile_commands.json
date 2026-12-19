@@ -7,6 +7,18 @@
 },
 {
   "directory": "/home/blackeagle/projects/coin-app/build",
+  "command": "/usr/bin/c++  -I/home/blackeagle/projects/coin-app/src -O3 -DNDEBUG -std=c++26 -o CMakeFiles/collection_lib.dir/src/collections/collection_repository.cpp.o -c /home/blackeagle/projects/coin-app/src/collections/collection_repository.cpp",
+  "file": "/home/blackeagle/projects/coin-app/src/collections/collection_repository.cpp",
+  "output": "CMakeFiles/collection_lib.dir/src/collections/collection_repository.cpp.o"
+},
+{
+  "directory": "/home/blackeagle/projects/coin-app/build",
+  "command": "/usr/bin/c++ -DASIO_STANDALONE -I/home/blackeagle/projects/coin-app/src -O3 -DNDEBUG -std=c++26 -o CMakeFiles/web_lib.dir/src/web/collection_handlers.cpp.o -c /home/blackeagle/projects/coin-app/src/web/collection_handlers.cpp",
+  "file": "/home/blackeagle/projects/coin-app/src/web/collection_handlers.cpp",
+  "output": "CMakeFiles/web_lib.dir/src/web/collection_handlers.cpp.o"
+},
+{
+  "directory": "/home/blackeagle/projects/coin-app/build",
   "command": "/usr/bin/c++ -DASIO_STANDALONE -I/home/blackeagle/projects/coin-app/src -O3 -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/coin_app.dir/src/main.cpp.o -c /home/blackeagle/projects/coin-app/src/main.cpp",
   "file": "/home/blackeagle/projects/coin-app/src/main.cpp",
   "output": "CMakeFiles/coin_app.dir/src/main.cpp.o"
@@ -16,6 +28,12 @@
   "command": "/usr/bin/c++ -DCOINAPP_BINARY=\\\"/home/blackeagle/projects/coin-app/build/coin_app\\\" -DCOINAPP_ENV_WRAPPER=\\\"/home/blackeagle/projects/coin-app/tests/run_with_env.sh\\\" -DCOINAPP_TEST_ENV=\\\"/home/blackeagle/projects/coin-app/config/.env.test\\\" -I/home/blackeagle/projects/coin-app/src -I/home/blackeagle/projects/coin-app/build/_deps/cpr-src/include -I/home/blackeagle/projects/coin-app/build/_deps/cpr-build/cpr_generated_includes -I/home/blackeagle/projects/coin-app/build/_deps/curl-src/include -O3 -DNDEBUG -std=c++26 -o CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o -c /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp",
   "file": "/home/blackeagle/projects/coin-app/tests/e2e_tests.cpp",
   "output": "tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o"
+},
+{
+  "directory": "/home/blackeagle/projects/coin-app/build/tests",
+  "command": "/usr/bin/c++  -I/home/blackeagle/projects/coin-app/tests/§{CMAKE_SOURCE_DIR}/src -I/home/blackeagle/projects/coin-app/src -O3 -DNDEBUG -std=c++26 -o CMakeFiles/integration_tests.dir/test_collection_repository.cpp.o -c /home/blackeagle/projects/coin-app/tests/test_collection_repository.cpp",
+  "file": "/home/blackeagle/projects/coin-app/tests/test_collection_repository.cpp",
+  "output": "tests/CMakeFiles/integration_tests.dir/test_collection_repository.cpp.o"
 },
 {
   "directory": "/home/blackeagle/projects/coin-app/build/_deps/zlib-build",
