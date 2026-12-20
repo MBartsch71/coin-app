@@ -21,6 +21,10 @@ namespace collections {
             auto list_all() const
                 -> std::expected<std::vector<Collection>, CollectionRepositoryError>;
 
+            auto add_collection(const std::string& name, const std::string& owner) const 
+                -> std::expected<int64_t, CollectionRepositoryError>;
+            
+
         private:
             std::string connection_string_;
     };

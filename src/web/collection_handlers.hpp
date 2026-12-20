@@ -10,6 +10,10 @@ namespace web {
     auto list_collections(const collections::CollectionRepository& repo)
         -> crow::response;
 
+    auto create_collection(const crow::request& req,
+                           const collections::CollectionRepository& repo)
+        -> crow::response;
+
 }
 
 #endif // COINAPP_WEB_COLLECTION_HANDLERS_HPP

@@ -5,7 +5,8 @@
 #include <string>
 #include <algorithm>
 
-TEST_CASE("CollectionRepository lists collections from the database", "[collection_repository][integration]") {
+TEST_CASE("CollectionRepository lists collections from the database", 
+          "[collection_repository][integration]") {
     
     auto ctx = test_db::make_context();
     
@@ -28,5 +29,40 @@ TEST_CASE("CollectionRepository lists collections from the database", "[collecti
     CHECK(it->owner == "TEST_User1");
 
     ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+}
 
+TEST_CASE("CollectionRepository adds a collection and validates input",
+          "[collection_repository][integration]") {
+
+    auto ctx = test_db::make_context();
+
+    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+
+    collections::CollectionRepository repo{ctx.connection_string};
+
+    // 1. Happy path: id returned, row readble via list_all
+    auto created = repo.add_collection("TEST_Silver", "TEST_User2");
+    REQUIRE(created.has_value());
+    CHECK(created.value() > 0);
+
+    auto all = repo.list_all();
+    REQUIRE(all.has_value());
+    auto it = std::ranges::find_if(all.value(), [](const collections::Collection& c) {
+        return c.name == "TEST_Silver";
+    });
+
+    REQUIRE(it != all->end());
+    CHECK(it->owner == "TEST_User2");
+    CHECK(it->id == created.value());
+
+    // 2. Contract: empty name or owner rejeted BEFORE th DB (InvalidData)
+    auto no_name = repo.add_collection("", "TEST_User2");
+    REQUIRE_FALSE(no_name.has_value());
+    CHECK(no_name.error() == collections::CollectionRepositoryError::InvalidData);
+
+    auto no_owner = repo.add_collection("TEST_Silver", "");
+    REQUIRE_FALSE(no_owner.has_value());
+    CHECK(no_owner.error() == collections::CollectionRepositoryError::InvalidData);
+
+    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }

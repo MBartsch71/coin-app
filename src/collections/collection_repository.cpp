@@ -40,4 +40,34 @@ namespace collections {
         }
     }
 
+    auto CollectionRepository::add_collection(const std::string& name,
+                                              const std::string& owner) const
+        -> std::expected<int64_t, CollectionRepositoryError> {
+
+            if (name.empty() || owner.empty()) {
+                return std::unexpected{CollectionRepositoryError::InvalidData};
+            }
+
+            try {
+                pqxx::connection conn{connection_string_};
+                pqxx::work tx{conn};
+
+                auto row = tx.exec(
+                    pqxx::zview{
+                        "INSERT INTO collections (name, owner) "
+                        "VALUES ($1, $2) RETURNING id"
+                    },
+                    pqxx::params{name, owner}
+                ).one_row();
+                
+                tx.commit();
+                return row["id"].as<int64_t>();
+            } catch (const pqxx::broken_connection&) {
+                return std::unexpected{CollectionRepositoryError::ConnectionFailed};
+            } catch (const std::exception& e) {
+                std::cerr << "add collection failed: " << e.what() << '\n';
+                return std::unexpected{CollectionRepositoryError::QueryFailed};
+            }
+        }
+
 }

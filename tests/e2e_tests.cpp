@@ -30,5 +30,33 @@ TEST_CASE("E2E: api returns the collections as JSON", "[e2e]") {
     CHECK(response.text.find("TEST_User1") != std::string::npos);
 
     ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+}
 
+TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
+    auto ctx = e2e::make_context();
+
+    e2e::AppProcess app;
+    REQUIRE(ctx.wait_until_ready());
+
+    // 1. Happy path: create, then visible in the list
+    auto post = cpr::Post(
+            cpr::Url{ctx.base_url + "/api/collections"},
+            cpr::Payload{{"name", "TEST_Silver"},
+                         {"owner", "TEST_User2"}}
+    );
+    CHECK(post.status_code==201);
+    CHECK(post.text.find("\"id\"") != std::string::npos);
+
+    auto list = cpr::Get(cpr::Url{ctx.base_url + "/api/collections"});
+    REQUIRE(list.status_code == 200);
+    CHECK(list.text.find("TEST_Silver") != std::string::npos);
+
+    // 2. Contract violation: missing owner -> 400
+    auto bad = cpr::Post(
+        cpr::Url{ctx.base_url + "/api/collections"},
+        cpr::Payload{{"name", "TEST_Incomplete"}}
+    );
+    CHECK(bad.status_code == 400);
+
+    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }

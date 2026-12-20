@@ -19,5 +19,10 @@ int main() {
         return web::list_collections(repo);
     });
 
+    CROW_ROUTE(app, "/api/collections").methods(crow::HTTPMethod::Post)
+    ([&repo](const crow::request& req) {
+        return web::create_collection(req, repo);
+    });
+
     app.port(config.web_port).multithreaded().run();
 }
