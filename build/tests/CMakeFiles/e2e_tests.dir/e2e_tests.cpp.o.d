@@ -390,7 +390,7 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: \
  /home/blackeagle/projects/coin-app/build/_deps/cpr-src/include/cpr/interceptor.h \
  /home/blackeagle/projects/coin-app/build/_deps/cpr-src/include/cpr/ssl_ctx.h \
  /home/blackeagle/projects/coin-app/build/_deps/cpr-src/include/cpr/status_codes.h \
- /home/blackeagle/projects/coin-app/src/config/app_config.hpp \
+ /home/blackeagle/projects/coin-app/tests/e2e_helpers.hpp \
  /usr/include/pqxx/pqxx /usr/include/pqxx/internal/header-pre.hxx \
  /usr/include/c++/14/version /usr/include/pqxx/config-public-compiler.h \
  /usr/include/pqxx/array.hxx /usr/include/c++/14/algorithm \
@@ -433,7 +433,9 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: \
  /usr/include/pqxx/stream_from.hxx /usr/include/pqxx/stream_to.hxx \
  /usr/include/pqxx/subtransaction.hxx /usr/include/pqxx/time.hxx \
  /usr/include/pqxx/transactor.hxx \
- /usr/include/pqxx/internal/header-post.hxx /usr/include/signal.h \
+ /usr/include/pqxx/internal/header-post.hxx \
+ /home/blackeagle/projects/coin-app/src/config/app_config.hpp \
+ /usr/include/signal.h \
  /usr/include/x86_64-linux-gnu/bits/signum-generic.h \
  /usr/include/x86_64-linux-gnu/bits/signum-arch.h \
  /usr/include/x86_64-linux-gnu/bits/types/sig_atomic_t.h \

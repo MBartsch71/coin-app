@@ -63,6 +63,7 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
   _deps/curl-src/include/curl/urlapi.h \
   _deps/curl-src/include/curl/websockets.h \
   /home/blackeagle/projects/coin-app/src/config/app_config.hpp \
+  /home/blackeagle/projects/coin-app/tests/e2e_helpers.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -658,6 +659,8 @@ libconfig_lib.a:
 
 /usr/include/x86_64-linux-gnu/sys/time.h:
 
+/usr/include/x86_64-linux-gnu/sys/socket.h:
+
 /usr/include/c++/14/memory:
 
 /usr/include/c++/14/bits/stl_function.h:
@@ -848,15 +851,23 @@ _deps/curl-src/include/curl/curlver.h:
 
 /usr/include/c++/14/bits/memory_resource.h:
 
-_deps/cpr-build/cpr/libcpr.so.1.11.0:
-
-/usr/include/c++/14/bits/localefwd.h:
-
-/usr/include/catch2/internal/catch_compare_traits.hpp:
-
 /usr/include/c++/14/bits/locale_facets_nonio.h:
 
 _deps/cpr-src/include/cpr/multipart.h:
+
+/usr/include/c++/14/ios:
+
+/usr/include/asm-generic/int-ll64.h:
+
+/usr/include/c++/14/bits/nested_exception.h:
+
+/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
+
+/usr/lib/x86_64-linux-gnu/crti.o:
+
+/usr/include/c++/14/bits/locale_facets.h:
+
+/usr/include/c++/14/bits/basic_string.h:
 
 /usr/include/c++/14/bits/node_handle.h:
 
@@ -928,6 +939,14 @@ _deps/cpr-src/include/cpr/local_port.h:
 
 _deps/cpr-src/include/cpr/ssl_options.h:
 
+_deps/cpr-build/cpr/libcpr.so.1.11.0:
+
+/usr/include/c++/14/bits/localefwd.h:
+
+/usr/include/catch2/internal/catch_compare_traits.hpp:
+
+/home/blackeagle/projects/coin-app/tests/e2e_helpers.hpp:
+
 _deps/cpr-src/include/cpr/singleton.h:
 
 _deps/cpr-src/include/cpr/redirect.h:
@@ -968,8 +987,6 @@ _deps/cpr-src/include/cpr/multiperform.h:
 
 _deps/cpr-src/include/cpr/cpr.h:
 
-/usr/include/c++/14/mutex:
-
 /usr/include/c++/14/bits/max_size_type.h:
 
 _deps/cpr-src/include/cpr/callback.h:
@@ -1009,8 +1026,6 @@ _deps/cpr-src/include/cpr/buffer.h:
 /usr/include/x86_64-linux-gnu/sys/ucontext.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h:
-
-/usr/include/x86_64-linux-gnu/sys/socket.h:
 
 _deps/cpr-src/include/cpr/ssl_ctx.h:
 
@@ -1190,12 +1205,6 @@ _deps/cpr-src/include/cpr/range.h:
 
 /usr/include/c++/14/bits/stl_tree.h:
 
-/usr/include/c++/14/bits/basic_string.h:
-
-/usr/lib/x86_64-linux-gnu/crti.o:
-
-/usr/include/c++/14/bits/locale_facets.h:
-
 /usr/include/wctype.h:
 
 /usr/include/catch2/internal/catch_move_and_forward.hpp:
@@ -1225,10 +1234,6 @@ _deps/cpr-src/include/cpr/range.h:
 /usr/include/c++/14/bits/hash_bytes.h:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
-
-/usr/include/asm-generic/int-ll64.h:
-
-/usr/include/c++/14/ios:
 
 _deps/cpr-src/include/cpr/auth.h:
 
@@ -1356,9 +1361,7 @@ _deps/cpr-build/cpr_generated_includes/cpr/cprver.h:
 
 /usr/include/c++/14/bits/locale_conv.h:
 
-/usr/include/c++/14/bits/nested_exception.h:
-
-/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
+/usr/include/c++/14/mutex:
 
 /usr/include/c++/14/bits/stl_list.h:
 

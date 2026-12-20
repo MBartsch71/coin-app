@@ -64,6 +64,7 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o
  /home/blackeagle/projects/coin-app/build/_deps/curl-src/include/curl/urlapi.h
  /home/blackeagle/projects/coin-app/build/_deps/curl-src/include/curl/websockets.h
  /home/blackeagle/projects/coin-app/src/config/app_config.hpp
+ /home/blackeagle/projects/coin-app/tests/e2e_helpers.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
  /usr/include/asm-generic/errno-base.h

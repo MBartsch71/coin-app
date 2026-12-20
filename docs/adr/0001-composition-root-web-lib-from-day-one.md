@@ -1,0 +1,41 @@
+# ADR-0001: Composition-root main and web library from day one
+
+- Status: accepted
+- Date: 2026-12-19
+- Deciders: Matthias (with Hermes as mentor/reviewer)
+
+## Context
+
+The legacy coin-app started with all route handlers, form parsing, and error mapping inline in `main.cpp` (~260 lines by Phase 3). Extracting them afterwards (legacy ADR-0013) proved the value: unit-testable parsing, one error→HTTP mapping, readable wiring. The rewrite starts fresh — the question is whether to begin with the target architecture or let it evolve again.
+
+## Decision
+
+**The new app starts with the composition-root structure immediately:**
+
+- `main.cpp` only wires: load config once, construct repositories, register routes as one-line delegations.
+- Route handlers live as free functions in `src/web/` (CMake target `web_lib`), each taking its repository by `const&`.
+- Domain persistence lives in per-aggregate repositories under `src/<aggregate>/`, each its own CMake library (`collection_lib`, ...). All SQL stays inside repositories; errors cross the boundary as `std::expected` with a per-repository error enum.
+
+No mock/interface ceremony: handlers are tested against the real disposable test database via the integration suite.
+
+## Consequences
+
+### Positive
+- No second "big refactor" project; the structure that emerged as the good end-state is the starting state.
+- New aggregates follow one recipe: struct + repository + lib + handler + one-line route.
+- The integration suite (real DB) covers handlers without HTTP from day one.
+
+### Negative / Risks
+- Slightly more files/CMake targets for tiny features; accepted as the fixed cost of the recipe.
+- Per-repository error enums (rather than one shared enum) are a known duplication; revisit if a third repository repeats the pattern exactly.
+
+## Alternatives considered
+
+- Grow organically again and refactor later — rejected: the refactor cost is known and the end-state is known; repeating the detour buys nothing.
+- Shared single `web` module for all domains — current choice; split by aggregate only if a domain's handlers diverge substantially.
+- One shared error enum across repositories — considered for later; for now each repository owns its taxonomy (symmetry with legacy, `-Wall` exhaustiveness per handler).
+
+## References
+
+- Legacy coin-app ADR-0013 (web layer decomposition) — the lesson this ADR imports
+- `docs/requirements.md`

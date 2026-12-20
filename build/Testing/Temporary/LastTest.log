@@ -1,39 +1,23 @@
-Start testing: Dec 19 19:13 CET
+Start testing: Dec 20 11:38 CET
 ----------------------------------------------------------
 1/2 Testing: e2e
 1/2 Test: e2e
 Command: "/home/blackeagle/projects/coin-app/tests/run_with_env.sh" "/home/blackeagle/projects/coin-app/config/.env.test" "/home/blackeagle/projects/coin-app/build/tests/e2e_tests"
 Directory: /home/blackeagle/projects/coin-app/build/tests
-"e2e" start time: Dec 19 19:13 CET
+"e2e" start time: Dec 20 11:38 CET
 Output:
 ----------------------------------------------------------
-(2026-12-19 18:13:42) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
-(2026-12-19 18:13:42) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
-(2026-12-19 18:13:42) [INFO    ] Request: 127.0.0.1:40388 0x5607e88b9590 HTTP/1.1 GET /health
-(2026-12-19 18:13:42) [INFO    ] Response: 0x5607e88b9590 /health 200 0
-(2026-12-19 18:13:42) [INFO    ] Request: 127.0.0.1:40394 0x7fa67c000c30 HTTP/1.1 GET /health
-(2026-12-19 18:13:42) [INFO    ] Response: 0x7fa67c000c30 /health 200 0
-(2026-12-19 18:13:42) [INFO    ] Closing IO service 0x5607e88b6790
-(2026-12-19 18:13:42) [INFO    ] Closing main IO service (0x5607e88b7378)
-(2026-12-19 18:13:42) [INFO    ] Exiting.
-(2026-12-19 18:13:42) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
-(2026-12-19 18:13:42) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
-(2026-12-19 18:13:42) [INFO    ] Request: 127.0.0.1:40406 0x561800d4c590 HTTP/1.1 GET /health
-(2026-12-19 18:13:42) [INFO    ] Response: 0x561800d4c590 /health 200 0
-(2026-12-19 18:13:42) [INFO    ] Request: 127.0.0.1:40412 0x7fe664000c30 HTTP/1.1 GET /api/collections
-(2026-12-19 18:13:42) [INFO    ] Response: 0x7fe664000c30 /api/collections 200 0
-(2026-12-19 18:13:42) [INFO    ] Closing IO service 0x561800d49790
-(2026-12-19 18:13:42) [INFO    ] Closing main IO service (0x561800d4a378)
-(2026-12-19 18:13:42) [INFO    ] Exiting.
-Randomness seeded to: 2200071812
+terminate called after throwing an instance of 'std::system_error'
+  what():  bind: Address already in use
+Randomness seeded to: 4218078021
 ===============================================================================
 All tests passed (7 assertions in 2 test cases)
 
 <end of output>
-Test time =   0.25 sec
+Test time =   0.05 sec
 ----------------------------------------------------------
 Test Passed.
-"e2e" end time: Dec 19 19:13 CET
+"e2e" end time: Dec 20 11:38 CET
 "e2e" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -41,10 +25,10 @@ Test Passed.
 2/2 Test: integration
 Command: "/home/blackeagle/projects/coin-app/tests/run_with_env.sh" "/home/blackeagle/projects/coin-app/config/.env.test" "/home/blackeagle/projects/coin-app/build/tests/integration_tests"
 Directory: /home/blackeagle/projects/coin-app/build/tests
-"integration" start time: Dec 19 19:13 CET
+"integration" start time: Dec 20 11:38 CET
 Output:
 ----------------------------------------------------------
-Randomness seeded to: 3071604614
+Randomness seeded to: 2568067892
 ===============================================================================
 All tests passed (3 assertions in 1 test case)
 
@@ -52,8 +36,8 @@ All tests passed (3 assertions in 1 test case)
 Test time =   0.04 sec
 ----------------------------------------------------------
 Test Passed.
-"integration" end time: Dec 19 19:13 CET
+"integration" end time: Dec 20 11:38 CET
 "integration" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 19 19:13 CET
+End testing: Dec 20 11:38 CET
