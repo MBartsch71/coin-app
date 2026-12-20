@@ -435,6 +435,7 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: \
  /usr/include/pqxx/transactor.hxx \
  /usr/include/pqxx/internal/header-post.hxx \
  /home/blackeagle/projects/coin-app/src/config/app_config.hpp \
+ /home/blackeagle/projects/coin-app/tests/db_helpers.hpp \
  /usr/include/signal.h \
  /usr/include/x86_64-linux-gnu/bits/signum-generic.h \
  /usr/include/x86_64-linux-gnu/bits/signum-arch.h \

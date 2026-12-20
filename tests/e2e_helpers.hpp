@@ -4,6 +4,7 @@
 #include <cpr/cpr.h>
 #include <pqxx/pqxx>
 #include "config/app_config.hpp"
+#include "db_helpers.hpp"
 
 #include <chrono>
 #include <string>
@@ -19,7 +20,7 @@ namespace e2e {
     // Test environment, derived once from the .env.test that the wrapper injects
     struct Context {
         std::string base_url;
-        std::string connection_string;
+        test_db::Context db;
         
         auto wait_until_ready() -> const bool {
             for (int attempt = 0; attempt < 50; ++attempt) {
@@ -30,20 +31,13 @@ namespace e2e {
             }
             return false;   
         }
-
-        void db_exec(const std::string& sql) const {
-            pqxx::connection conn{connection_string};
-            pqxx::work tx{conn};
-            tx.exec(sql);
-            tx.commit();
-        }
     };
 
     inline auto make_context() -> Context {
         auto config = config::EnvironmentLoader::load();
         return Context{
             .base_url = "http://127.0.0.1:" + std::to_string(config.web_port),
-            .connection_string = static_cast<std::string>(config),
+            .db       = test_db::make_context(),
         };
     }
 

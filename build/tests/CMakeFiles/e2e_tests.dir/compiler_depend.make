@@ -63,6 +63,7 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-a
   _deps/curl-src/include/curl/urlapi.h \
   _deps/curl-src/include/curl/websockets.h \
   /home/blackeagle/projects/coin-app/src/config/app_config.hpp \
+  /home/blackeagle/projects/coin-app/tests/db_helpers.hpp \
   /home/blackeagle/projects/coin-app/tests/e2e_helpers.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -661,9 +662,7 @@ libconfig_lib.a:
 
 /usr/include/x86_64-linux-gnu/sys/socket.h:
 
-/usr/include/c++/14/memory:
-
-/usr/include/c++/14/bits/stl_function.h:
+/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
 
 /usr/include/c++/14/locale:
 
@@ -777,6 +776,10 @@ _deps/curl-src/include/curl/curlver.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
 
+/usr/include/c++/14/bits/stl_function.h:
+
+/usr/include/c++/14/memory:
+
 /usr/include/c++/14/deque:
 
 /usr/include/pqxx/internal/encoding_group.hxx:
@@ -868,6 +871,8 @@ _deps/cpr-src/include/cpr/multipart.h:
 /usr/include/c++/14/bits/locale_facets.h:
 
 /usr/include/c++/14/bits/basic_string.h:
+
+/usr/include/c++/14/bits/locale_conv.h:
 
 /usr/include/c++/14/bits/node_handle.h:
 
@@ -1062,6 +1067,12 @@ _deps/curl-src/include/curl/options.h:
 /home/blackeagle/projects/coin-app/src/config/app_config.hpp:
 
 _deps/cpr-src/include/cpr/interceptor.h:
+
+/home/blackeagle/projects/coin-app/tests/db_helpers.hpp:
+
+/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
+
+/usr/include/x86_64-linux-gnu/gnu/stubs.h:
 
 /usr/include/c++/14/bits/stl_multiset.h:
 
@@ -1305,6 +1316,10 @@ _deps/cpr-src/include/cpr/payload.h:
 
 /usr/include/x86_64-linux-gnu/c++/14/bits/basic_file.h:
 
+/usr/include/c++/14/iosfwd:
+
+/usr/include/x86_64-linux-gnu/c++/14/bits/gthr.h:
+
 /usr/include/c++/14/bits/cxxabi_forced.h:
 
 /usr/include/c++/14/bits/stringfwd.h:
@@ -1354,12 +1369,6 @@ _deps/cpr-build/cpr_generated_includes/cpr/cprver.h:
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
 /usr/include/libintl.h:
-
-/usr/include/x86_64-linux-gnu/c++/14/bits/gthr.h:
-
-/usr/include/c++/14/iosfwd:
-
-/usr/include/c++/14/bits/locale_conv.h:
 
 /usr/include/c++/14/mutex:
 
@@ -1794,9 +1803,3 @@ _deps/cpr-src/include/cpr/cert_info.h:
 /usr/include/pqxx/internal/result_iter.hxx:
 
 /usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
-
-/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
-
-/usr/include/x86_64-linux-gnu/gnu/stubs.h:
-
-/usr/include/x86_64-linux-gnu/sys/single_threaded.h:

@@ -1,25 +1,19 @@
 #include <catch2/catch_test_macros.hpp>
 #include "config/app_config.hpp"
 #include "collections/collection_repository.hpp"
-#include <pqxx/pqxx>
+#include "db_helpers.hpp"
 #include <string>
 #include <algorithm>
 
 TEST_CASE("CollectionRepository lists collections from the database", "[collection_repository][integration]") {
     
-    auto config = config::EnvironmentLoader::load();
-    std::string conn_str = static_cast<std::string>(config);
+    auto ctx = test_db::make_context();
     
-    {
-        pqxx::connection conn{conn_str};
-        pqxx::work tx{conn};
-        tx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
-        tx.exec("INSERT INTO collections (name, owner) "
-                "VALUES ('TEST_Gold', 'TEST_Matthias')");
-        tx.commit();
-    }   
+    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+    ctx.exec("INSERT INTO collections (name, owner) "
+             "VALUES ('TEST_Gold', 'TEST_User1')");
 
-    collections::CollectionRepository repo{conn_str};
+    collections::CollectionRepository repo{ctx.connection_string};
     auto result = repo.list_all();
 
     REQUIRE(result.has_value());
@@ -30,13 +24,9 @@ TEST_CASE("CollectionRepository lists collections from the database", "[collecti
     });
 
     REQUIRE(it != all.end());
-    CHECK(it->owner == "TEST_Matthias");
+    CHECK(it->name == "TEST_Gold");
+    CHECK(it->owner == "TEST_User1");
 
-    {
-        pqxx::connection conn{conn_str};
-        pqxx::work tx{conn};
-        tx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
-        tx.commit();
-    }
+    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 
 }
