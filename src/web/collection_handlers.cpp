@@ -4,19 +4,39 @@
 
 namespace web {
 
+    namespace {
+
+        // One mapping from repository errors to HTTP (ADR-0001)
+        // query_msg differentiates the 500 text per operation
+        auto to_response(collections::CollectionRepositoryError err,
+                         const char* query_msg)
+            -> crow::response {
+                switch (err) {
+                    case collections::CollectionRepositoryError::ConnectionFailed:
+                        return crow::response(503, "Database unavailable");
+                    case collections::CollectionRepositoryError::QueryFailed:
+                        return crow::response(500, "Could not load collections");
+                    case collections::CollectionRepositoryError::InvalidData:
+                        return crow::response(400, "Invalid request data");
+                }
+                return crow::response(500);
+            }
+            
+        // Empty string and absent are the same thing (ADR-0012 pattern)
+        auto get_nonempty(const crow::query_string& form, const char* key)
+            -> std::optional<std::string> {
+                if (const char* v = form.get(key); v != nullptr && *v != '\0') {
+                    return std::string{v};
+                }
+                return std::nullopt;
+            }
+    } // namespace
+
     auto list_collections(const collections::CollectionRepository& repo)
         -> crow::response {
         auto result = repo.list_all();
         if (!result) {
-            switch (result.error()) {
-                case collections::CollectionRepositoryError::ConnectionFailed:
-                    return crow::response(503, "Database unavailable");
-                case collections::CollectionRepositoryError::QueryFailed:
-                    return crow::response(500, "Could not load collections");
-                case collections::CollectionRepositoryError::InvalidData:
-                    return crow::response(400, "Invalid request data");
-            }
-            return crow::response(500);
+            return to_response(result.error(), "Could not load collection");
         }
 
         auto items = crow::json::wvalue::list();
@@ -33,18 +53,6 @@ namespace web {
         return crow::response{out};
     }
 
-    namespace {
-
-        // Empty string and absent are the same thing (ADR-0012 pattern)
-        auto get_nonempty(const crow::query_string& form, const char* key)
-            -> std::optional<std::string> {
-                if (const char* v = form.get(key); v != nullptr && *v != '\0') {
-                    return std::string{v};
-                }
-                return std::nullopt;
-            }
-    } // namespace
-
     auto create_collection(const crow::request& req,
                            const collections::CollectionRepository& repo)
         -> crow::response {
@@ -59,15 +67,7 @@ namespace web {
 
             auto result = repo.add_collection(*name, *owner);
             if (!result) {
-                switch (result.error()) {
-                    case collections::CollectionRepositoryError::ConnectionFailed:
-                        return crow::response(503, "Database unavailable");
-                    case collections::CollectionRepositoryError::InvalidData:
-                        return crow::response(400, "Invalid collection data");
-                    case collections::CollectionRepositoryError::QueryFailed:
-                        return crow::response(500, "Could not create collection");
-                }
-                return crow::response(500);
+                return to_response(result.error(), "Could not create collection");
             }
 
             crow::json::wvalue out;

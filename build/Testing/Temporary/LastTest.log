@@ -1,52 +1,52 @@
-Start testing: Dec 20 17:31 CET
+Start testing: Dec 20 18:12 CET
 ----------------------------------------------------------
 1/2 Testing: e2e
 1/2 Test: e2e
 Command: "/home/blackeagle/projects/coin-app/tests/run_with_env.sh" "/home/blackeagle/projects/coin-app/config/.env.test" "/home/blackeagle/projects/coin-app/build/tests/e2e_tests"
 Directory: /home/blackeagle/projects/coin-app/build/tests
-"e2e" start time: Dec 20 17:31 CET
+"e2e" start time: Dec 20 18:12 CET
 Output:
 ----------------------------------------------------------
-(2026-12-20 16:31:44) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
-(2026-12-20 16:31:44) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42042 0x55a37f4aa6a0 HTTP/1.1 GET /health
-(2026-12-20 16:31:44) [INFO    ] Response: 0x55a37f4aa6a0 /health 200 0
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42044 0x7f91e0000c30 HTTP/1.1 GET /health
-(2026-12-20 16:31:44) [INFO    ] Response: 0x7f91e0000c30 /health 200 0
-(2026-12-20 16:31:44) [INFO    ] Closing IO service 0x55a37f4a8790
-(2026-12-20 16:31:44) [INFO    ] Closing main IO service (0x55a37f4a9938)
-(2026-12-20 16:31:44) [INFO    ] Exiting.
-(2026-12-20 16:31:44) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
-(2026-12-20 16:31:44) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42058 0x56373728e6a0 HTTP/1.1 GET /health
-(2026-12-20 16:31:44) [INFO    ] Response: 0x56373728e6a0 /health 200 0
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42062 0x7fbd90000c30 HTTP/1.1 GET /api/collections
-(2026-12-20 16:31:44) [INFO    ] Response: 0x7fbd90000c30 /api/collections 200 0
-(2026-12-20 16:31:44) [INFO    ] Closing IO service 0x56373728c790
-(2026-12-20 16:31:44) [INFO    ] Closing main IO service (0x56373728d938)
-(2026-12-20 16:31:44) [INFO    ] Exiting.
-(2026-12-20 16:31:44) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
-(2026-12-20 16:31:44) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42080 0x558a8581a6a0 HTTP/1.1 GET /health
-(2026-12-20 16:31:44) [INFO    ] Response: 0x558a8581a6a0 /health 200 0
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42096 0x7f5f4c000c30 HTTP/1.1 POST /api/collections
-(2026-12-20 16:31:44) [INFO    ] Response: 0x7f5f4c000c30 /api/collections 201 0
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42102 0x7f5f4c002170 HTTP/1.1 GET /api/collections
-(2026-12-20 16:31:44) [INFO    ] Response: 0x7f5f4c002170 /api/collections 200 0
-(2026-12-20 16:31:44) [INFO    ] Request: 127.0.0.1:42110 0x7f5f4c003760 HTTP/1.1 POST /api/collections
-(2026-12-20 16:31:44) [INFO    ] Response: 0x7f5f4c003760 /api/collections 400 0
-(2026-12-20 16:31:44) [INFO    ] Closing IO service 0x558a85818790
-(2026-12-20 16:31:44) [INFO    ] Closing main IO service (0x558a85819938)
-(2026-12-20 16:31:44) [INFO    ] Exiting.
-Randomness seeded to: 1874397563
+(2026-12-20 17:12:54) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
+(2026-12-20 17:12:54) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59338 0x557c40e736a0 HTTP/1.1 GET /health
+(2026-12-20 17:12:54) [INFO    ] Response: 0x557c40e736a0 /health 200 0
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59342 0x7fed6c000c30 HTTP/1.1 GET /health
+(2026-12-20 17:12:54) [INFO    ] Response: 0x7fed6c000c30 /health 200 0
+(2026-12-20 17:12:54) [INFO    ] Closing IO service 0x557c40e71790
+(2026-12-20 17:12:54) [INFO    ] Closing main IO service (0x557c40e72938)
+(2026-12-20 17:12:54) [INFO    ] Exiting.
+(2026-12-20 17:12:54) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
+(2026-12-20 17:12:54) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59372 0x55fa1a7eb6a0 HTTP/1.1 GET /health
+(2026-12-20 17:12:54) [INFO    ] Response: 0x55fa1a7eb6a0 /health 200 0
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59376 0x7fbb60000c30 HTTP/1.1 GET /api/collections
+(2026-12-20 17:12:54) [INFO    ] Response: 0x7fbb60000c30 /api/collections 200 0
+(2026-12-20 17:12:54) [INFO    ] Closing IO service 0x55fa1a7e9790
+(2026-12-20 17:12:54) [INFO    ] Closing main IO service (0x55fa1a7ea938)
+(2026-12-20 17:12:54) [INFO    ] Exiting.
+(2026-12-20 17:12:54) [INFO    ] Crow/1.2.1 server is running at http://0.0.0.0:9001 using 2 threads
+(2026-12-20 17:12:54) [INFO    ] Call `app.loglevel(crow::LogLevel::Warning)` to hide Info level logs.
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59390 0x5603327486a0 HTTP/1.1 GET /health
+(2026-12-20 17:12:54) [INFO    ] Response: 0x5603327486a0 /health 200 0
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59400 0x7f4b04000c30 HTTP/1.1 POST /api/collections
+(2026-12-20 17:12:54) [INFO    ] Response: 0x7f4b04000c30 /api/collections 201 0
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59402 0x7f4b04002170 HTTP/1.1 GET /api/collections
+(2026-12-20 17:12:54) [INFO    ] Response: 0x7f4b04002170 /api/collections 200 0
+(2026-12-20 17:12:54) [INFO    ] Request: 127.0.0.1:59416 0x7f4b04003760 HTTP/1.1 POST /api/collections
+(2026-12-20 17:12:54) [INFO    ] Response: 0x7f4b04003760 /api/collections 400 0
+(2026-12-20 17:12:54) [INFO    ] Closing IO service 0x560332746790
+(2026-12-20 17:12:54) [INFO    ] Closing main IO service (0x560332747938)
+(2026-12-20 17:12:54) [INFO    ] Exiting.
+Randomness seeded to: 1903365310
 ===============================================================================
 All tests passed (13 assertions in 3 test cases)
 
 <end of output>
-Test time =   0.41 sec
+Test time =   0.40 sec
 ----------------------------------------------------------
 Test Passed.
-"e2e" end time: Dec 20 17:31 CET
+"e2e" end time: Dec 20 18:12 CET
 "e2e" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -54,19 +54,19 @@ Test Passed.
 2/2 Test: integration
 Command: "/home/blackeagle/projects/coin-app/tests/run_with_env.sh" "/home/blackeagle/projects/coin-app/config/.env.test" "/home/blackeagle/projects/coin-app/build/tests/integration_tests"
 Directory: /home/blackeagle/projects/coin-app/build/tests
-"integration" start time: Dec 20 17:31 CET
+"integration" start time: Dec 20 18:12 CET
 Output:
 ----------------------------------------------------------
-Randomness seeded to: 3080687786
+Randomness seeded to: 2250708300
 ===============================================================================
 All tests passed (14 assertions in 2 test cases)
 
 <end of output>
-Test time =   0.09 sec
+Test time =   0.10 sec
 ----------------------------------------------------------
 Test Passed.
-"integration" end time: Dec 20 17:31 CET
+"integration" end time: Dec 20 18:12 CET
 "integration" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 20 17:31 CET
+End testing: Dec 20 18:12 CET
