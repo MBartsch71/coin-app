@@ -23,6 +23,11 @@ namespace test_db {
         void clean_collections() const {
             exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
         }
+
+        // Fixture contract (ADR-0002): remove TEST_-prefixed catalog entries
+        void clean_catalog_entries() const {
+            exec("DELETE FROM catalog_entries WHERE title LIKE 'TEST_%'");
+        }
         
     };
 
@@ -37,6 +42,21 @@ namespace test_db {
 
             ScopedCollectionsCleanup(const ScopedCollectionsCleanup&) = delete;
             ScopedCollectionsCleanup& operator=(const ScopedCollectionsCleanup&) = delete;
+
+        private:
+            const Context& db_;
+    };
+
+    // Cleans TEST_prefixed catalog entries on destruction
+    class ScopedCatalogCleanup {
+        public:
+            explicit ScopedCatalogCleanup(const Context& db) : db_{db} {
+                db_.clean_catalog_entries();
+            }
+            ~ScopedCatalogCleanup() { db_.clean_catalog_entries(); }
+
+            ScopedCatalogCleanup(const ScopedCatalogCleanup&) = delete;
+            ScopedCatalogCleanup& operator=(const ScopedCatalogCleanup&) = delete;
 
         private:
             const Context& db_;

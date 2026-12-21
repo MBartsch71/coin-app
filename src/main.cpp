@@ -1,11 +1,16 @@
 #include <crow.h>
 #include "config/app_config.hpp"
 #include "collections/collection_repository.hpp"
+#include "catalog/catalog_repository.hpp"
 #include "web/collection_handlers.hpp"
+#include "web/catalog_handlers.hpp"
 
 int main() {
     auto config = config::EnvironmentLoader::load();
-    collections::CollectionRepository repo{static_cast<std::string>(config)};
+    const std::string conn_str = static_cast<std::string>(config);
+
+    collections::CollectionRepository collection_repo{conn_str};
+    catalog::CatalogRepository catalog_repo{conn_str};
     
     crow::SimpleApp app;
 
@@ -15,13 +20,18 @@ int main() {
     });
 
     CROW_ROUTE(app, "/api/collections")
-    ([&repo]() {
-        return web::list_collections(repo);
+    ([&collection_repo]() {
+        return web::list_collections(collection_repo);
     });
 
     CROW_ROUTE(app, "/api/collections").methods(crow::HTTPMethod::Post)
-    ([&repo](const crow::request& req) {
-        return web::create_collection(req, repo);
+    ([&collection_repo](const crow::request& req) {
+        return web::create_collection(req, collection_repo);
+    });
+
+    CROW_ROUTE(app, "/api/catalog")
+    ([&catalog_repo]() {
+        return web::list_catalog(catalog_repo);
     });
 
     app.port(config.web_port).multithreaded().run();
