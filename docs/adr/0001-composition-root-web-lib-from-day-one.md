@@ -23,6 +23,13 @@ No mock/interface ceremony: handlers are tested against the real disposable test
 ### Positive
 - No second "big refactor" project; the structure that emerged as the good end-state is the starting state.
 - New aggregates follow one recipe: struct + repository + lib + handler + one-line route.
+  **Four CMake touchpoints per aggregate** (verified by slices 1 and 4):
+  1. `add_library(<agg>_lib ...)` in root `CMakeLists.txt`
+  2. `target_link_libraries(<agg>_lib PRIVATE PkgConfig::PQXX)`
+  3. test source registered in `tests/CMakeLists.txt` (`integration_tests` sources)
+  4. `<agg>_lib` added to the consuming targets (test binary, `web_lib`)
+  Missing any produces a characteristic failure: missing include dir -> file-not-found;
+  missing test source -> phantom green; missing lib link -> undefined reference.
 - The integration suite (real DB) covers handlers without HTTP from day one.
 
 ### Negative / Risks
