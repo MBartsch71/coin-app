@@ -12,7 +12,7 @@ if(NOT DEFINED CMAKE_INSTALL_CONFIG_NAME)
     string(REGEX REPLACE "^[^A-Za-z0-9_]+" ""
            CMAKE_INSTALL_CONFIG_NAME "${BUILD_TYPE}")
   else()
-    set(CMAKE_INSTALL_CONFIG_NAME "Release")
+    set(CMAKE_INSTALL_CONFIG_NAME "Debug")
   endif()
   message(STATUS "Install configuration: \"${CMAKE_INSTALL_CONFIG_NAME}\"")
 endif()
@@ -44,8 +44,8 @@ endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
   foreach(file
-      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so.4.8.0"
-      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so.4"
+      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl-d.so.4.8.0"
+      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl-d.so.4"
       )
     if(EXISTS "${file}" AND
        NOT IS_SYMLINK "${file}")
@@ -55,12 +55,12 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     endif()
   endforeach()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES
-    "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl.so.4.8.0"
-    "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl.so.4"
+    "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl-d.so.4.8.0"
+    "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl-d.so.4"
     )
   foreach(file
-      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so.4.8.0"
-      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl.so.4"
+      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl-d.so.4.8.0"
+      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/libcurl-d.so.4"
       )
     if(EXISTS "${file}" AND
        NOT IS_SYMLINK "${file}")
@@ -72,7 +72,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl.so")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE SHARED_LIBRARY FILES "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl-d.so")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT

@@ -66,3 +66,26 @@ TEST_CASE("CollectionRepository adds a collection and validates input",
 
     ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }
+
+TEST_CASE("CollectionRepository reports duplicates by SQLSTATE",
+          "[collection_repository][integration]") {
+    
+    auto ctx = test_db::make_context();
+
+    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+
+    collections::CollectionRepository repo{ctx.connection_string};
+
+    auto first = repo.add_collection("TEST_Decuplo", "TEST_User3");
+    REQUIRE(first.has_value());
+
+    auto second = repo.add_collection("TEST_Decuplo", "TEST_User3");
+    REQUIRE_FALSE(second.has_value());
+    CHECK(second.error() == collections::CollectionRepositoryError::Duplicate);
+
+    // Same name, different owner is NOT a duplicate (unique is on (owner, name))
+    auto other_owner = repo.add_collection("TEST_Decuplo", "TEST_OtherOwner");
+    CHECK(other_owner.has_value());
+
+    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+}

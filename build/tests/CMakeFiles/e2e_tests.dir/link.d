@@ -11,7 +11,7 @@ e2e_tests: \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
   /usr/lib/x86_64-linux-gnu/libz.so \
-  ../_deps/curl-build/lib/libcurl.so.4.8.0 \
+  ../_deps/curl-build/lib/libcurl-d.so.4.8.0 \
   /usr/lib/gcc/x86_64-linux-gnu/14/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/libm.so \
@@ -38,7 +38,7 @@ e2e_tests: \
   /usr/lib/gcc/x86_64-linux-gnu/14/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/14/crtendS.o \
   /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crtn.o \
-  ../_deps/curl-build/lib/libcurl.so.4.8.0 \
+  ../_deps/curl-build/lib/libcurl-d.so.4.8.0 \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
   /lib64/ld-linux-x86-64.so.2 \
@@ -80,7 +80,7 @@ CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libz.so:
 
-../_deps/curl-build/lib/libcurl.so.4.8.0:
+../_deps/curl-build/lib/libcurl-d.so.4.8.0:
 
 /usr/lib/gcc/x86_64-linux-gnu/14/libstdc++.so:
 
@@ -134,7 +134,7 @@ CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crtn.o:
 
-../_deps/curl-build/lib/libcurl.so.4.8.0:
+../_deps/curl-build/lib/libcurl-d.so.4.8.0:
 
 /usr/lib/x86_64-linux-gnu/libssl.so:
 

@@ -17,7 +17,6 @@ _deps/zlib-build/CMakeFiles/zlib.dir/arch/x86/chunkset_sse2.c.o: \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
  /usr/include/x86_64-linux-gnu/bits/floatn.h \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
- /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/types.h \
@@ -26,7 +25,15 @@ _deps/zlib-build/CMakeFiles/zlib.dir/arch/x86/chunkset_sse2.c.o: \
  /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+ /usr/include/x86_64-linux-gnu/bits/stdint-least.h /usr/include/stdio.h \
+ /usr/lib/gcc/x86_64-linux-gnu/14/include/stdarg.h \
+ /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
+ /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
+ /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+ /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+ /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
+ /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+ /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/immintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/x86gprintrin.h \
  /usr/lib/gcc/x86_64-linux-gnu/14/include/ia32intrin.h \
@@ -133,7 +140,6 @@ _deps/zlib-build/CMakeFiles/zlib.dir/arch/x86/chunkset_sse2.c.o: \
  /home/blackeagle/projects/coin-app/build/_deps/zlib-src/zendian.h \
  /home/blackeagle/projects/coin-app/build/_deps/zlib-src/zutil.h \
  /home/blackeagle/projects/coin-app/build/_deps/zlib-build/zlib.h \
- /usr/lib/gcc/x86_64-linux-gnu/14/include/stdarg.h \
  /home/blackeagle/projects/coin-app/build/_deps/zlib-build/zconf.h \
  /home/blackeagle/projects/coin-app/build/_deps/zlib-build/zlib_name_mangling.h \
  /usr/include/x86_64-linux-gnu/sys/types.h \

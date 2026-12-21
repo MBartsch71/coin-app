@@ -18,6 +18,8 @@ namespace web {
                         return crow::response(500, "Could not load collections");
                     case collections::CollectionRepositoryError::InvalidData:
                         return crow::response(400, "Invalid request data");
+                    case collections::CollectionRepositoryError::Duplicate:
+                        return crow::response(409, "Collection already exists");
                 }
                 return crow::response(500);
             }

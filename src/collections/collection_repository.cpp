@@ -64,6 +64,8 @@ namespace collections {
                 return row["id"].as<int64_t>();
             } catch (const pqxx::broken_connection&) {
                 return std::unexpected{CollectionRepositoryError::ConnectionFailed};
+            } catch (const pqxx::unique_violation&) {
+                return std::unexpected{CollectionRepositoryError::Duplicate};    
             } catch (const std::exception& e) {
                 std::cerr << "add collection failed: " << e.what() << '\n';
                 return std::unexpected{CollectionRepositoryError::QueryFailed};

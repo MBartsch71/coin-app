@@ -29,7 +29,7 @@ libcpr.so.1.11.0: \
   CMakeFiles/cpr.dir/ssl_ctx.cpp.o \
   CMakeFiles/cpr.dir/curlmultiholder.cpp.o \
   CMakeFiles/cpr.dir/multiperform.cpp.o \
-  ../../curl-build/lib/libcurl.so.4.8.0 \
+  ../../curl-build/lib/libcurl-d.so.4.8.0 \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
   /usr/lib/gcc/x86_64-linux-gnu/14/libstdc++.so \
@@ -117,7 +117,7 @@ CMakeFiles/cpr.dir/curlmultiholder.cpp.o:
 
 CMakeFiles/cpr.dir/multiperform.cpp.o:
 
-../../curl-build/lib/libcurl.so.4.8.0:
+../../curl-build/lib/libcurl-d.so.4.8.0:
 
 /usr/lib/x86_64-linux-gnu/libssl.so:
 

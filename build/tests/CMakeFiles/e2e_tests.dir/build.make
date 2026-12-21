@@ -76,15 +76,15 @@ tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: tests/CMakeFiles/e2e_tests.dir/f
 tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp
 tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o: tests/CMakeFiles/e2e_tests.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/blackeagle/projects/coin-app/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o"
-	cd /home/blackeagle/projects/coin-app/build/tests && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o -MF CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o.d -o CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o -c /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp
+	cd /home/blackeagle/projects/coin-app/build/tests && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o -MF CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o.d -o CMakeFiles/e2e_tests.dir/e2e_tests.cpp.o -c /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp
 
 tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/e2e_tests.dir/e2e_tests.cpp.i"
-	cd /home/blackeagle/projects/coin-app/build/tests && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp > CMakeFiles/e2e_tests.dir/e2e_tests.cpp.i
+	cd /home/blackeagle/projects/coin-app/build/tests && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp > CMakeFiles/e2e_tests.dir/e2e_tests.cpp.i
 
 tests/CMakeFiles/e2e_tests.dir/e2e_tests.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/e2e_tests.dir/e2e_tests.cpp.s"
-	cd /home/blackeagle/projects/coin-app/build/tests && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp -o CMakeFiles/e2e_tests.dir/e2e_tests.cpp.s
+	cd /home/blackeagle/projects/coin-app/build/tests && /usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/blackeagle/projects/coin-app/tests/e2e_tests.cpp -o CMakeFiles/e2e_tests.dir/e2e_tests.cpp.s
 
 # Object files for target e2e_tests
 e2e_tests_OBJECTS = \
@@ -104,7 +104,7 @@ tests/e2e_tests: /usr/lib/x86_64-linux-gnu/libpqxx.so
 tests/e2e_tests: /usr/lib/x86_64-linux-gnu/libssl.so
 tests/e2e_tests: /usr/lib/x86_64-linux-gnu/libcrypto.so
 tests/e2e_tests: /usr/lib/x86_64-linux-gnu/libz.so
-tests/e2e_tests: _deps/curl-build/lib/libcurl.so.4.8.0
+tests/e2e_tests: _deps/curl-build/lib/libcurl-d.so.4.8.0
 tests/e2e_tests: tests/CMakeFiles/e2e_tests.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/blackeagle/projects/coin-app/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable e2e_tests"
 	cd /home/blackeagle/projects/coin-app/build/tests && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/e2e_tests.dir/link.txt --verbose=$(VERBOSE)

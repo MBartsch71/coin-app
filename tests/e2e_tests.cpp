@@ -60,3 +60,23 @@ TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
 
     ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }
+
+TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]") {
+    auto ctx = e2e::make_context();
+
+    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+
+    e2e::AppProcess app;
+    REQUIRE(ctx.wait_until_ready());
+
+    const cpr::Payload payload{{"name", "TEST_Decuplo"},
+                               {"owner", "TEST_User3"}};
+
+    auto first = cpr::Post(cpr::Url{ctx.base_url + "/api/collections"}, payload);
+    REQUIRE(first.status_code == 201);
+
+    auto second = cpr::Post(cpr::Url{ctx.base_url + "/api/collections"}, payload);
+    REQUIRE(second.status_code == 409);
+
+    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+}

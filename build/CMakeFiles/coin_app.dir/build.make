@@ -76,15 +76,15 @@ CMakeFiles/coin_app.dir/src/main.cpp.o: CMakeFiles/coin_app.dir/flags.make
 CMakeFiles/coin_app.dir/src/main.cpp.o: /home/blackeagle/projects/coin-app/src/main.cpp
 CMakeFiles/coin_app.dir/src/main.cpp.o: CMakeFiles/coin_app.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/blackeagle/projects/coin-app/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/coin_app.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coin_app.dir/src/main.cpp.o -MF CMakeFiles/coin_app.dir/src/main.cpp.o.d -o CMakeFiles/coin_app.dir/src/main.cpp.o -c /home/blackeagle/projects/coin-app/src/main.cpp
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/coin_app.dir/src/main.cpp.o -MF CMakeFiles/coin_app.dir/src/main.cpp.o.d -o CMakeFiles/coin_app.dir/src/main.cpp.o -c /home/blackeagle/projects/coin-app/src/main.cpp
 
 CMakeFiles/coin_app.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/coin_app.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/blackeagle/projects/coin-app/src/main.cpp > CMakeFiles/coin_app.dir/src/main.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/blackeagle/projects/coin-app/src/main.cpp > CMakeFiles/coin_app.dir/src/main.cpp.i
 
 CMakeFiles/coin_app.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/coin_app.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/blackeagle/projects/coin-app/src/main.cpp -o CMakeFiles/coin_app.dir/src/main.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/blackeagle/projects/coin-app/src/main.cpp -o CMakeFiles/coin_app.dir/src/main.cpp.s
 
 # Object files for target coin_app
 coin_app_OBJECTS = \

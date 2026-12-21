@@ -1,4 +1,4 @@
-libcurl.so.4.8.0: \
+libcurl-d.so.4.8.0: \
   /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crti.o \
   /usr/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o \
   CMakeFiles/libcurl_shared.dir/altsvc.c.o \

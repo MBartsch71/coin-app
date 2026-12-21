@@ -76,15 +76,15 @@ CMakeFiles/config_lib.dir/src/config/app_config.cpp.o: CMakeFiles/config_lib.dir
 CMakeFiles/config_lib.dir/src/config/app_config.cpp.o: /home/blackeagle/projects/coin-app/src/config/app_config.cpp
 CMakeFiles/config_lib.dir/src/config/app_config.cpp.o: CMakeFiles/config_lib.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/blackeagle/projects/coin-app/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/config_lib.dir/src/config/app_config.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/config_lib.dir/src/config/app_config.cpp.o -MF CMakeFiles/config_lib.dir/src/config/app_config.cpp.o.d -o CMakeFiles/config_lib.dir/src/config/app_config.cpp.o -c /home/blackeagle/projects/coin-app/src/config/app_config.cpp
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/config_lib.dir/src/config/app_config.cpp.o -MF CMakeFiles/config_lib.dir/src/config/app_config.cpp.o.d -o CMakeFiles/config_lib.dir/src/config/app_config.cpp.o -c /home/blackeagle/projects/coin-app/src/config/app_config.cpp
 
 CMakeFiles/config_lib.dir/src/config/app_config.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/config_lib.dir/src/config/app_config.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/blackeagle/projects/coin-app/src/config/app_config.cpp > CMakeFiles/config_lib.dir/src/config/app_config.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/blackeagle/projects/coin-app/src/config/app_config.cpp > CMakeFiles/config_lib.dir/src/config/app_config.cpp.i
 
 CMakeFiles/config_lib.dir/src/config/app_config.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/config_lib.dir/src/config/app_config.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/blackeagle/projects/coin-app/src/config/app_config.cpp -o CMakeFiles/config_lib.dir/src/config/app_config.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/blackeagle/projects/coin-app/src/config/app_config.cpp -o CMakeFiles/config_lib.dir/src/config/app_config.cpp.s
 
 # Object files for target config_lib
 config_lib_OBJECTS = \

@@ -24722,7 +24722,7 @@ _deps/curl-build/lib/CMakeFiles/libcurl_shared.dir/ws.c.o: _deps/curl-src/lib/ws
   /usr/lib/linux/uapi/x86/asm/socket.h \
   /usr/lib/linux/uapi/x86/asm/sockios.h
 
-_deps/curl-build/lib/libcurl.so: /lib/x86_64-linux-gnu/libc.so.6 \
+_deps/curl-build/lib/libcurl-d.so: /lib/x86_64-linux-gnu/libc.so.6 \
   /lib64/ld-linux-x86-64.so.2 \
   /usr/lib/x86_64-linux-gnu/crti.o \
   /usr/lib/x86_64-linux-gnu/crtn.o \

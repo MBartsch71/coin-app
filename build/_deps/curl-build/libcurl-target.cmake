@@ -53,11 +53,11 @@ set_target_properties(CURL::libcurl_shared PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "/home/blackeagle/projects/coin-app/build/_deps/curl-src/include"
 )
 
-# Import target "CURL::libcurl_shared" for configuration "Release"
-set_property(TARGET CURL::libcurl_shared APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+# Import target "CURL::libcurl_shared" for configuration "Debug"
+set_property(TARGET CURL::libcurl_shared APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(CURL::libcurl_shared PROPERTIES
-  IMPORTED_LOCATION_RELEASE "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl.so.4.8.0"
-  IMPORTED_SONAME_RELEASE "libcurl.so.4"
+  IMPORTED_LOCATION_DEBUG "/home/blackeagle/projects/coin-app/build/_deps/curl-build/lib/libcurl-d.so.4.8.0"
+  IMPORTED_SONAME_DEBUG "libcurl-d.so.4"
   )
 
 # This file does not depend on other imported targets which have

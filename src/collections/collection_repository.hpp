@@ -11,7 +11,8 @@ namespace collections {
     enum class CollectionRepositoryError {
         ConnectionFailed,
         InvalidData,
-        QueryFailed
+        QueryFailed,
+        Duplicate
     };
 
     class CollectionRepository {
