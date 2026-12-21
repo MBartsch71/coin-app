@@ -18,7 +18,8 @@ TEST_CASE("E2E: api returns the collections as JSON", "[e2e]") {
 
     // Seed: one collection in the disposable test databse
     // clean before and after (fixture contract, ADR-0002)
-    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+    test_db::ScopedCollectionsCleanup cleanup{ctx.db};
+    
     ctx.db.exec("INSERT INTO collections (name, owner) "
                     "VALUES ('TEST_Gold', 'TEST_User1')");
     e2e::AppProcess app;
@@ -28,12 +29,11 @@ TEST_CASE("E2E: api returns the collections as JSON", "[e2e]") {
     REQUIRE(response.status_code == 200);
     CHECK(response.text.find("TEST_Gold") != std::string::npos);
     CHECK(response.text.find("TEST_User1") != std::string::npos);
-
-    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }
 
 TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
     auto ctx = e2e::make_context();
+    test_db::ScopedCollectionsCleanup cleanup{ctx.db};
 
     e2e::AppProcess app;
     REQUIRE(ctx.wait_until_ready());
@@ -57,14 +57,11 @@ TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
         cpr::Payload{{"name", "TEST_Incomplete"}}
     );
     CHECK(bad.status_code == 400);
-
-    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }
 
 TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]") {
     auto ctx = e2e::make_context();
-
-    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+    test_db::ScopedCollectionsCleanup cleanup{ctx.db};
 
     e2e::AppProcess app;
     REQUIRE(ctx.wait_until_ready());
@@ -77,6 +74,4 @@ TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]") {
 
     auto second = cpr::Post(cpr::Url{ctx.base_url + "/api/collections"}, payload);
     REQUIRE(second.status_code == 409);
-
-    ctx.db.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }

@@ -18,6 +18,28 @@ namespace test_db {
             tx.exec(sql);
             tx.commit();
         }
+
+        // Fixture contract (ADR-0002): remove TEST_-prefixed collections 
+        void clean_collections() const {
+            exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+        }
+        
+    };
+
+    //RAII fixture guard: cleans TEST_-prefixed collections on construction
+    // AND destruction - survives REQUIRE aborts and exceptions
+    class ScopedCollectionsCleanup {
+        public:
+            explicit ScopedCollectionsCleanup(const Context& db) : db_{db} {
+                db_.clean_collections();
+            }
+            ~ScopedCollectionsCleanup() { db_.clean_collections(); }
+
+            ScopedCollectionsCleanup(const ScopedCollectionsCleanup&) = delete;
+            ScopedCollectionsCleanup& operator=(const ScopedCollectionsCleanup&) = delete;
+
+        private:
+            const Context& db_;
     };
 
     inline auto make_context() -> Context {

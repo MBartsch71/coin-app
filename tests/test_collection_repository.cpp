@@ -9,8 +9,8 @@ TEST_CASE("CollectionRepository lists collections from the database",
           "[collection_repository][integration]") {
     
     auto ctx = test_db::make_context();
+    test_db::ScopedCollectionsCleanup cleanup{ctx};
     
-    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Gold', 'TEST_User1')");
 
@@ -27,16 +27,13 @@ TEST_CASE("CollectionRepository lists collections from the database",
     REQUIRE(it != all.end());
     CHECK(it->name == "TEST_Gold");
     CHECK(it->owner == "TEST_User1");
-
-    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }
 
 TEST_CASE("CollectionRepository adds a collection and validates input",
           "[collection_repository][integration]") {
 
     auto ctx = test_db::make_context();
-
-    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+    test_db::ScopedCollectionsCleanup cleanup{ctx};
 
     collections::CollectionRepository repo{ctx.connection_string};
 
@@ -63,16 +60,13 @@ TEST_CASE("CollectionRepository adds a collection and validates input",
     auto no_owner = repo.add_collection("TEST_Silver", "");
     REQUIRE_FALSE(no_owner.has_value());
     CHECK(no_owner.error() == collections::CollectionRepositoryError::InvalidData);
-
-    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }
 
 TEST_CASE("CollectionRepository reports duplicates by SQLSTATE",
           "[collection_repository][integration]") {
     
     auto ctx = test_db::make_context();
-
-    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
+    test_db::ScopedCollectionsCleanup cleanup{ctx};
 
     collections::CollectionRepository repo{ctx.connection_string};
 
@@ -86,6 +80,4 @@ TEST_CASE("CollectionRepository reports duplicates by SQLSTATE",
     // Same name, different owner is NOT a duplicate (unique is on (owner, name))
     auto other_owner = repo.add_collection("TEST_Decuplo", "TEST_OtherOwner");
     CHECK(other_owner.has_value());
-
-    ctx.exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
 }
