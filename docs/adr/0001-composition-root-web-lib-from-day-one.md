@@ -34,7 +34,7 @@ No mock/interface ceremony: handlers are tested against the real disposable test
 
 ### Negative / Risks
 - Slightly more files/CMake targets for tiny features; accepted as the fixed cost of the recipe.
-- Per-repository error enums (rather than one shared enum) are a known duplication; revisit if a third repository repeats the pattern exactly.
+- ~~Per-repository error enums (rather than one shared enum) are a known duplication; revisit if a third repository repeats the pattern exactly.~~ **Resolved 2026-12-23:** the third aggregate (coins) repeated the pattern, so the taxonomy was consolidated into a shared `repository::RepositoryError` (`src/repository_error.hpp`) with a single `web::to_response` (`src/web/error_mapping.hpp`). Repositories alias the shared enum into their own namespace (`using repository::RepositoryError;`), keeping call-site ergonomics.
 
 ## Alternatives considered
 
