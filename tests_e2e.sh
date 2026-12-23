@@ -1,0 +1,1 @@
+ctest --test-dir ~/projects/coin-app/build -R e2e --output-on-failure

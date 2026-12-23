@@ -31,17 +31,15 @@ add_library(catalog_lib STATIC
     src/catalog/catalog_repository.cpp 
 )
 
+add_library(coin_lib STATIC 
+    src/coins/coin_repository.cpp
+)
+
 add_library(web_lib STATIC
     src/web/collection_handlers.cpp
     src/web/catalog_handlers.cpp
+    src/web/coin_handlers.cpp
 )
-
-target_include_directories(web_lib PUBLIC src)
-target_link_libraries(web_lib PRIVATE
-    Crow::Crow
-    collection_lib
-)
-
 
 target_include_directories(collection_lib PUBLIC src)
 target_link_libraries(collection_lib PRIVATE
@@ -53,12 +51,24 @@ target_link_libraries(catalog_lib PRIVATE
     PkgConfig::PQXX
 )
 
+target_include_directories(coin_lib PUBLIC src)
+target_link_libraries(coin_lib PRIVATE
+    PkgConfig::PQXX
+)
+
+target_include_directories(web_lib PUBLIC src)
+target_link_libraries(web_lib PRIVATE
+    Crow::Crow
+    collection_lib
+)
+
 add_executable(coin_app src/main.cpp)
 
 target_link_libraries(coin_app PRIVATE
     Crow::Crow
     config_lib
     catalog_lib
+    coin_lib
     web_lib
 )
 

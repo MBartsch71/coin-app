@@ -35,6 +35,7 @@ add_test(NAME e2e
 add_executable(integration_tests
     test_collection_repository.cpp
     test_catalog_repository.cpp
+    test_coin_repository.cpp
 )
 
 target_link_libraries(integration_tests PRIVATE 
@@ -42,6 +43,7 @@ target_link_libraries(integration_tests PRIVATE
     config_lib
     collection_lib
     catalog_lib
+    coin_lib
     PkgConfig::PQXX
 )
 

@@ -19,15 +19,24 @@ namespace test_db {
             tx.commit();
         }
 
-        // Fixture contract (ADR-0002): remove TEST_-prefixed collections 
+        // Fixtures contract (ADR-0002): remove TEST_-prefixed test data
+        // - collections 
         void clean_collections() const {
             exec("DELETE FROM collections WHERE name LIKE 'TEST_%'");
         }
 
-        // Fixture contract (ADR-0002): remove TEST_-prefixed catalog entries
+        // - catalog entries
         void clean_catalog_entries() const {
             exec("DELETE FROM catalog_entries WHERE title LIKE 'TEST_%'");
         }
+
+        // - coins (child of catalog/collections)
+        void clean_coins() const {
+            exec("DELETE FROm coins WHERE id IN("
+                "SELECT c.id FROM coins c "
+                "LEFT JOIN catalog_entries ce ON c.catalog_entry_id = ce.id "
+                "WHERE ce.title LIKE 'TEST_%' OR c.title_override LIKE 'TEST_%')");
+        } 
         
     };
 
@@ -57,6 +66,21 @@ namespace test_db {
 
             ScopedCatalogCleanup(const ScopedCatalogCleanup&) = delete;
             ScopedCatalogCleanup& operator=(const ScopedCatalogCleanup&) = delete;
+
+        private:
+            const Context& db_;
+    };
+
+    // Cleans TEST_prefixed coins on destruction
+    class ScopedCoinsCleanup {
+        public:
+            explicit ScopedCoinsCleanup(const Context& db) : db_{db} {
+                db_.clean_coins();
+            }
+            ~ScopedCoinsCleanup() { db_.clean_coins(); }
+
+            ScopedCoinsCleanup(const ScopedCoinsCleanup&) = delete;
+            ScopedCoinsCleanup& operator=(const ScopedCoinsCleanup&) = delete;
 
         private:
             const Context& db_;

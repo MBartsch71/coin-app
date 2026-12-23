@@ -2,8 +2,10 @@
 #include "config/app_config.hpp"
 #include "collections/collection_repository.hpp"
 #include "catalog/catalog_repository.hpp"
+#include "coins/coin_repository.hpp"
 #include "web/collection_handlers.hpp"
 #include "web/catalog_handlers.hpp"
+#include "web/coin_handlers.hpp"
 
 int main() {
     auto config = config::EnvironmentLoader::load();
@@ -11,6 +13,7 @@ int main() {
 
     collections::CollectionRepository collection_repo{conn_str};
     catalog::CatalogRepository catalog_repo{conn_str};
+    coins::CoinRepository coin_repo{conn_str};
     
     crow::SimpleApp app;
 
@@ -33,6 +36,11 @@ int main() {
     ([&catalog_repo]() {
         return web::list_catalog(catalog_repo);
     });
+
+    CROW_ROUTE(app, "/api/coins")
+    ([&coin_repo]() {
+        return web::list_coins(coin_repo);
+    }); 
 
     app.port(config.web_port).multithreaded().run();
 }
