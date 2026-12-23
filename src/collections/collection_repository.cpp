@@ -9,7 +9,7 @@ namespace collections {
         : connection_string_{std::move(connection_string)} {}
 
     auto CollectionRepository::list_all() const
-        -> std::expected<std::vector<Collection>, CollectionRepositoryError> {
+        -> std::expected<std::vector<Collection>, RepositoryError> {
         try {
             pqxx::connection conn{connection_string_};
             pqxx::work tx{conn};
@@ -33,19 +33,19 @@ namespace collections {
 
             return collections;
         } catch (const pqxx::broken_connection&) {
-            return std::unexpected{CollectionRepositoryError::ConnectionFailed};
+            return std::unexpected{RepositoryError::ConnectionFailed};
         } catch (const std::exception& e) {
             std::cerr << "list collections failed: " << e.what() << '\n';
-            return std::unexpected{CollectionRepositoryError::QueryFailed};
+            return std::unexpected{RepositoryError::QueryFailed};
         }
     }
 
     auto CollectionRepository::add_collection(const std::string& name,
                                               const std::string& owner) const
-        -> std::expected<int64_t, CollectionRepositoryError> {
+        -> std::expected<int64_t, RepositoryError> {
 
             if (name.empty() || owner.empty()) {
-                return std::unexpected{CollectionRepositoryError::InvalidData};
+                return std::unexpected{RepositoryError::InvalidData};
             }
 
             try {
@@ -63,12 +63,12 @@ namespace collections {
                 tx.commit();
                 return row["id"].as<int64_t>();
             } catch (const pqxx::broken_connection&) {
-                return std::unexpected{CollectionRepositoryError::ConnectionFailed};
+                return std::unexpected{RepositoryError::ConnectionFailed};
             } catch (const pqxx::unique_violation&) {
-                return std::unexpected{CollectionRepositoryError::Duplicate};    
+                return std::unexpected{RepositoryError::Duplicate};    
             } catch (const std::exception& e) {
                 std::cerr << "add collection failed: " << e.what() << '\n';
-                return std::unexpected{CollectionRepositoryError::QueryFailed};
+                return std::unexpected{RepositoryError::QueryFailed};
             }
         }
 

@@ -22,7 +22,7 @@ namespace catalog {
         : connection_string_{std::move(connection_string)} {}
 
     auto CatalogRepository::list_all() const
-        -> std::expected<std::vector<Catalog>, CatalogRepositoryError> {
+        -> std::expected<std::vector<Catalog>, RepositoryError> {
         try {
             pqxx::connection conn{connection_string_};
             pqxx::work tx{conn};
@@ -53,10 +53,10 @@ namespace catalog {
 
             return entries;
         } catch (const pqxx::broken_connection&) {
-            return std::unexpected{CatalogRepositoryError::ConnectionFailed};
+            return std::unexpected{RepositoryError::ConnectionFailed};
         } catch (const std::exception& e) {
             std::cerr << "list catalog entries failed: " << e.what() << '\n';
-            return std::unexpected{CatalogRepositoryError::QueryFailed};
+            return std::unexpected{RepositoryError::QueryFailed};
         }
     }
 

@@ -1,23 +1,9 @@
 #include "web/catalog_handlers.hpp"
+#include "web/error_mapping.hpp"
 
 namespace web {
 
     namespace {
-
-        auto to_response(catalog::CatalogRepositoryError err, const char* query_msg)
-            -> crow::response {
-                switch (err) {
-                    case catalog::CatalogRepositoryError::ConnectionFailed:
-                        return crow::response(503, "Database unavailable");
-                    case catalog::CatalogRepositoryError::InvalidData:
-                        return crow::response(400, "Invalid request data");
-                    case catalog::CatalogRepositoryError::Duplicate:
-                        return crow::response(409, "Catalog entry already exists");
-                    case catalog::CatalogRepositoryError::QueryFailed:
-                        return crow::response(500, query_msg);
-            }
-            return crow::response(500);
-        }
 
         template <typename T>
         void put_if_present(crow::json::wvalue& item, const char* key,

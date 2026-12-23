@@ -1,23 +1,9 @@
 #include "web/coin_handlers.hpp"
+#include "web/error_mapping.hpp"
 
 namespace web {
 
     namespace {
-
-        auto to_response(coins::CoinRepositoryError err, const char* query_msg) 
-            -> crow::response {
-                switch (err) {
-                    case coins::CoinRepositoryError::ConnectionFailed:
-                        return crow::response(503, "Database unavailable");
-                    case coins::CoinRepositoryError::InvalidData:
-                        return crow::response(400, "Invalid request data");
-                    case coins::CoinRepositoryError::Duplicate:
-                        return crow::response(409, "Coin already exists");
-                    case coins::CoinRepositoryError::QueryFailed:
-                        return crow::response(500, query_msg);
-                }
-                return crow::response(500);
-        }
 
         template <typename T>
         void put_if_present(crow::json::wvalue& item, const char* key,

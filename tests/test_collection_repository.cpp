@@ -2,6 +2,8 @@
 #include "config/app_config.hpp"
 #include "collections/collection_repository.hpp"
 #include "db_helpers.hpp"
+#include "repository_error.hpp"
+
 #include <string>
 #include <algorithm>
 
@@ -55,11 +57,11 @@ TEST_CASE("CollectionRepository adds a collection and validates input",
     // 2. Contract: empty name or owner rejeted BEFORE th DB (InvalidData)
     auto no_name = repo.add_collection("", "TEST_User2");
     REQUIRE_FALSE(no_name.has_value());
-    CHECK(no_name.error() == collections::CollectionRepositoryError::InvalidData);
+    CHECK(no_name.error() == collections::RepositoryError::InvalidData);
 
     auto no_owner = repo.add_collection("TEST_Silver", "");
     REQUIRE_FALSE(no_owner.has_value());
-    CHECK(no_owner.error() == collections::CollectionRepositoryError::InvalidData);
+    CHECK(no_owner.error() == collections::RepositoryError::InvalidData);
 }
 
 TEST_CASE("CollectionRepository reports duplicates by SQLSTATE",
@@ -75,7 +77,7 @@ TEST_CASE("CollectionRepository reports duplicates by SQLSTATE",
 
     auto second = repo.add_collection("TEST_Decuplo", "TEST_User3");
     REQUIRE_FALSE(second.has_value());
-    CHECK(second.error() == collections::CollectionRepositoryError::Duplicate);
+    CHECK(second.error() == collections::RepositoryError::Duplicate);
 
     // Same name, different owner is NOT a duplicate (unique is on (owner, name))
     auto other_owner = repo.add_collection("TEST_Decuplo", "TEST_OtherOwner");

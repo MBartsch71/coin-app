@@ -19,7 +19,7 @@ namespace coins {
         : connection_string_{std::move(connection_string)} {}
 
     auto CoinRepository::list_all() const
-        -> std::expected<std::vector<Coin>, CoinRepositoryError> {
+        -> std::expected<std::vector<Coin>, RepositoryError> {
             try {
                 pqxx::connection conn{connection_string_};
                 pqxx::work tx{conn};
@@ -51,10 +51,10 @@ namespace coins {
 
                 return coins;
             } catch (const pqxx::broken_connection&) {
-                return std::unexpected{CoinRepositoryError::ConnectionFailed};
+                return std::unexpected{RepositoryError::ConnectionFailed};
             } catch (const std::exception& e) {
                 std::cerr << "list coins failed: " << e.what() << '\n';
-                return std::unexpected{CoinRepositoryError::QueryFailed};
+                return std::unexpected{RepositoryError::QueryFailed};
             } 
         }
 
