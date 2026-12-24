@@ -48,9 +48,6 @@ namespace web {
             data.year               = get_int64(form, "year")
                                         .transform([](int64_t y) { return static_cast<int>(y); });
             data.grade              = get_string(form, "grade");
-            if (auto q = get_int64(form, "quantity")) {
-                data.quantity = static_cast<int>(*q);
-            }
 
             return data;
         }

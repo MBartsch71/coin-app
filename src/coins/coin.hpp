@@ -13,7 +13,6 @@ namespace coins {
         std::optional<std::string>  collection; //colection_name
         std::optional<int>          year;
         std::optional<std::string>  grade;
-        int                         quantity;
     };
 
     struct NewCoin {
@@ -22,7 +21,6 @@ namespace coins {
         int64_t                     collection_id;
         std::optional<int>          year;
         std::optional<std::string>  grade;
-        int                         quantity{1};
     };
 }
 

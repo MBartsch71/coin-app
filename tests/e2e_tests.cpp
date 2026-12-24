@@ -107,8 +107,8 @@ TEST_CASE("E2E: api returns the coins with resolved catalog and collection names
     ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal, fineness) "
                 "VALUES ('TEST_Krügerrand 1oz', 'TEST_South Africa', 'Gold', 0.9167)");
     ctx.db.exec(
-        "INSERT INTO coins (catalog_entry_id, collection_id, year, grade, quantity) "
-        "SELECT ce.id, col.id, 2023, 'MS65', 3 "
+        "INSERT INTO coins (catalog_entry_id, collection_id, year, grade) "
+        "SELECT ce.id, col.id, 2023, 'MS65' "
         "FROM catalog_entries ce, collections col "
         "WHERE ce.title = 'TEST_Krügerrand 1oz' AND col.name = 'TEST_Krügerrands'" 
     );
@@ -149,8 +149,7 @@ TEST_CASE("E2E: creating a coin via POST", "[e2e]") {
         cpr::Payload{{"catalog_entry_id",   std::to_string(catalog_id)},
                      {"collection_id",      std::to_string(collection_id)},
                      {"year",               "2024"},
-                     {"grade",              "MS70"},
-                     {"quantity",           "5"}}
+                     {"grade",              "MS70"}}
     );
     CHECK(post.status_code == 201);
     CHECK(post.text.find("\"id\"") != std::string::npos);
@@ -164,8 +163,7 @@ TEST_CASE("E2E: creating a coin via POST", "[e2e]") {
     auto freestyle = cpr::Post(
         cpr::Url{ctx.base_url + "/api/coins"},
         cpr::Payload{{"title_override",     "TEST_Old Taler"},
-                     {"collection_id",      std::to_string(collection_id)},
-                     {"quantity",           "1"}}
+                     {"collection_id",      std::to_string(collection_id)}}
     );
     CHECK(freestyle.status_code == 201);
 

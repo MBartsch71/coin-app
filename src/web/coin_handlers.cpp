@@ -26,7 +26,6 @@ namespace web {
             crow::json::wvalue item;
             item["id"]          = c.id;
             item["title"]       = c.title;
-            item["quantity"]    = c.quantity;
             put_if_present(item, "collection",  c.collection);
             put_if_present(item, "year",        c.year);
             put_if_present(item, "grade",       c.grade);

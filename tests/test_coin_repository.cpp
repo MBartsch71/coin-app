@@ -19,8 +19,8 @@ TEST_CASE("CoinRepository lists coins with resolved names",
     ctx.exec("INSERT INTO catalog_entries (title, country, primary_metal) "
              "VALUES ('TEST_Krügerrand 1oz', 'TEST_SouthAfrica', 'Gold')");
     ctx.exec(
-        "INSERT INTO coins (catalog_entry_id, collection_id, year, grade, quantity) "
-        "SELECT ce.id, col.id, 2023, 'MS65', 3 "
+        "INSERT INTO coins (catalog_entry_id, collection_id, year, grade) "
+        "SELECT ce.id, col.id, 2023, 'MS65' "
         "FROM catalog_entries ce, collections col "
         "WHERE ce.title = 'TEST_Krügerrand 1oz' AND col.name = 'TEST_Krugerrands'"
     );
@@ -41,7 +41,6 @@ TEST_CASE("CoinRepository lists coins with resolved names",
     CHECK(it->year.value() == 2023);
     REQUIRE(it->grade.has_value());
     CHECK(it->grade.value() == "MS65");
-    CHECK(it->quantity == 3);
 }
 
 TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integration]") {
@@ -68,7 +67,6 @@ TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integr
             .collection_id      = collection_id,
             .year               = 2024,
             .grade              = std::string{"MS70"},
-            .quantity           = 5,
         });
         REQUIRE(id.has_value());
         CHECK(id.value() > 0);
@@ -82,7 +80,6 @@ TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integr
         CHECK(it->title == "TEST_Maple Leaf 1oz");
         REQUIRE(it->collection.has_value());
         CHECK(it->collection.value() == "TEST_Silver");
-        CHECK(it->quantity == 5);
     }
 
     SECTION("adds a free-text coin (title_override)") {
@@ -99,7 +96,6 @@ TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integr
         });
         REQUIRE(it != listed.value().end());
         CHECK(it->title == "TEST_Old Taler");
-        CHECK(it->quantity == 1);
     }
 
     SECTION("rejects a coin with neither catalog nor free text") {

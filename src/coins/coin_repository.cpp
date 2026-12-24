@@ -28,7 +28,7 @@ namespace coins {
                     "SELECT c.id, "
                     "       COALESCE(c.title_override, ce.title) as title, "
                     "       col.name AS collection, "
-                    "       c.year, c.grade, c.quantity "
+                    "       c.year, c.grade "
                     "FROM coins c "
                     "LEFT JOIN catalog_entries ce ON c.catalog_entry_id = ce.id "
                     "LEFT JOIN collections col ON c.collection_id = col.id "
@@ -45,7 +45,6 @@ namespace coins {
                         .collection = nullable<std::string>(row, "collection"),
                         .year       = nullable<int>(row, "year"),
                         .grade      = nullable<std::string>(row, "grade"),
-                        .quantity   = row["quantity"].as<int>(),
                     });
                 }
 
@@ -56,7 +55,8 @@ namespace coins {
                 std::cerr << "list coins failed: " << e.what() << '\n';
                 return std::unexpected{RepositoryError::QueryFailed};
             } 
-        }
+    }
+
     auto CoinRepository::add_coin(const NewCoin& data) const
         -> std::expected<int64_t, RepositoryError> {
             //XOR contract: exactly one identity source
@@ -72,16 +72,15 @@ namespace coins {
                     pqxx::zview{
                         "INSERT INTO coins "
                         "  (catalog_entry_id, title_override, collection_id, "
-                        "   year, grade, quantity) "
-                        "VALUES ($1, $2, $3, $4, $5, $6) RETURNING id"
+                        "   year, grade) "
+                        "VALUES ($1, $2, $3, $4, $5) RETURNING id"
                     },
                     pqxx::params{
                         data.catalog_entry_id,
                         data.title_override,
                         data.collection_id,
                         data.year,
-                        data.grade,
-                        data.quantity
+                        data.grade
                     }
                 ).one_row();
 
@@ -93,5 +92,5 @@ namespace coins {
                 std::cerr << "add coin failed: " << e.what() << '\n';
                 return std::unexpected{RepositoryError::QueryFailed};
             }
-        }
+    }
 } 
