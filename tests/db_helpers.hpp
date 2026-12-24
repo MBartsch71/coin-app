@@ -37,6 +37,13 @@ namespace test_db {
                 "LEFT JOIN catalog_entries ce ON c.catalog_entry_id = ce.id "
                 "WHERE ce.title LIKE 'TEST_%' OR c.title_override LIKE 'TEST_%')");
         } 
+
+        // Run a SELECT that yiedls one id-sized scalar (seed id lookups)
+        auto query_scalar_int(const std::string& sql) const -> int64_t {
+            pqxx::connection conn{connection_string};
+            pqxx::work tx{conn};
+            return tx.exec(sql).one_row()[0].as<int64_t>();
+        }
         
     };
 

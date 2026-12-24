@@ -15,6 +15,15 @@ namespace coins {
         std::optional<std::string>  grade;
         int                         quantity;
     };
+
+    struct NewCoin {
+        std::optional<int64_t>      catalog_entry_id;
+        std::optional<std::string>  title_override;
+        int64_t                     collection_id;
+        std::optional<int>          year;
+        std::optional<std::string>  grade;
+        int                         quantity{1};
+    };
 }
 
 #endif // COINAPP_COINS_COINS_HPP

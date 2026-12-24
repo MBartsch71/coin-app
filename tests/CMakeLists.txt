@@ -10,22 +10,18 @@ FetchContent_MakeAvailable(cpr)
 find_package(Catch2 REQUIRED)
 
 add_executable(e2e_tests e2e_tests.cpp)
-
 target_compile_definitions(e2e_tests PRIVATE
     COINAPP_BINARY="$<TARGET_FILE:coin_app>"
     COINAPP_ENV_WRAPPER="${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh"
     COINAPP_TEST_ENV="${CMAKE_SOURCE_DIR}/config/.env.test"
 )
-
 target_link_libraries(e2e_tests PRIVATE
     Catch2::Catch2WithMain
     config_lib
     cpr::cpr
     PkgConfig::PQXX
 )
-
 add_dependencies(e2e_tests coin_app)
-
 add_test(NAME e2e
     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh 
             ${CMAKE_SOURCE_DIR}/config/.env.test 
@@ -38,7 +34,6 @@ add_executable(integration_tests
     test_catalog_repository.cpp
     test_coin_repository.cpp
 )
-
 target_link_libraries(integration_tests PRIVATE 
     Catch2::Catch2WithMain
     config_lib
@@ -47,12 +42,20 @@ target_link_libraries(integration_tests PRIVATE
     coin_lib
     PkgConfig::PQXX
 )
-
 target_include_directories(integration_tests PRIVATE §{CMAKE_SOURCE_DIR}/src)
-
 add_test(NAME integration
     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh 
             ${CMAKE_SOURCE_DIR}/config/.env.test 
             $<TARGET_FILE:integration_tests>
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
 )
+
+add_executable(unit_tests
+    test_coin_form.cpp
+)
+target_link_libraries(unit_tests PRIVATE 
+    Catch2::Catch2WithMain
+    web_lib
+)
+target_include_directories(unit_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+add_test(NAME unit COMMAND unit_tests)

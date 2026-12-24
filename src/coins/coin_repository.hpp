@@ -18,6 +18,9 @@ namespace coins {
             auto list_all() const
                 -> std::expected<std::vector<Coin>, RepositoryError>;
 
+            auto add_coin(const NewCoin& data) const
+                -> std::expected<int64_t, RepositoryError>;
+
         private:
             std::string connection_string_;
     };

@@ -39,6 +39,7 @@ add_library(web_lib STATIC
     src/web/collection_handlers.cpp
     src/web/catalog_handlers.cpp
     src/web/coin_handlers.cpp
+    src/web/coin_form.cpp
 )
 
 target_include_directories(collection_lib PUBLIC src)

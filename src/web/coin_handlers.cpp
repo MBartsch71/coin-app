@@ -1,5 +1,6 @@
 #include "web/coin_handlers.hpp"
 #include "web/error_mapping.hpp"
+#include "web/coin_form.hpp"
 
 namespace web {
 
@@ -36,4 +37,26 @@ namespace web {
         out["coins"] = std::move(items);
         return crow::response{out};
     }
+
+    auto create_coin(const crow::request& req, const coins::CoinRepository& repo)
+        -> crow::response {
+        
+            auto parsed = parse_coin_form(req.get_body_params());
+            if (!parsed) {
+                return crow::response(400, parsed.error());
+            }
+
+            auto result = repo.add_coin(parsed.value());
+            if (!result) {
+                return to_response(result.error(), "Could not create coin");
+            }
+
+            crow::json::wvalue out;
+            out["id"] = result.value();
+
+            crow::response res{out};
+            res.code = 201;
+            return res;
+    }
+
 }

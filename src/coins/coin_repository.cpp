@@ -57,5 +57,41 @@ namespace coins {
                 return std::unexpected{RepositoryError::QueryFailed};
             } 
         }
+    auto CoinRepository::add_coin(const NewCoin& data) const
+        -> std::expected<int64_t, RepositoryError> {
+            //XOR contract: exactly one identity source
+            if (!data.catalog_entry_id && !data.title_override) {
+                return std::unexpected{RepositoryError::InvalidData};
+            } 
 
+            try {
+                pqxx::connection conn{connection_string_};
+                pqxx::work tx{conn};
+
+                auto row = tx.exec(
+                    pqxx::zview{
+                        "INSERT INTO coins "
+                        "  (catalog_entry_id, title_override, collection_id, "
+                        "   year, grade, quantity) "
+                        "VALUES ($1, $2, $3, $4, $5, $6) RETURNING id"
+                    },
+                    pqxx::params{
+                        data.catalog_entry_id,
+                        data.title_override,
+                        data.collection_id,
+                        data.year,
+                        data.grade,
+                        data.quantity
+                    }
+                ).one_row();
+
+                tx.commit();
+                return row["id"].as<int64_t>();
+            } catch (const pqxx::broken_connection&) {
+                return std::unexpected{RepositoryError::ConnectionFailed};
+            } catch (const std::exception& e) {
+                std::cerr << "add coin failed: " << e.what() << '\n';
+                return std::unexpected{RepositoryError::QueryFailed};
+            }
+        }
 } 

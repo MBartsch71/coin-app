@@ -42,5 +42,10 @@ int main() {
         return web::list_coins(coin_repo);
     }); 
 
+    CROW_ROUTE(app, "/api/coins").methods(crow::HTTPMethod::Post)
+    ([&coin_repo](const crow::request& req) {
+        return web::create_coin(req, coin_repo);
+    });
+
     app.port(config.web_port).multithreaded().run();
 }
