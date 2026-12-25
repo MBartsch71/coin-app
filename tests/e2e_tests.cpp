@@ -1,8 +1,10 @@
 #include <catch2/catch_test_macros.hpp>
 #include <cpr/cpr.h>
+#include <format>
 #include "e2e_helpers.hpp"
 
-TEST_CASE("E2E: health endpoint answers", "[e2e]") {
+TEST_CASE("E2E: health endpoint answers", "[e2e]")
+{
     auto ctx = e2e::make_context();
 
     e2e::AppProcess app;
@@ -13,15 +15,16 @@ TEST_CASE("E2E: health endpoint answers", "[e2e]") {
     CHECK(response.text == "OK");
 }
 
-TEST_CASE("E2E: api returns the collections as JSON", "[e2e]") {
+TEST_CASE("E2E: api returns the collections as JSON", "[e2e]")
+{
     auto ctx = e2e::make_context();
 
     // Seed: one collection in the disposable test databse
     // clean before and after (fixture contract, ADR-0002)
     test_db::ScopedCollectionsCleanup cleanup{ctx.db};
-    
+
     ctx.db.exec("INSERT INTO collections (name, owner) "
-                    "VALUES ('TEST_Gold', 'TEST_User1')");
+                "VALUES ('TEST_Gold', 'TEST_User1')");
     e2e::AppProcess app;
     REQUIRE(ctx.wait_until_ready());
 
@@ -31,7 +34,8 @@ TEST_CASE("E2E: api returns the collections as JSON", "[e2e]") {
     CHECK(response.text.find("TEST_User1") != std::string::npos);
 }
 
-TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
+TEST_CASE("E2E: creating a collection via POST", "[e2e]")
+{
     auto ctx = e2e::make_context();
     test_db::ScopedCollectionsCleanup cleanup{ctx.db};
 
@@ -40,11 +44,10 @@ TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
 
     // 1. Happy path: create, then visible in the list
     auto post = cpr::Post(
-            cpr::Url{ctx.base_url + "/api/collections"},
-            cpr::Payload{{"name", "TEST_Silver"},
-                         {"owner", "TEST_User2"}}
-    );
-    CHECK(post.status_code==201);
+        cpr::Url{ctx.base_url + "/api/collections"},
+        cpr::Payload{{"name", "TEST_Silver"},
+                     {"owner", "TEST_User2"}});
+    CHECK(post.status_code == 201);
     CHECK(post.text.find("\"id\"") != std::string::npos);
 
     auto list = cpr::Get(cpr::Url{ctx.base_url + "/api/collections"});
@@ -54,12 +57,12 @@ TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
     // 2. Contract violation: missing owner -> 400
     auto bad = cpr::Post(
         cpr::Url{ctx.base_url + "/api/collections"},
-        cpr::Payload{{"name", "TEST_Incomplete"}}
-    );
+        cpr::Payload{{"name", "TEST_Incomplete"}});
     CHECK(bad.status_code == 400);
 }
 
-TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]") {
+TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]")
+{
     auto ctx = e2e::make_context();
     test_db::ScopedCollectionsCleanup cleanup{ctx.db};
 
@@ -76,7 +79,8 @@ TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]") {
     REQUIRE(second.status_code == 409);
 }
 
-TEST_CASE("E2E: api returns the catalog entries as JSON", "[e2e]") {
+TEST_CASE("E2E: api returns the catalog entries as JSON", "[e2e]")
+{
     auto ctx = e2e::make_context();
     test_db::ScopedCatalogCleanup cleanup{ctx.db};
 
@@ -94,7 +98,8 @@ TEST_CASE("E2E: api returns the catalog entries as JSON", "[e2e]") {
     CHECK(response.text.find("Gold") != std::string::npos);
 }
 
-TEST_CASE("E2E: api returns the coins with resolved catalog and collection names", "[e2e]") {
+TEST_CASE("E2E: api returns the coins with resolved catalog and collection names", "[e2e]")
+{
     auto ctx = e2e::make_context();
 
     // Declaration order matters: guards destruct inr everse -
@@ -110,8 +115,7 @@ TEST_CASE("E2E: api returns the coins with resolved catalog and collection names
         "INSERT INTO coins (catalog_entry_id, collection_id, year, grade) "
         "SELECT ce.id, col.id, 2023, 'MS65' "
         "FROM catalog_entries ce, collections col "
-        "WHERE ce.title = 'TEST_Krügerrand 1oz' AND col.name = 'TEST_Krügerrands'" 
-    );
+        "WHERE ce.title = 'TEST_Krügerrand 1oz' AND col.name = 'TEST_Krügerrands'");
 
     e2e::AppProcess app;
     REQUIRE(ctx.wait_until_ready());
@@ -119,16 +123,17 @@ TEST_CASE("E2E: api returns the coins with resolved catalog and collection names
     auto response = cpr::Get(cpr::Url{ctx.base_url + "/api/coins"});
     REQUIRE(response.status_code == 200);
     CHECK(response.text.find("TEST_Krügerrand 1oz") != std::string::npos);
-    CHECK(response.text.find("TEST_Krügerrands")    != std::string::npos);
-    CHECK(response.text.find("MS65")                != std::string::npos);
+    CHECK(response.text.find("TEST_Krügerrands") != std::string::npos);
+    CHECK(response.text.find("MS65") != std::string::npos);
 }
 
-TEST_CASE("E2E: creating a coin via POST", "[e2e]") {
+TEST_CASE("E2E: creating a coin via POST", "[e2e]")
+{
     auto ctx = e2e::make_context();
 
-    test_db::ScopedCollectionsCleanup   collections_cleanup{ctx.db};
-    test_db::ScopedCatalogCleanup       catalog_cleanup{ctx.db};
-    test_db::ScopedCoinsCleanup         coins_cleanup{ctx.db};
+    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
+    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
+    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
 
     ctx.db.exec("INSERT INTO collections (name, owner) "
                 "VALUES ('TEST_Silver', 'TEST_User2')");
@@ -146,39 +151,71 @@ TEST_CASE("E2E: creating a coin via POST", "[e2e]") {
     // 1. Catalog coin: 201, and visible with resolved names
     auto post = cpr::Post(
         cpr::Url{ctx.base_url + "/api/coins"},
-        cpr::Payload{{"catalog_entry_id",   std::to_string(catalog_id)},
-                     {"collection_id",      std::to_string(collection_id)},
-                     {"year",               "2024"},
-                     {"grade",              "MS70"}}
-    );
+        cpr::Payload{{"catalog_entry_id", std::to_string(catalog_id)},
+                     {"collection_id", std::to_string(collection_id)},
+                     {"year", "2024"},
+                     {"grade", "MS70"}});
     CHECK(post.status_code == 201);
     CHECK(post.text.find("\"id\"") != std::string::npos);
 
     auto list = cpr::Get(cpr::Url{ctx.base_url + "/api/coins"});
     REQUIRE(list.status_code == 200);
     CHECK(list.text.find("TEST_Maple Leaf 1oz") != std::string::npos);
-    CHECK(list.text.find("TEST_Silver")         != std::string::npos);
+    CHECK(list.text.find("TEST_Silver") != std::string::npos);
 
     // 2. Free-text coin (no-catalog): also 201
     auto freestyle = cpr::Post(
         cpr::Url{ctx.base_url + "/api/coins"},
-        cpr::Payload{{"title_override",     "TEST_Old Taler"},
-                     {"collection_id",      std::to_string(collection_id)}}
-    );
+        cpr::Payload{{"title_override", "TEST_Old Taler"},
+                     {"collection_id", std::to_string(collection_id)}});
     CHECK(freestyle.status_code == 201);
 
     // 3. Neither catalog nor title_override -> 400
     auto nothing = cpr::Post(
         cpr::Url{ctx.base_url + "/api/coins"},
-        cpr::Payload{{"collection_id", std::to_string(collection_id)}}
-    );
+        cpr::Payload{{"collection_id", std::to_string(collection_id)}});
     CHECK(nothing.status_code == 400);
 
     // 4. Missing collection -> 400
     auto homeless = cpr::Post(
         cpr::Url{ctx.base_url + "/api/coins"},
-        cpr::Payload{{"catalog_entry_id", std::to_string(catalog_id)}}
-    );
+        cpr::Payload{{"catalog_entry_id", std::to_string(catalog_id)}});
     CHECK(homeless.status_code == 400);
+}
 
+TEST_CASE("E2E: creating a purchase materializes coins", "[e2e]")
+{
+    auto ctx = e2e::make_context();
+
+    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
+    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
+    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx.db};
+    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
+
+    ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal) "
+                "VALUES ('TEST_Maple Leaf 1oz', 'TEST_Canada', 'Silver')");
+    const int64_t catalog_id = ctx.db.query_scalar_int(
+        "SELECT id FROM catalog_entries WHERE title = 'TEST_Maple Leaf 1oz'");
+
+    e2e::AppProcess app;
+    REQUIRE(ctx.wait_until_ready());
+
+    auto response = cpr::Post(
+        cpr::Url{ctx.base_url + "/api/purchases"},
+        cpr::Body{std::format(R"({{
+            "dealer": "TEST_CoinShop", "date": "2027-01-15",
+            "currency": "EUR", "shipping_fees": 10.00, "total_paid": 94.00,
+            "items": [
+                {{ "catalog_entry_id": {0}, "quantity": 2, "unit_price": 42.00 }},
+                {{ "title_override": "TEST_Old Taler", "quantity": 1, "unit_price": 16.00 }}
+            ]
+            }})",
+                              catalog_id)},
+        cpr::Header{{"Content-Type", "application/json"}});
+    CHECK(response.status_code == 201);
+
+    auto list = cpr::Get(cpr::Url{ctx.base_url + "/api/coins"});
+    REQUIRE(list.status_code == 200);
+    CHECK(list.text.find("TEST_Maple Leaf 1oz") != std::string::npos);
+    CHECK(list.text.find("TEST_Old Taler") != std::string::npos);
 }

@@ -21,5 +21,8 @@
             "database": "coin_catalog_test",
             "username": "coinapp"
         }
-    ]
+    ],
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "C_Cpp.default.cppStandard": "c++26",
+    "C_Cpp.default.compilerPath": "/usr/bin/g++"
 }

@@ -6,13 +6,14 @@
 #include <algorithm>
 
 TEST_CASE("CoinRepository lists coins with resolved names",
-          "[coin_repository][integration]") {
+          "[coin_repository][integration]")
+{
     auto ctx = test_db::make_context();
-    
+
     // Guards destruct in reverse order: coins -> catalog -> collections.
     test_db::ScopedCollectionsCleanup collections_cleanup{ctx};
-    test_db::ScopedCatalogCleanup     catalog_cleanup{ctx};
-    test_db::ScopedCoinsCleanup       coins_cleanup{ctx};
+    test_db::ScopedCatalogCleanup catalog_cleanup{ctx};
+    test_db::ScopedCoinsCleanup coins_cleanup{ctx};
 
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Krugerrands', 'TEST_User1')");
@@ -22,18 +23,16 @@ TEST_CASE("CoinRepository lists coins with resolved names",
         "INSERT INTO coins (catalog_entry_id, collection_id, year, grade) "
         "SELECT ce.id, col.id, 2023, 'MS65' "
         "FROM catalog_entries ce, collections col "
-        "WHERE ce.title = 'TEST_Krügerrand 1oz' AND col.name = 'TEST_Krugerrands'"
-    );
+        "WHERE ce.title = 'TEST_Krügerrand 1oz' AND col.name = 'TEST_Krugerrands'");
 
     coins::CoinRepository repo{ctx.connection_string};
     auto result = repo.list_all();
 
     REQUIRE(result.has_value());
-    const auto& all = result.value();
+    const auto &all = result.value();
 
-    auto it = std::ranges::find_if(all, [](const coins::Coin& c) {
-        return c.title == "TEST_Krügerrand 1oz";
-    });
+    auto it = std::ranges::find_if(all, [](const coins::Coin &c)
+                                   { return c.title == "TEST_Krügerrand 1oz"; });
     REQUIRE(it != all.end());
     REQUIRE(it->collection.has_value());
     CHECK(it->collection.value() == "TEST_Krugerrands");
@@ -43,11 +42,12 @@ TEST_CASE("CoinRepository lists coins with resolved names",
     CHECK(it->grade.value() == "MS65");
 }
 
-TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integration]") {
+TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integration]")
+{
     auto ctx = test_db::make_context();
-    test_db::ScopedCollectionsCleanup   collection_cleanup{ctx};
-    test_db::ScopedCatalogCleanup       catalog_cleanup{ctx};
-    test_db::ScopedCoinsCleanup         coin_cleanup{ctx};
+    test_db::ScopedCollectionsCleanup collection_cleanup{ctx};
+    test_db::ScopedCatalogCleanup catalog_cleanup{ctx};
+    test_db::ScopedCoinsCleanup coin_cleanup{ctx};
 
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Silver', 'TEST_User 2')");
@@ -61,44 +61,45 @@ TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integr
 
     coins::CoinRepository repo{ctx.connection_string};
 
-    SECTION("adds a cataloged coin and list_all resolves it") {
+    SECTION("adds a cataloged coin and list_all resolves it")
+    {
         auto id = repo.add_coin(coins::NewCoin{
-            .catalog_entry_id   = catalog_id,
-            .collection_id      = collection_id,
-            .year               = 2024,
-            .grade              = std::string{"MS70"},
+            .catalog_entry_id = catalog_id,
+            .collection_id = collection_id,
+            .year = 2024,
+            .grade = std::string{"MS70"},
         });
         REQUIRE(id.has_value());
         CHECK(id.value() > 0);
 
         auto listed = repo.list_all();
         REQUIRE(listed.has_value());
-        auto it = std::ranges::find_if(listed.value(), [&](const coins::Coin& c) {
-            return c.id == id.value();
-        });
+        auto it = std::ranges::find_if(listed.value(), [&](const coins::Coin &c)
+                                       { return c.id == id.value(); });
         REQUIRE(it != listed.value().end());
         CHECK(it->title == "TEST_Maple Leaf 1oz");
         REQUIRE(it->collection.has_value());
         CHECK(it->collection.value() == "TEST_Silver");
     }
 
-    SECTION("adds a free-text coin (title_override)") {
+    SECTION("adds a free-text coin (title_override)")
+    {
         auto id = repo.add_coin(coins::NewCoin{
             .title_override = std::string{"TEST_Old Taler"},
-            .collection_id  = collection_id,
+            .collection_id = collection_id,
         });
         REQUIRE(id.has_value());
 
         auto listed = repo.list_all();
         REQUIRE(listed.has_value());
-        auto it = std::ranges::find_if(listed.value(), [&](const coins::Coin& c) {
-            return c.id == id.value();
-        });
+        auto it = std::ranges::find_if(listed.value(), [&](const coins::Coin &c)
+                                       { return c.id == id.value(); });
         REQUIRE(it != listed.value().end());
         CHECK(it->title == "TEST_Old Taler");
     }
 
-    SECTION("rejects a coin with neither catalog nor free text") {
+    SECTION("rejects a coin with neither catalog nor free text")
+    {
         auto r = repo.add_coin(coins::NewCoin{
             .collection_id = collection_id,
         });

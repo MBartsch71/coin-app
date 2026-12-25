@@ -33,6 +33,7 @@ add_executable(integration_tests
     test_collection_repository.cpp
     test_catalog_repository.cpp
     test_coin_repository.cpp
+    test_purchase_repository.cpp
 )
 target_link_libraries(integration_tests PRIVATE 
     Catch2::Catch2WithMain
@@ -40,9 +41,10 @@ target_link_libraries(integration_tests PRIVATE
     collection_lib
     catalog_lib
     coin_lib
+    purchase_lib
     PkgConfig::PQXX
 )
-target_include_directories(integration_tests PRIVATE §{CMAKE_SOURCE_DIR}/src)
+target_include_directories(integration_tests PRIVATE ${CMAKE_SOURCE_DIR}/src)
 add_test(NAME integration
     COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh 
             ${CMAKE_SOURCE_DIR}/config/.env.test 
@@ -52,6 +54,7 @@ add_test(NAME integration
 
 add_executable(unit_tests
     test_coin_form.cpp
+    test_purchase_json.cpp
 )
 target_link_libraries(unit_tests PRIVATE 
     Catch2::Catch2WithMain

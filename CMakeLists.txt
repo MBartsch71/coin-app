@@ -40,6 +40,8 @@ add_library(web_lib STATIC
     src/web/catalog_handlers.cpp
     src/web/coin_handlers.cpp
     src/web/coin_form.cpp
+    src/web/purchase_json.cpp
+    src/web/purchase_handlers.cpp
 )
 
 target_include_directories(collection_lib PUBLIC src)
@@ -57,12 +59,23 @@ target_link_libraries(coin_lib PRIVATE
     PkgConfig::PQXX
 )
 
+add_library( purchase_lib STATIC 
+    src/purchases/purchase_repository.cpp
+)
+
+target_include_directories(purchase_lib PUBLIC src)
+target_link_libraries(purchase_lib PRIVATE 
+    PkgConfig::PQXX
+)
+
 target_include_directories(web_lib PUBLIC src)
 target_link_libraries(web_lib PRIVATE
     Crow::Crow
     collection_lib
+    catalog_lib
+    coin_lib
+    purchase_lib
 )
-
 add_executable(coin_app src/main.cpp)
 
 target_link_libraries(coin_app PRIVATE
@@ -70,6 +83,7 @@ target_link_libraries(coin_app PRIVATE
     config_lib
     catalog_lib
     coin_lib
+    purchase_lib
     web_lib
 )
 
