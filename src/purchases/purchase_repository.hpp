@@ -21,6 +21,9 @@ namespace purchases
         auto add_purchase(const NewPurchase &invoice) const
             -> std::expected<int64_t, RepositoryError>;
 
+        auto list_all() const
+            -> std::expected<std::vector<Purchase>, RepositoryError>;
+
     private:
         std::string connection_string_;
     };

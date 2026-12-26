@@ -44,5 +44,8 @@ int main()
     CROW_ROUTE(app, "/api/purchases").methods(crow::HTTPMethod::Post)([&purchase_repo](const crow::request &req)
                                                                       { return web::create_purchase(req, purchase_repo); });
 
+    CROW_ROUTE(app, "/api/purchases")([&purchase_repo]()
+                                      { return web::list_purchases(purchase_repo); });
+
     app.port(config.web_port).multithreaded().run();
 }

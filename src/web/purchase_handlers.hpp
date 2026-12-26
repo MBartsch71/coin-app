@@ -11,6 +11,9 @@ namespace web
     auto create_purchase(const crow::request &req,
                          const purchases::PurchaseRepository &repo) -> crow::response;
 
+    // GET /api/purchases -> JSON {"purchase": [...]} or 500/503
+    auto list_purchases(const purchases::PurchaseRepository &repo) -> crow::response;
+
 }
 
 #endif // COINAPP_WEB_PURCHASE_HANDLERS_HPP

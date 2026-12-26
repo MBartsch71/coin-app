@@ -219,3 +219,41 @@ TEST_CASE("E2E: creating a purchase materializes coins", "[e2e]")
     CHECK(list.text.find("TEST_Maple Leaf 1oz") != std::string::npos);
     CHECK(list.text.find("TEST_Old Taler") != std::string::npos);
 }
+
+TEST_CASE("E2E: api returns the purchases with rolled-up item info", "[e2e]")
+{
+    auto ctx = e2e::make_context();
+
+    // Declaration order == parents first: destruction runs
+    // coins -> item/purchases -> catalog -> collections
+    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
+    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
+    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx.db};
+    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
+
+    ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal) "
+                "VALUES ('TEST_Maple Leaf 1oz', 'TEST_Canada', 'Silver')");
+    const int64_t catalog_id = ctx.db.query_scalar_int(
+        "SELECT id FROM catalog_entries WHERE title = 'TEST_Maple Leaf 1oz'");
+
+    // One invoice via the write path - then read it back
+    ctx.db.exec("INSERT INTO purchases (dealer, purchase_date, total_price, currency, shipping_fees) "
+                "VALUES ('TEST_CoinShop', '2027-01-15', 94.00, 'EUR', 10.00)");
+    const int64_t purchase_id = ctx.db.query_scalar_int(
+        "SELECT id FROM purchases WHERE dealer = 'TEST_CoinShop'");
+
+    ctx.db.exec(
+        std::format(
+            "INSERT INTO purchase_items (purchase_id, catalog_entry_id, quantity, unit_price, line_total) "
+            "VALUES ({0}, {1}, 2, 42.00, 84.00), ({0}, NULL, 1, 10.00, 10.00)",
+            purchase_id, catalog_id));
+
+    e2e::AppProcess app;
+    REQUIRE(ctx.wait_until_ready());
+
+    auto response = cpr::Get(cpr::Url{ctx.base_url + "/api/purchases"});
+    CHECK(response.status_code == 200);
+    CHECK(response.text.find("TEST_CoinShop") != std::string::npos);
+    CHECK(response.text.find("\"item_count\":2") != std::string::npos);
+    CHECK(response.text.find("\"computed_total\":94") != std::string::npos);
+}

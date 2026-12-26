@@ -101,4 +101,55 @@ namespace purchases
             return std::unexpected{RepositoryError::QueryFailed};
         }
     }
+
+    auto PurchaseRepository::list_all() const
+        -> std::expected<std::vector<Purchase>, RepositoryError>
+    {
+
+        try
+        {
+            pqxx::connection conn{connection_string_};
+            pqxx::work tx{conn};
+
+            // Rollup in one query: LEFT JOIN so invoices without items still
+            // appear; count(pi.id) (not count(*)) counts actual item rows
+            auto result = tx.exec(
+                "SELECT p.id, p.dealer, p.purchase_date::text AS date, p.currency, "
+                "       p.shipping_fees, p.total_price, "
+                "       count(pi.id) as item_count, "
+                "       COALESCE(sum(pi.line_total), 0) AS computed_total "
+                "FROM purchases p "
+                "LEFT JOIN purchase_items pi ON pi.purchase_id = p.id "
+                "GROUP BY p.id, p.dealer, p.purchase_date, p.currency, "
+                "         p.shipping_fees, p.total_price "
+                "ORDER BY p.purchase_date DESC, p.id DESC");
+
+            std::vector<Purchase> purchases;
+            purchases.reserve(result.size());
+
+            for (const auto &row : result)
+            {
+                purchases.push_back(Purchase{
+                    .id = row["id"].as<int64_t>(),
+                    .dealer = row["dealer"].c_str(),
+                    .date = row["date"].c_str(),
+                    .currency = row["currency"].c_str(),
+                    .shipping_fees = row["shipping_fees"].as<double>(),
+                    .total_paid = row["total_price"].as<double>(),
+                    .item_count = row["item_count"].as<int64_t>(),
+                    .computed_total = row["computed_total"].as<double>(),
+                });
+            }
+            return purchases;
+        }
+        catch (const pqxx::broken_connection &)
+        {
+            return std::unexpected{RepositoryError::ConnectionFailed};
+        }
+        catch (const std::exception &e)
+        {
+            std::cerr << "list purchases failed: " << e.what() << '\n';
+            return std::unexpected{RepositoryError::QueryFailed};
+        }
+    }
 }

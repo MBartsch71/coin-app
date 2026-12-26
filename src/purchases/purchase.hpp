@@ -30,6 +30,18 @@ namespace purchases
         double total_paid{0.0};
         std::vector<NewPurchaseItem> items;
     };
+
+    struct Purchase
+    {
+        int64_t id;
+        std::string dealer;
+        std::string date;
+        std::string currency;
+        double shipping_fees{0.0};
+        double total_paid{0.0};
+        int64_t item_count{0};
+        double computed_total{0.0};
+    };
 }
 
 #endif // COINAPP_PURCHASES_PURCHASE_HPP
