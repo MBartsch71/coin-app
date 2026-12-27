@@ -56,4 +56,44 @@ namespace web
         return crow::response{out};
     }
 
+    auto get_purchase(int64_t id,
+                      const purchases::PurchaseRepository &repo) -> crow::response
+    {
+
+        auto result = repo.find_by_id(id);
+        if (!result)
+        {
+            return to_response(result.error(), "Could not load purchase");
+        }
+
+        const auto &detail = result.value();
+        const auto &p = detail.purchase;
+
+        auto lines = crow::json::wvalue::list();
+        for (const auto &item : detail.items)
+        {
+            crow::json::wvalue line;
+            line["id"] = item.id;
+            line["title"] = item.title;
+            line["quantity"] = item.quantity;
+            line["unit_price"] = item.unit_price;
+            line["line_total"] = item.line_total;
+            if (item.catalog_entry_id)
+            {
+                line["catalog_entry_id"] = *item.catalog_entry_id;
+            }
+            lines.push_back(std::move(line));
+        }
+
+        crow::json::wvalue out;
+        out["id"] = p.id;
+        out["dealer"] = p.dealer;
+        out["date"] = p.date;
+        out["currency"] = p.currency;
+        out["shipping_fees"] = p.shipping_fees,
+        out["total_paid"] = p.total_paid;
+        out["item_count"] = static_cast<int64_t>(detail.items.size());
+        out["items"] = std::move(lines);
+        return crow::response{out};
+    }
 }

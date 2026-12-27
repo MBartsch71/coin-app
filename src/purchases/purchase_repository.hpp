@@ -24,6 +24,10 @@ namespace purchases
         auto list_all() const
             -> std::expected<std::vector<Purchase>, RepositoryError>;
 
+        // Detail read: invoice + item lines. NotFound when the id is absent
+        auto find_by_id(int64_t id) const
+            -> std::expected<PurchaseDetail, RepositoryError>;
+
     private:
         std::string connection_string_;
     };

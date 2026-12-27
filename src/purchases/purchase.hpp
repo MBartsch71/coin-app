@@ -42,6 +42,24 @@ namespace purchases
         int64_t item_count{0};
         double computed_total{0.0};
     };
+
+    // One invoice line in the detail view - title resolved by the COALESCE rule
+    struct PurchaseItem
+    {
+        int64_t id;
+        std::string title;
+        std::optional<int64_t> catalog_entry_id;
+        int quantity{1};
+        double unit_price{0.0};
+        double line_total{0.0};
+    };
+
+    // Detail projection: invoice head + ordered item lines
+    struct PurchaseDetail
+    {
+        Purchase purchase;
+        std::vector<PurchaseItem> items;
+    };
 }
 
 #endif // COINAPP_PURCHASES_PURCHASE_HPP

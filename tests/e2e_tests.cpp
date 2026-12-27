@@ -224,7 +224,6 @@ TEST_CASE("E2E: api returns the purchases with rolled-up item info", "[e2e]")
 {
     auto ctx = e2e::make_context();
 
-    // Declaration order == parents first: destruction runs
     // coins -> item/purchases -> catalog -> collections
     test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
     test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
@@ -232,28 +231,34 @@ TEST_CASE("E2E: api returns the purchases with rolled-up item info", "[e2e]")
     test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
 
     ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal) "
-                "VALUES ('TEST_Maple Leaf 1oz', 'TEST_Canada', 'Silver')");
+                "VALUES ('TEST_Krügerrand 1oz', 'TEST_South Africa', 'Gold')");
     const int64_t catalog_id = ctx.db.query_scalar_int(
-        "SELECT id FROM catalog_entries WHERE title = 'TEST_Maple Leaf 1oz'");
+        "SELECT id FROM catalog_entries WHERE title = 'TEST_Krügerrand 1oz'");
 
-    // One invoice via the write path - then read it back
     ctx.db.exec("INSERT INTO purchases (dealer, purchase_date, total_price, currency, shipping_fees) "
-                "VALUES ('TEST_CoinShop', '2027-01-15', 94.00, 'EUR', 10.00)");
+                "VALUES ('TEST_Auktionshaus', '2027-02-01', 200.00, 'CHF', 8.00)");
     const int64_t purchase_id = ctx.db.query_scalar_int(
-        "SELECT id FROM purchases WHERE dealer = 'TEST_CoinShop'");
+        "SELECT id FROM purchases WHERE dealer = 'TEST_Auktionshaus'");
 
     ctx.db.exec(
         std::format(
             "INSERT INTO purchase_items (purchase_id, catalog_entry_id, quantity, unit_price, line_total) "
-            "VALUES ({0}, {1}, 2, 42.00, 84.00), ({0}, NULL, 1, 10.00, 10.00)",
+            "VALUES ({0}, {1}, 2, 81.00, 162), ({0}, NULL, 1, 38.50, 38.50)",
             purchase_id, catalog_id));
 
     e2e::AppProcess app;
     REQUIRE(ctx.wait_until_ready());
 
-    auto response = cpr::Get(cpr::Url{ctx.base_url + "/api/purchases"});
-    CHECK(response.status_code == 200);
-    CHECK(response.text.find("TEST_CoinShop") != std::string::npos);
-    CHECK(response.text.find("\"item_count\":2") != std::string::npos);
-    CHECK(response.text.find("\"computed_total\":94") != std::string::npos);
+    // 1. Known id -> 200 with full detail
+    auto detail = cpr::Get(cpr::Url{
+        ctx.base_url + "/api/purchases/" + std::to_string(purchase_id)});
+    CHECK(detail.status_code == 200);
+    CHECK(detail.text.find("TEST_Auktionshaus") != std::string::npos);
+    CHECK(detail.text.find("TEST_Krügerrand 1oz") != std::string::npos);
+    CHECK(detail.text.find("\"item_count\":2") != std::string::npos);
+    CHECK(detail.text.find("38.5") != std::string::npos);
+
+    // 2. Unknown id -> 404
+    auto missing = cpr::Get(cpr::Url{ctx.base_url + "/api/purchases/99999999"});
+    CHECK(missing.status_code == 404);
 }

@@ -5,6 +5,37 @@
 
 namespace purchases
 {
+    namespace
+    {
+
+        // Invoice head by id; NotFound when the id is absent
+        auto select_purchase(pqxx::work &tx, int64_t id)
+            -> std::expected<Purchase, RepositoryError>
+        {
+            auto rows = tx.exec(
+                pqxx::zview{
+                    "SELECT id, dealer, purchase_date::text AS date, currency, "
+                    "       shipping_fees, total_price "
+                    "FROM purchases WHERE id = $1"},
+                pqxx::params{id});
+
+            if (rows.empty())
+            {
+                return std::unexpected{RepositoryError::NotFound};
+            }
+
+            const auto &row = rows.front();
+            return Purchase{
+                .id = row["id"].as<int64_t>(),
+                .dealer = row["dealer"].c_str(),
+                .date = row["date"].c_str(),
+                .currency = row["currency"].c_str(),
+                .shipping_fees = row["shipping_fees"].as<double>(),
+                .total_paid = row["total_price"].as<double>(),
+            };
+        }
+
+    } // namespace
 
     PurchaseRepository::PurchaseRepository(std::string connection_string)
         : connection_string_{std::move(connection_string)} {}
@@ -152,4 +183,63 @@ namespace purchases
             return std::unexpected{RepositoryError::QueryFailed};
         }
     }
+
+    auto PurchaseRepository::find_by_id(int64_t id) const
+        -> std::expected<PurchaseDetail, RepositoryError>
+    {
+
+        try
+        {
+            pqxx::connection conn{connection_string_};
+            pqxx::work tx{conn};
+
+            auto head = select_purchase(tx, id);
+            if (!head)
+            {
+                return std::unexpected{head.error()};
+            }
+
+            auto items = tx.exec(
+                pqxx::zview{
+                    "SELECT pi.id, "
+                    "       COALESCE(pi.title_override, ce.title) AS title, "
+                    "       pi.catalog_entry_id, pi.quantity, "
+                    "       pi.unit_price, pi.line_total "
+                    "FROM purchase_items pi "
+                    "LEFT JOIN catalog_entries ce ON pi.catalog_entry_id = ce.id "
+                    "WHERE pi.purchase_id = $1 "
+                    "ORDER BY pi.id"},
+                pqxx::params{id});
+
+            PurchaseDetail detail;
+            detail.purchase = std::move(*head);
+            detail.items.reserve(items.size());
+
+            for (const auto &row : items)
+            {
+                detail.items.push_back(PurchaseItem{
+                    .id = row["id"].as<int64_t>(),
+                    .title = row["title"].c_str(),
+                    .catalog_entry_id = row["catalog_entry_id"].is_null()
+                                            ? std::nullopt
+                                            : std::optional<int64_t>{
+                                                  row["catalog_entry_id"].as<int64_t>()},
+                    .quantity = row["quantity"].as<int>(),
+                    .unit_price = row["unit_price"].as<double>(),
+                    .line_total = row["line_total"].as<double>(),
+                });
+            }
+            return detail;
+        }
+        catch (const pqxx::broken_connection &)
+        {
+            return std::unexpected{RepositoryError::ConnectionFailed};
+        }
+        catch (const std::exception &e)
+        {
+            std::cerr << "find purchase failed: " << e.what() << '\n';
+            return std::unexpected{RepositoryError::QueryFailed};
+        }
+    }
+
 }

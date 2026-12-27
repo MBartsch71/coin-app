@@ -41,11 +41,14 @@ int main()
     CROW_ROUTE(app, "/api/coins").methods(crow::HTTPMethod::Post)([&coin_repo](const crow::request &req)
                                                                   { return web::create_coin(req, coin_repo); });
 
+    CROW_ROUTE(app, "/api/purchases")([&purchase_repo]()
+                                      { return web::list_purchases(purchase_repo); });
+
     CROW_ROUTE(app, "/api/purchases").methods(crow::HTTPMethod::Post)([&purchase_repo](const crow::request &req)
                                                                       { return web::create_purchase(req, purchase_repo); });
 
-    CROW_ROUTE(app, "/api/purchases")([&purchase_repo]()
-                                      { return web::list_purchases(purchase_repo); });
+    CROW_ROUTE(app, "/api/purchases/<int>")([&purchase_repo](int id)
+                                            { return web::get_purchase(id, purchase_repo); });
 
     app.port(config.web_port).multithreaded().run();
 }
