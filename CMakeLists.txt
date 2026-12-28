@@ -42,6 +42,8 @@ add_library(web_lib STATIC
     src/web/coin_form.cpp
     src/web/purchase_json.cpp
     src/web/purchase_handlers.cpp
+    src/web/spot_handlers.cpp 
+    src/web/spot_json.cpp 
 )
 
 target_include_directories(collection_lib PUBLIC src)
@@ -68,6 +70,14 @@ target_link_libraries(purchase_lib PRIVATE
     PkgConfig::PQXX
 )
 
+add_library( spot_price_lib STATIC 
+    src/spot_prices/spot_price_repository.cpp
+)
+target_include_directories(spot_price_lib PUBLIC src)
+target_link_libraries(spot_price_lib PRIVATE 
+    PkgConfig::PQXX
+)
+
 target_include_directories(web_lib PUBLIC src)
 target_link_libraries(web_lib PRIVATE
     Crow::Crow
@@ -75,6 +85,7 @@ target_link_libraries(web_lib PRIVATE
     catalog_lib
     coin_lib
     purchase_lib
+    spot_price_lib
 )
 add_executable(coin_app src/main.cpp)
 
@@ -84,6 +95,7 @@ target_link_libraries(coin_app PRIVATE
     catalog_lib
     coin_lib
     purchase_lib
+    spot_price_lib
     web_lib
 )
 

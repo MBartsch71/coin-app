@@ -59,6 +59,12 @@ namespace test_db
                  "    (SELECT id FROM purchases WHERE dealer LIKE 'TEST_%')");
             exec("DELETE FROM purchases WHERE dealer LIKE 'TEST_%'");
         }
+
+        // Spot-price fixture cleanup (rows tagged via source)
+        void clean_spot_prices() const
+        {
+            exec("DELETE FROM spot_prices WHERE source LIKE 'TEST_%'");
+        }
     };
 
     // RAII fixture guard: cleans TEST_-prefixed collections on construction
@@ -125,6 +131,23 @@ namespace test_db
 
         ScopedPurchasesCleanup(const ScopedPurchasesCleanup &) = delete;
         ScopedPurchasesCleanup &operator=(const ScopedPurchasesCleanup &) = delete;
+
+    private:
+        const Context &db_;
+    };
+
+    // Cleans TEST_-sourced spot prices on destruction
+    class ScopedSpotPricesCleanup
+    {
+    public:
+        explicit ScopedSpotPricesCleanup(const Context &db) : db_{db}
+        {
+            db_.clean_spot_prices();
+        }
+        ~ScopedSpotPricesCleanup() { db_.clean_spot_prices(); }
+
+        ScopedSpotPricesCleanup(const ScopedSpotPricesCleanup &) = delete;
+        ScopedSpotPricesCleanup &operator=(const ScopedSpotPricesCleanup &) = delete;
 
     private:
         const Context &db_;
