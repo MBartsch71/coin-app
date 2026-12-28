@@ -9,6 +9,7 @@
 #include "web/coin_handlers.hpp"
 #include "web/purchase_handlers.hpp"
 #include "web/spot_handlers.hpp"
+#include "web/valuation_handlers.hpp"
 
 int main()
 {
@@ -20,6 +21,7 @@ int main()
     coins::CoinRepository coin_repo{conn_str};
     purchases::PurchaseRepository purchase_repo{conn_str};
     spot_prices::SpotPriceRepository spot_repo{conn_str};
+    valuations::MeltRepository melt_repo{conn_str};
 
     crow::SimpleApp app;
 
@@ -57,6 +59,9 @@ int main()
 
     CROW_ROUTE(app, "/api/spot_prices").methods(crow::HTTPMethod::Post)([&spot_repo](const crow::request &req)
                                                                         { return web::create_spot_price(req, spot_repo); });
+
+    CROW_ROUTE(app, "/api/valuations/collections/<int>")([&melt_repo](int id)
+                                                         { return web::melt_valuation(id, melt_repo); });
 
     app.port(config.web_port).multithreaded().run();
 }

@@ -297,3 +297,44 @@ TEST_CASE("E2E: api serves and records spot prices per metal", "[e2e]")
     CHECK(after.text.find("\"Silver\"") != std::string::npos);
     CHECK(after.text.find("0.996607") != std::string::npos);
 }
+
+TEST_CASE("e2E: api computes the melt valuation of a collection", "[e2e]")
+{
+    auto ctx = e2e::make_context();
+
+    // Desctruction order: coins -> items/purchases -> catalog -> collections;
+    // spot prices are independent
+    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
+    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
+    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx.db};
+    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
+    test_db::ScopedSpotPricesCleanup spot_cleanup{ctx.db};
+
+    // One cataloged Gold coin, fine weight 31.1035 g (= 1 oz Krügerrand)
+    // one coin in the TEST_silber collection
+    ctx.db.exec("INSERT INTO collections (name, owner) "
+                "VALUES ('TEST_Meltables', 'TEST_user1')");
+    ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal, fine_weight_g) "
+                "VALUES ('TEST_Krügerrand 1oz', 'TEST_South Africa', 'Gold', 31.104)");
+    ctx.db.exec(
+        "INSERT INTO coins (catalog_entry_id, collection_id) "
+        "SELECT ce.id, col.id FROM catalog_entries ce, collections col "
+        "WHERE ce.title = 'TEST_Krügerrand 1oz' AND col.name = 'TEST_Meltables'");
+    const int64_t collection_id = ctx.db.query_scalar_int(
+        "SELECT id FROM collections WHERE name = 'TEST_Meltables'");
+
+    // Latest GOld spot: 85.00 USD/g -> melt = 31.104 * 85 = 2643.84 USD
+    ctx.db.exec("INSERT INTO spot_prices (metal, currency, price_per_oz, price_per_g, source) "
+                "VALUES ('Gold', 'USD', 2650.000000, 85.000000, 'TEST_manual')");
+
+    e2e::AppProcess app;
+    REQUIRE(ctx.wait_until_ready());
+
+    auto response = cpr::Get(cpr::Url{
+        ctx.base_url + "/api/valuations/collections/" +
+        std::to_string(collection_id)});
+    CHECK(response.status_code == 200);
+    CHECK(response.text.find("TEST_Meltables") != std::string::npos);
+    CHECK(response.text.find("\"melt_total\":\"2643.84\"") != std::string::npos);
+    CHECK(response.text.find("\"coin_count\":1") != std::string::npos);
+}

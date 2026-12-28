@@ -35,6 +35,7 @@ add_executable(integration_tests
     test_coin_repository.cpp
     test_purchase_repository.cpp
     test_spot_price_repository.cpp
+    test_melt_repository.cpp
 )
 target_link_libraries(integration_tests PRIVATE 
     Catch2::Catch2WithMain
@@ -44,6 +45,7 @@ target_link_libraries(integration_tests PRIVATE
     coin_lib
     purchase_lib
     spot_price_lib
+    valuation_lib
     PkgConfig::PQXX
 )
 target_include_directories(integration_tests PRIVATE ${CMAKE_SOURCE_DIR}/src)
@@ -58,10 +60,12 @@ add_executable(unit_tests
     test_coin_form.cpp
     test_purchase_json.cpp
     test_spot_json.cpp
+    test_melt.cpp
 )
 target_link_libraries(unit_tests PRIVATE 
     Catch2::Catch2WithMain
     web_lib
+    valuation_lib
 )
 target_include_directories(unit_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_test(NAME unit COMMAND unit_tests)

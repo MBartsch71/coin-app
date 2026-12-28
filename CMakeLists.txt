@@ -44,6 +44,7 @@ add_library(web_lib STATIC
     src/web/purchase_handlers.cpp
     src/web/spot_handlers.cpp 
     src/web/spot_json.cpp 
+    src/web/valuation_handlers.cpp
 )
 
 target_include_directories(collection_lib PUBLIC src)
@@ -78,6 +79,15 @@ target_link_libraries(spot_price_lib PRIVATE
     PkgConfig::PQXX
 )
 
+add_library(valuation_lib STATIC 
+    src/valuations/melt.cpp 
+    src/valuations/melt_repository.cpp 
+)
+target_include_directories(valuation_lib PUBLIC src)
+target_link_libraries(valuation_lib PRIVATE 
+    PkgConfig::PQXX
+)
+
 target_include_directories(web_lib PUBLIC src)
 target_link_libraries(web_lib PRIVATE
     Crow::Crow
@@ -86,6 +96,7 @@ target_link_libraries(web_lib PRIVATE
     coin_lib
     purchase_lib
     spot_price_lib
+    valuation_lib
 )
 add_executable(coin_app src/main.cpp)
 
@@ -97,6 +108,7 @@ target_link_libraries(coin_app PRIVATE
     purchase_lib
     spot_price_lib
     web_lib
+    valuation_lib
 )
 
 target_compile_features(coin_app PRIVATE cxx_std_26)
