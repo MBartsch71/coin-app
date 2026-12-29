@@ -1,5 +1,5 @@
-#include "web/spot_json.hpp"
-#include "web/json_access.hpp"
+#include "web/json/spot_json.hpp"
+#include "web/json/json_access.hpp"
 #include <crow.h>
 
 namespace web {

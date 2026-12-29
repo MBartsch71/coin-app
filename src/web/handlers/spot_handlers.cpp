@@ -1,6 +1,6 @@
-#include "web/spot_handlers.hpp"
-#include "web/error_mapping.hpp"
-#include "web/spot_json.hpp"
+#include "web/handlers/spot_handlers.hpp"
+#include "web/support/error_mapping.hpp"
+#include "web/json/spot_json.hpp"
 
 namespace web {
 

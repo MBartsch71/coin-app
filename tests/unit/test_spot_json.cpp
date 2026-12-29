@@ -1,5 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
-#include "web/spot_json.hpp"
+#include "web/json/spot_json.hpp"
 
 TEST_CASE("parse_spot_json enforces the manual-entry contract", "[spot_json][unit]") {
 

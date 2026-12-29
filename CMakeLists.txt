@@ -36,15 +36,15 @@ add_library(coin_lib STATIC
 )
 
 add_library(web_lib STATIC
-    src/web/collection_handlers.cpp
-    src/web/catalog_handlers.cpp
-    src/web/coin_handlers.cpp
-    src/web/coin_form.cpp
-    src/web/purchase_json.cpp
-    src/web/purchase_handlers.cpp
-    src/web/spot_handlers.cpp 
-    src/web/spot_json.cpp 
-    src/web/valuation_handlers.cpp
+    src/web/handlers/collection_handlers.cpp
+    src/web/handlers/catalog_handlers.cpp
+    src/web/handlers/coin_handlers.cpp
+    src/web/json/coin_form.cpp
+    src/web/json/purchase_json.cpp
+    src/web/handlers/purchase_handlers.cpp
+    src/web/handlers/spot_handlers.cpp 
+    src/web/json/spot_json.cpp 
+    src/web/handlers/valuation_handlers.cpp
 )
 
 target_include_directories(collection_lib PUBLIC src)

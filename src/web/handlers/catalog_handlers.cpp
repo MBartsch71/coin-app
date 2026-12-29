@@ -1,5 +1,5 @@
-#include "web/catalog_handlers.hpp"
-#include "web/error_mapping.hpp"
+#include "web/handlers/catalog_handlers.hpp"
+#include "web/support/error_mapping.hpp"
 
 namespace web {
 

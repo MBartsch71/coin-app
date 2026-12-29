@@ -4,12 +4,12 @@
 #include "catalog/catalog_repository.hpp"
 #include "coins/coin_repository.hpp"
 #include "purchases/purchase_repository.hpp"
-#include "web/collection_handlers.hpp"
-#include "web/catalog_handlers.hpp"
-#include "web/coin_handlers.hpp"
-#include "web/purchase_handlers.hpp"
-#include "web/spot_handlers.hpp"
-#include "web/valuation_handlers.hpp"
+#include "web/handlers/collection_handlers.hpp"
+#include "web/handlers/catalog_handlers.hpp"
+#include "web/handlers/coin_handlers.hpp"
+#include "web/handlers/purchase_handlers.hpp"
+#include "web/handlers/spot_handlers.hpp"
+#include "web/handlers/valuation_handlers.hpp"
 
 int main() {
     auto config = config::EnvironmentLoader::load();

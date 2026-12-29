@@ -1,5 +1,5 @@
-#include "web/collection_handlers.hpp"
-#include "web/error_mapping.hpp"
+#include "web/handlers/collection_handlers.hpp"
+#include "web/support/error_mapping.hpp"
 
 #include <optional>
 

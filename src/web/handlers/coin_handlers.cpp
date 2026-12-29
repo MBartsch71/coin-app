@@ -1,6 +1,6 @@
-#include "web/coin_handlers.hpp"
-#include "web/error_mapping.hpp"
-#include "web/coin_form.hpp"
+#include "web/handlers/coin_handlers.hpp"
+#include "web/support/error_mapping.hpp"
+#include "web/json/coin_form.hpp"
 
 namespace web {
 

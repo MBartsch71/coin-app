@@ -1,5 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
-#include "web/purchase_json.hpp"
+#include "web/json/purchase_json.hpp"
 
 TEST_CASE("parse_purchase_json enforces the invoice contract", "[purchase_json][unit]") {
 

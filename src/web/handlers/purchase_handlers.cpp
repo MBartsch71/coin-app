@@ -1,6 +1,6 @@
-#include "web/purchase_handlers.hpp"
-#include "web/error_mapping.hpp"
-#include "web/purchase_json.hpp"
+#include "web/handlers/purchase_handlers.hpp"
+#include "web/support/error_mapping.hpp"
+#include "web/json/purchase_json.hpp"
 
 namespace web {
 

@@ -1,5 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
-#include "web/coin_form.hpp"
+#include "web/json/coin_form.hpp"
 
 TEST_CASE("parse_coin_form is forgiving on whitespaces and empty values", "[coin_form][unit]") {
 
