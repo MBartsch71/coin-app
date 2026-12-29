@@ -9,7 +9,15 @@ FetchContent_MakeAvailable(cpr)
 
 find_package(Catch2 REQUIRED)
 
-add_executable(e2e_tests e2e_tests.cpp)
+add_executable(e2e_tests
+    e2e_health.cpp
+    e2e_collections.cpp
+    e2e_catalog.cpp
+    e2e_coins.cpp
+    e2e_purchases.cpp
+    e2e_spot_prices.cpp
+    e2e_valuations.cpp
+)
 target_compile_definitions(e2e_tests PRIVATE
     COINAPP_BINARY="$<TARGET_FILE:coin_app>"
     COINAPP_ENV_WRAPPER="${CMAKE_CURRENT_SOURCE_DIR}/run_with_env.sh"
