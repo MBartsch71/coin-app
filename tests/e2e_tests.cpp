@@ -102,11 +102,8 @@ TEST_CASE("E2E: api returns the coins with resolved catalog and collection names
 {
     auto ctx = e2e::make_context();
 
-    // Declaration order matters: guards destruct inr everse -
-    // coins first, then catalog entries, then collections (FK children before parents)
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
+    test_db::DomainCleanup housekeeping{ctx.db};
+
     ctx.db.exec("INSERT INTO collections (name, owner) "
                 "VALUES ('TEST_Krügerrands', 'TEST_User1')");
     ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal, fineness) "
@@ -131,9 +128,7 @@ TEST_CASE("E2E: creating a coin via POST", "[e2e]")
 {
     auto ctx = e2e::make_context();
 
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
+    test_db::DomainCleanup housekeeping{ctx.db};
 
     ctx.db.exec("INSERT INTO collections (name, owner) "
                 "VALUES ('TEST_Silver', 'TEST_User2')");
@@ -187,10 +182,7 @@ TEST_CASE("E2E: creating a purchase materializes coins", "[e2e]")
 {
     auto ctx = e2e::make_context();
 
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
-    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx.db};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
+    test_db::DomainCleanup housekeeping{ctx.db};
 
     ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal) "
                 "VALUES ('TEST_Maple Leaf 1oz', 'TEST_Canada', 'Silver')");
@@ -224,11 +216,7 @@ TEST_CASE("E2E: api returns one invoice line with its lines", "[e2e]")
 {
     auto ctx = e2e::make_context();
 
-    // coins -> item/purchases -> catalog -> collections
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
-    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx.db};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
+    test_db::DomainCleanup housekeeping{ctx.db};
 
     ctx.db.exec("INSERT INTO catalog_entries (title, country, primary_metal) "
                 "VALUES ('TEST_Krügerrand 1oz', 'TEST_South Africa', 'Gold')");
@@ -302,13 +290,7 @@ TEST_CASE("e2E: api computes the melt valuation of a collection", "[e2e]")
 {
     auto ctx = e2e::make_context();
 
-    // Desctruction order: coins -> items/purchases -> catalog -> collections;
-    // spot prices are independent
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
-    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx.db};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
-    test_db::ScopedSpotPricesCleanup spot_cleanup{ctx.db};
+    test_db::DomainCleanup housekeeping{ctx.db};
 
     // One cataloged Gold coin, fine weight 31.1035 g (= 1 oz Krügerrand)
     // one coin in the TEST_silber collection
@@ -343,14 +325,7 @@ TEST_CASE("E2E: melt snapshots are computed, persisted, and readable as history"
 {
     auto ctx = e2e::make_context();
 
-    // Destruction order matters: valuations reference coins AND collections;
-    // declare the guard AFTER coins so its rows die first.
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx.db};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx.db};
-    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx.db};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx.db};
-    test_db::ScopedSpotPricesCleanup spot_cleanup{ctx.db};
-    test_db::ScopedValuationsCleanup valuations_cleanup{ctx.db};
+    test_db::DomainCleanup housekeeping{ctx.db};
 
     ctx.db.exec("INSERT INTO collections (name, owner) "
                 "VALUES ('TEST_Meltables', 'TEST_User1')");

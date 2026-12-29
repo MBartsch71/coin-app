@@ -11,12 +11,7 @@ TEST_CASE("MeltRepository serves coins with melt data and latest spots per metal
 
     auto ctx = test_db::make_context();
 
-    // Destruction order: coins -> items/purchases -> catalog -> collections; spot free.
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx};
-    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx};
-    test_db::ScopedSpotPricesCleanup spot_cleanup{ctx};
+    test_db::DomainCleanup housekeeping{ctx};
 
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Meltables', 'TEST_User1')");

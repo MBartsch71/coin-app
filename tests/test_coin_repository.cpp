@@ -11,9 +11,7 @@ TEST_CASE("CoinRepository lists coins with resolved names",
     auto ctx = test_db::make_context();
 
     // Guards destruct in reverse order: coins -> catalog -> collections.
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx};
+    test_db::DomainCleanup housekeeping{ctx};
 
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Krugerrands', 'TEST_User1')");
@@ -45,9 +43,7 @@ TEST_CASE("CoinRepository lists coins with resolved names",
 TEST_CASE("CoinRepository adds coins to the database", "[coin_repository][integration]")
 {
     auto ctx = test_db::make_context();
-    test_db::ScopedCollectionsCleanup collection_cleanup{ctx};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx};
-    test_db::ScopedCoinsCleanup coin_cleanup{ctx};
+    test_db::DomainCleanup housekeeping{ctx};
 
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Silver', 'TEST_User 2')");

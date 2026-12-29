@@ -10,12 +10,7 @@ TEST_CASE("SnapshotRepository persists and serves snapshot history",
 
     auto ctx = test_db::make_context();
 
-    // Destruction order: coins/purchases/catalog/collections parents first.
-    test_db::ScopedCollectionsCleanup collections_cleanup{ctx};
-    test_db::ScopedCatalogCleanup catalog_cleanup{ctx};
-    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx};
-    test_db::ScopedCoinsCleanup coins_cleanup{ctx};
-    test_db::ScopedValuationsCleanup valuations_cleanup{ctx};
+    test_db::DomainCleanup housekeeping{ctx};
 
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Meltables', 'TEST_User1')");
