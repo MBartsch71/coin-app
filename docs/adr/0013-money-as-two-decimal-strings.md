@@ -54,6 +54,10 @@ at the repository/handler boundary** (e.g. `"38.50"`).
   the first consumer of the ruling (slice 10, spot prices), not in a big-bang
   refactor — each go projection change is mechanical (double -> string in
   struct + `std::format("{:.2f}")` in repository + updated test pins).
+- **Open as of 2026-12-29**: the `Purchase`/`PurchaseItem` read projections
+  still transport `double` (slices 7/9 predate this ruling). They migrate to
+  fixed-2-decimal strings in the next buyer-touching slice (UI interlude);
+  until then the ruling covers projections created from slice 10 onward.
 - JSON clients summing values must parse strings — sole accepted cost.
 
 ## Alternatives considered

@@ -1,8 +1,8 @@
 # coin-app
 
-Personal coin collection manager — catalog data, owned coins, purchases, and
-value development, self-hosted. Single C++26 binary (Crow + Mustache +
-libpqxx), PostgreSQL in podman containers, outside-in TDD.
+Personal coin collection manager — catalog data, owned coins, purchases,
+value development with snapshots, self-hosted. Single C++26 binary
+(Crow + Mustache + libpqxx), PostgreSQL in podman containers, outside-in TDD.
 
 > Rewrite of the legacy coin-app. The legacy project's history lives on the
 > `archive` branch; its ADR trail is partially ported (see `docs/adr/README.md`).
@@ -14,23 +14,33 @@ libpqxx), PostgreSQL in podman containers, outside-in TDD.
   `web_lib`; one repository per aggregate owns all SQL (ADR-0001).
 - **Outside-in TDD** — every feature starts with a failing E2E test
   (real binary + HTTP against a disposable test database); commit only on green.
+- **Exact money at the boundary** — monetary values travel as fixed-decimal
+  JSON strings (ADR-0013).
 
 ## Layout
 
 ```
 src/
-  config/      env-driven configuration (config_lib)
-  collections/ collections aggregate (collection_lib)
-  catalog/     catalog entries aggregate (catalog_lib)
-  web/         HTTP handlers, free functions (web_lib)
+  config/         env-driven configuration (config_lib)
+  collections/    collections aggregate (collection_lib)
+  catalog/        catalog entries aggregate (catalog_lib)
+  coins/          owned coins aggregate (coin_lib)
+  purchases/      invoices + line items aggregate (purchase_lib)
+  spot_prices/    metal spot samples aggregate (spot_price_lib)
+  valuations/     melt valuation + snapshots (valuation_lib)
+  web/            HTTP handlers + pure parsers, free functions (web_lib)
   database/migrations/   numbered SQL migrations — schema source of truth
-  main.cpp     composition root
+  main.cpp        composition root
 tests/
-  e2e_tests.cpp            real binary + cpr HTTP, disposable DB
-  test_*_repository.cpp    integration vs. real test DB
-  db_helpers.hpp           test_db::Context + RAII cleanup guards (ADR-0002)
-  e2e_helpers.hpp          e2e::Context + AppProcess
-  run_with_env.sh          env wrapper for tests
+  e2e_tests.cpp                real binary + cpr HTTP vs. disposable DB
+  test_*_repository.cpp        integration: repositories vs. test DB
+  test_coin_form.cpp           unit: pure form/JSON parsers
+  test_purchase_json.cpp       unit: purchase parser
+  test_spot_json.cpp           unit: spot price parser
+  test_melt.cpp                unit: melt valuation domain function
+  db_helpers.hpp               test_db::Context + RAII cleanup guards (ADR-0002)
+  e2e_helpers.hpp              e2e::Context + AppProcess
+  run_with_env.sh              env wrapper for app test subprocess
 docs/
   requirements.md   living requirements
   adr/              architecture decision records (+ README mapping to legacy)
@@ -63,28 +73,45 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Suites: `integration` (repository vs. test DB) and `e2e` (subprocess binary).
-Both wrap themselves with `tests/run_with_env.sh` sourcing `config/.env.test`.
+Suites: `unit` (pure parsers + domain functions, no DB), `integration`
+(repositories vs. test DB), and `e2e` (subprocess binary via cpr).
+The DB-facing suites wrap themselves with `tests/run_with_env.sh`
+sourcing `config/.env.test`.
 
-## Database reset (dev/test only)
+## Database migrations
+
+Migrations are numbered SQL files in `src/database/migrations/`; apply them
+in order against each disposable environment via the containers:
 
 ```
-scripts/db_reset.sh dev
-scripts/db_reset.sh test
+podman cp src/database/migrations/0N_name.sql coin-postgres-test:/tmp/
 ```
 
-Drops the schema and reapplies all migrations. The script cannot target prod
-by construction.
+```
+podman exec coin-postgres-test psql -U coinapp -d coin_catalog_test -f /tmp/0N_name.sql
+```
+
+(Prod is upgraded manually against `coin-postgres-prod` the same way —
+never from a test cycle.)
 
 ## API (current surface)
 
 - `GET  /health`
-- `GET  /api/collections` — list collections
-- `POST /api/collections` — create (201 / 400 / 409 on duplicate)
-- `GET  /api/catalog` — list catalog entries (projection)
+- `GET  /api/collections`                         — list
+- `POST /api/collections`                         — create (201/400/409)
+- `GET  /api/catalog`                             — list catalog entries
+- `GET  /api/coins`                               — list (catalog/collection resolved)
+- `POST /api/coins`                               — create coin (XOR identity)
+- `GET  /api/purchases`                           — list with rollup
+- `POST /api/purchases`                           — invoice intake, per-unit coin materialization
+- `GET  /api/purchases/{id}`                      — detail with item lines
+- `GET  /api/spot_prices`                         — metal samples
+- `POST /api/spot_prices`                         — manual sample entry
+- `GET  /api/valuations/collections/{id}`         — melt computation, live
+- `POST /api/valuations/snapshots`                — compute + persist all collections
+- `GET  /api/valuations/history/collections/{id}` — snapshot timeline
 
-See `docs/requirements.md` for the domain roadmap (coins, purchases,
-valuation, external price/catalog sync).
+See `docs/requirements.md` for the domain roadmap.
 
 ## License
 
