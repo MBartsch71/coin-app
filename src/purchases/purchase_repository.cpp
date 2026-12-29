@@ -30,8 +30,8 @@ namespace purchases
                 .dealer = row["dealer"].c_str(),
                 .date = row["date"].c_str(),
                 .currency = row["currency"].c_str(),
-                .shipping_fees = row["shipping_fees"].as<double>(),
-                .total_paid = row["total_price"].as<double>(),
+                .shipping_fees = row["shipping_fees"].c_str(),
+                .total_paid = row["total_price"].c_str(),
             };
         }
 
@@ -148,7 +148,7 @@ namespace purchases
                 "SELECT p.id, p.dealer, p.purchase_date::text AS date, p.currency, "
                 "       p.shipping_fees, p.total_price, "
                 "       count(pi.id) as item_count, "
-                "       COALESCE(sum(pi.line_total), 0) AS computed_total "
+                "       COALESCE(sum(pi.line_total), 0.00) AS computed_total "
                 "FROM purchases p "
                 "LEFT JOIN purchase_items pi ON pi.purchase_id = p.id "
                 "GROUP BY p.id, p.dealer, p.purchase_date, p.currency, "
@@ -165,10 +165,10 @@ namespace purchases
                     .dealer = row["dealer"].c_str(),
                     .date = row["date"].c_str(),
                     .currency = row["currency"].c_str(),
-                    .shipping_fees = row["shipping_fees"].as<double>(),
-                    .total_paid = row["total_price"].as<double>(),
+                    .shipping_fees = row["shipping_fees"].c_str(),
+                    .total_paid = row["total_price"].c_str(),
                     .item_count = row["item_count"].as<int64_t>(),
-                    .computed_total = row["computed_total"].as<double>(),
+                    .computed_total = row["computed_total"].c_str(),
                 });
             }
             return purchases;
@@ -225,8 +225,8 @@ namespace purchases
                                             : std::optional<int64_t>{
                                                   row["catalog_entry_id"].as<int64_t>()},
                     .quantity = row["quantity"].as<int>(),
-                    .unit_price = row["unit_price"].as<double>(),
-                    .line_total = row["line_total"].as<double>(),
+                    .unit_price = row["unit_price"].c_str(),
+                    .line_total = row["line_total"].c_str(),
                 });
             }
             return detail;

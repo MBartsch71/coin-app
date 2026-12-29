@@ -220,7 +220,7 @@ TEST_CASE("E2E: creating a purchase materializes coins", "[e2e]")
     CHECK(list.text.find("TEST_Old Taler") != std::string::npos);
 }
 
-TEST_CASE("E2E: api returns the purchases with rolled-up item info", "[e2e]")
+TEST_CASE("E2E: api returns one invoice line with its lines", "[e2e]")
 {
     auto ctx = e2e::make_context();
 
@@ -256,7 +256,7 @@ TEST_CASE("E2E: api returns the purchases with rolled-up item info", "[e2e]")
     CHECK(detail.text.find("TEST_Auktionshaus") != std::string::npos);
     CHECK(detail.text.find("TEST_Krügerrand 1oz") != std::string::npos);
     CHECK(detail.text.find("\"item_count\":2") != std::string::npos);
-    CHECK(detail.text.find("38.5") != std::string::npos);
+    CHECK(detail.text.find("\"line_total\":\"38.50\"") != std::string::npos);
 
     // 2. Unknown id -> 404
     auto missing = cpr::Get(cpr::Url{ctx.base_url + "/api/purchases/99999999"});

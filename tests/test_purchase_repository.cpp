@@ -151,13 +151,64 @@ TEST_CASE("PurchaseRepository lists invoices with rolled-up item info",
     REQUIRE(stamped != all.end());
     CHECK(stamped->currency == "EUR");
     CHECK(stamped->item_count == 2);
-    CHECK(stamped->computed_total == Catch::Approx(94.00));
-    CHECK(stamped->total_paid == Catch::Approx(94.00));
-    CHECK(stamped->shipping_fees == Catch::Approx(10.00));
+    CHECK(stamped->computed_total == "94.00");
+    CHECK(stamped->total_paid == "94.00");
+    CHECK(stamped->shipping_fees == "10.00");
 
     auto solo = std::ranges::find_if(all, [](const purchases::Purchase &p)
                                      { return p.dealer == "TEST_SoloShop"; });
     REQUIRE(solo != all.end());
     CHECK(solo->item_count == 0);
-    CHECK(solo->computed_total == Catch::Approx(0.00));
+    CHECK(solo->computed_total == "0.00");
+}
+
+TEST_CASE("PurchaseRepository finds one invoice with resolved item lines",
+          "[purchase_repository][integration]")
+{
+
+    auto ctx = test_db::make_context();
+
+    // Destruction order: coins -> items/purchases -> catalog -> collections.
+    test_db::ScopedCollectionsCleanup collections_cleanup{ctx};
+    test_db::ScopedCatalogCleanup catalog_cleanup{ctx};
+    test_db::ScopedPurchasesCleanup purchases_cleanup{ctx};
+    test_db::ScopedCoinsCleanup coins_cleanup{ctx};
+
+    ctx.exec("INSERT INTO catalog_entries (title, country, primary_metal) "
+             "VALUES ('TEST_Krügerrand 1oz', 'TEST_South Africa', 'Gold')");
+    const int64_t catalog_id = ctx.query_scalar_int(
+        "SELECT id FROM catalog_entries WHERE title = 'TEST_Krügerrand 1oz'");
+    ctx.exec("INSERT INTO purchases (dealer, purchase_date, total_price, currency, shipping_fees) "
+             "VALUES ('TEST_Auktionshaus', '2027-02-01', 200.00, 'CHF', 8.00)");
+    const int64_t purchase_id = ctx.query_scalar_int(
+        "SELECT id FROM purchases WHERE dealer = 'TEST_Auktionshaus'");
+    ctx.exec(
+        std::format(
+            "INSERT INTO purchase_items (purchase_id, catalog_entry_id, title_override, quantity, unit_price, line_total) "
+            "VALUES ({0}, {1}, NULL, 2, 81.00, 162.00), ({0}, NULL, 'TEST_Taler', 1, 38.00, 38.00)",
+            purchase_id, catalog_id));
+
+    purchases::PurchaseRepository repo{ctx.connection_string};
+
+    SECTION("known id -> head + both lines, resolved titles")
+    {
+        auto r = repo.find_by_id(purchase_id);
+        REQUIRE(r.has_value());
+        CHECK(r->purchase.dealer == "TEST_Auktionshaus");
+        CHECK(r->purchase.currency == "CHF");
+        CHECK(r->purchase.shipping_fees == "8.00");
+        REQUIRE(r->items.size() == 2);
+        CHECK(r->items[0].title == "TEST_Krügerrand 1oz");
+        CHECK(r->items[0].catalog_entry_id.value() == catalog_id);
+        CHECK(r->items[0].quantity == 2);
+        CHECK(r->items[0].line_total == "162.00");
+        CHECK(r->items[1].title == "TEST_Taler");
+    }
+
+    SECTION("unknown id -> NotFound")
+    {
+        auto r = repo.find_by_id(9999999);
+        REQUIRE(!r.has_value());
+        CHECK(r.error() == repository::RepositoryError::NotFound);
+    }
 }
