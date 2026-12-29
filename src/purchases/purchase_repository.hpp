@@ -6,31 +6,26 @@
 #include <expected>
 #include <string>
 
-namespace purchases
-{
+namespace purchases {
 
-    using repository::RepositoryError;
+using repository::RepositoryError;
 
-    class PurchaseRepository
-    {
-    public:
-        explicit PurchaseRepository(std::string connection_string);
+class PurchaseRepository {
+  public:
+    explicit PurchaseRepository(std::string connection_string);
 
-        // Unit of work: invoice head + all items + one coin row per unit,
-        // inside a single transaction. Any failure rolls back everything
-        auto add_purchase(const NewPurchase &invoice) const
-            -> std::expected<int64_t, RepositoryError>;
+    // Unit of work: invoice head + all items + one coin row per unit,
+    // inside a single transaction. Any failure rolls back everything
+    auto add_purchase(const NewPurchase &invoice) const -> std::expected<int64_t, RepositoryError>;
 
-        auto list_all() const
-            -> std::expected<std::vector<Purchase>, RepositoryError>;
+    auto list_all() const -> std::expected<std::vector<Purchase>, RepositoryError>;
 
-        // Detail read: invoice + item lines. NotFound when the id is absent
-        auto find_by_id(int64_t id) const
-            -> std::expected<PurchaseDetail, RepositoryError>;
+    // Detail read: invoice + item lines. NotFound when the id is absent
+    auto find_by_id(int64_t id) const -> std::expected<PurchaseDetail, RepositoryError>;
 
-    private:
-        std::string connection_string_;
-    };
-}
+  private:
+    std::string connection_string_;
+};
+} // namespace purchases
 
 #endif // COINAPP_PURCHASES_PURCHASE_REPOSITORY_HPP

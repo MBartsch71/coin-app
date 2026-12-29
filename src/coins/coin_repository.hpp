@@ -8,22 +8,20 @@
 #include <vector>
 
 namespace coins {
-    
-    using repository::RepositoryError;
 
-    class CoinRepository {
-        public:
-            explicit CoinRepository(std::string connection_string);
+using repository::RepositoryError;
 
-            auto list_all() const
-                -> std::expected<std::vector<Coin>, RepositoryError>;
+class CoinRepository {
+  public:
+    explicit CoinRepository(std::string connection_string);
 
-            auto add_coin(const NewCoin& data) const
-                -> std::expected<int64_t, RepositoryError>;
+    auto list_all() const -> std::expected<std::vector<Coin>, RepositoryError>;
 
-        private:
-            std::string connection_string_;
-    };
-}
+    auto add_coin(const NewCoin &data) const -> std::expected<int64_t, RepositoryError>;
+
+  private:
+    std::string connection_string_;
+};
+} // namespace coins
 
 #endif // COINAPP_COINS_COIN_REPOSITORY_HPP

@@ -6,12 +6,11 @@
 
 namespace web {
 
-    // GET /api/coins -> JSON {"coins": [...]} or 500/503
-    auto list_coins(const coins::CoinRepository& repo) -> crow::response;
-    
-    // POST /api/coins -> 201 + {"id": n}, 400 on contract violation
-    auto create_coin(const crow::request& req, const coins::CoinRepository& repo)
-        -> crow::response;
-}
+// GET /api/coins -> JSON {"coins": [...]} or 500/503
+auto list_coins(const coins::CoinRepository &repo) -> crow::response;
 
-#endif  // COINAPP_WEB_COIN_HANDLERS_HPP
+// POST /api/coins -> 201 + {"id": n}, 400 on contract violation
+auto create_coin(const crow::request &req, const coins::CoinRepository &repo) -> crow::response;
+} // namespace web
+
+#endif // COINAPP_WEB_COIN_HANDLERS_HPP

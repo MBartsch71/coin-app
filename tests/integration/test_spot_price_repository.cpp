@@ -8,16 +8,14 @@
 #include <string>
 
 TEST_CASE("SpotPriceRepository serves and records spot samples",
-          "[spot_price_repository][integration]")
-{
+          "[spot_price_repository][integration]") {
 
     auto ctx = test_db::make_context();
     test_db::ScopedSpotPricesCleanup spot_cleanup{ctx};
 
     spot_prices::SpotPriceRepository repo{ctx.connection_string};
 
-    SECTION("seeds come back with exact price strings")
-    {
+    SECTION("seeds come back with exact price strings") {
         ctx.exec("INSERT INTO spot_prices (metal, currency, price_per_oz, price_per_g, source) "
                  "VALUES ('Gold', 'USD', 2650.000000, 85.000000, 'TEST_manual')");
 
@@ -25,8 +23,8 @@ TEST_CASE("SpotPriceRepository serves and records spot samples",
         REQUIRE(result.has_value());
         const auto &all = result.value();
 
-        auto it = std::ranges::find_if(all, [](const spot_prices::SpotPrice &s)
-                                       { return s.source == "TEST_manual"; });
+        auto it = std::ranges::find_if(
+            all, [](const spot_prices::SpotPrice &s) { return s.source == "TEST_manual"; });
         REQUIRE(it != all.end());
         CHECK(it->metal == "Gold");
         // exact DECIMAL-as-text round trip (leading zero of per-g is normal)
@@ -34,8 +32,7 @@ TEST_CASE("SpotPriceRepository serves and records spot samples",
         CHECK(it->price_per_g.find("85.000000") != std::string::npos);
     }
 
-    SECTION("add_sample records a row visible to list_all")
-    {
+    SECTION("add_sample records a row visible to list_all") {
         auto id = repo.add_sample(spot_prices::NewSpotPrice{
             .metal = "Silver",
             .currency = "USD",
@@ -48,14 +45,13 @@ TEST_CASE("SpotPriceRepository serves and records spot samples",
 
         auto listed = repo.list_all();
         REQUIRE(listed.has_value());
-        auto it = std::ranges::find_if(listed.value(), [&](const spot_prices::SpotPrice &s)
-                                       { return s.id == id.value(); });
+        auto it = std::ranges::find_if(
+            listed.value(), [&](const spot_prices::SpotPrice &s) { return s.id == id.value(); });
         REQUIRE(it != listed.value().end());
         CHECK(it->metal == "Silver");
     }
 
-    SECTION("unknown metal is a contract violation -> InvalidData (400-class)")
-    {
+    SECTION("unknown metal is a contract violation -> InvalidData (400-class)") {
         auto r = repo.add_sample(spot_prices::NewSpotPrice{
             .metal = "TEST_Unobtainium",
             .currency = "USD",

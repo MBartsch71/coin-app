@@ -3,9 +3,7 @@
 #include <format>
 #include "helpers/e2e_helpers.hpp"
 
-
-TEST_CASE("E2E: api returns the catalog entries as JSON", "[e2e]")
-{
+TEST_CASE("E2E: api returns the catalog entries as JSON", "[e2e]") {
     auto ctx = e2e::make_context();
     test_db::ScopedCatalogCleanup cleanup{ctx.db};
 

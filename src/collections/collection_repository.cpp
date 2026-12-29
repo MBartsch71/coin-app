@@ -5,71 +5,65 @@
 
 namespace collections {
 
-    CollectionRepository::CollectionRepository(std::string connection_string)
-        : connection_string_{std::move(connection_string)} {}
+CollectionRepository::CollectionRepository(std::string connection_string)
+    : connection_string_{std::move(connection_string)} {}
 
-    auto CollectionRepository::list_all() const
-        -> std::expected<std::vector<Collection>, RepositoryError> {
-        try {
-            pqxx::connection conn{connection_string_};
-            pqxx::work tx{conn};
+auto CollectionRepository::list_all() const
+    -> std::expected<std::vector<Collection>, RepositoryError> {
+    try {
+        pqxx::connection conn{connection_string_};
+        pqxx::work tx{conn};
 
-            auto result = tx.exec(
-                "SELECT id, name, owner "
-                "FROM collections "
-                "ORDER BY name"
-            );
+        auto result = tx.exec("SELECT id, name, owner "
+                              "FROM collections "
+                              "ORDER BY name");
 
-            std::vector<Collection> collections;
-            collections.reserve(result.size());
+        std::vector<Collection> collections;
+        collections.reserve(result.size());
 
-            for (const auto& row : result) {
-                collections.push_back(Collection{
-                    .id    = row["id"].as<int64_t>(),
-                    .name  = row["name"].c_str(),
-                    .owner = row["owner"].c_str(),
-                });
-            }
-
-            return collections;
-        } catch (const pqxx::broken_connection&) {
-            return std::unexpected{RepositoryError::ConnectionFailed};
-        } catch (const std::exception& e) {
-            std::cerr << "list collections failed: " << e.what() << '\n';
-            return std::unexpected{RepositoryError::QueryFailed};
+        for (const auto &row : result) {
+            collections.push_back(Collection{
+                .id = row["id"].as<int64_t>(),
+                .name = row["name"].c_str(),
+                .owner = row["owner"].c_str(),
+            });
         }
+
+        return collections;
+    } catch (const pqxx::broken_connection &) {
+        return std::unexpected{RepositoryError::ConnectionFailed};
+    } catch (const std::exception &e) {
+        std::cerr << "list collections failed: " << e.what() << '\n';
+        return std::unexpected{RepositoryError::QueryFailed};
+    }
+}
+
+auto CollectionRepository::add_collection(const std::string &name, const std::string &owner) const
+    -> std::expected<int64_t, RepositoryError> {
+
+    if (name.empty() || owner.empty()) {
+        return std::unexpected{RepositoryError::InvalidData};
     }
 
-    auto CollectionRepository::add_collection(const std::string& name,
-                                              const std::string& owner) const
-        -> std::expected<int64_t, RepositoryError> {
+    try {
+        pqxx::connection conn{connection_string_};
+        pqxx::work tx{conn};
 
-            if (name.empty() || owner.empty()) {
-                return std::unexpected{RepositoryError::InvalidData};
-            }
+        auto row = tx.exec(pqxx::zview{"INSERT INTO collections (name, owner) "
+                                       "VALUES ($1, $2) RETURNING id"},
+                           pqxx::params{name, owner})
+                       .one_row();
 
-            try {
-                pqxx::connection conn{connection_string_};
-                pqxx::work tx{conn};
-
-                auto row = tx.exec(
-                    pqxx::zview{
-                        "INSERT INTO collections (name, owner) "
-                        "VALUES ($1, $2) RETURNING id"
-                    },
-                    pqxx::params{name, owner}
-                ).one_row();
-                
-                tx.commit();
-                return row["id"].as<int64_t>();
-            } catch (const pqxx::broken_connection&) {
-                return std::unexpected{RepositoryError::ConnectionFailed};
-            } catch (const pqxx::unique_violation&) {
-                return std::unexpected{RepositoryError::Duplicate};    
-            } catch (const std::exception& e) {
-                std::cerr << "add collection failed: " << e.what() << '\n';
-                return std::unexpected{RepositoryError::QueryFailed};
-            }
-        }
-
+        tx.commit();
+        return row["id"].as<int64_t>();
+    } catch (const pqxx::broken_connection &) {
+        return std::unexpected{RepositoryError::ConnectionFailed};
+    } catch (const pqxx::unique_violation &) {
+        return std::unexpected{RepositoryError::Duplicate};
+    } catch (const std::exception &e) {
+        std::cerr << "add collection failed: " << e.what() << '\n';
+        return std::unexpected{RepositoryError::QueryFailed};
+    }
 }
+
+} // namespace collections

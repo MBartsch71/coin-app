@@ -8,11 +8,10 @@
 
 namespace web {
 
-    // Pure form-encoded body -> domain input mapping
-    // The XOR contract errors are human-readable and become the 400 body
-    auto parse_coin_form(const crow::query_string& form)
-        -> std::expected<coins::NewCoin, std::string>;
+// Pure form-encoded body -> domain input mapping
+// The XOR contract errors are human-readable and become the 400 body
+auto parse_coin_form(const crow::query_string &form) -> std::expected<coins::NewCoin, std::string>;
 
-}
+} // namespace web
 
-#endif  // COINAPP_WEB_COIN_FORM_HPP
+#endif // COINAPP_WEB_COIN_FORM_HPP

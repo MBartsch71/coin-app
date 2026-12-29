@@ -6,9 +6,8 @@
 
 namespace web {
 
-    //GET /api/catalog -> JSON {"catalog": [...]} or 500/503
-    auto list_catalog(const catalog::CatalogRepository& repo) -> crow::response;
-}
-
+// GET /api/catalog -> JSON {"catalog": [...]} or 500/503
+auto list_catalog(const catalog::CatalogRepository &repo) -> crow::response;
+} // namespace web
 
 #endif // COINAPP_WEB_CATALOG_HANDLERS

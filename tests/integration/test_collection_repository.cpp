@@ -7,12 +7,12 @@
 #include <string>
 #include <algorithm>
 
-TEST_CASE("CollectionRepository lists collections from the database", 
+TEST_CASE("CollectionRepository lists collections from the database",
           "[collection_repository][integration]") {
-    
+
     auto ctx = test_db::make_context();
     test_db::ScopedCollectionsCleanup cleanup{ctx};
-    
+
     ctx.exec("INSERT INTO collections (name, owner) "
              "VALUES ('TEST_Gold', 'TEST_User1')");
 
@@ -20,11 +20,10 @@ TEST_CASE("CollectionRepository lists collections from the database",
     auto result = repo.list_all();
 
     REQUIRE(result.has_value());
-    const auto& all = result.value();
+    const auto &all = result.value();
 
-    auto it = std::ranges::find_if(all, [](const collections::Collection& c) {
-        return c.name == "TEST_Gold";
-    });
+    auto it = std::ranges::find_if(
+        all, [](const collections::Collection &c) { return c.name == "TEST_Gold"; });
 
     REQUIRE(it != all.end());
     CHECK(it->name == "TEST_Gold");
@@ -46,9 +45,8 @@ TEST_CASE("CollectionRepository adds a collection and validates input",
 
     auto all = repo.list_all();
     REQUIRE(all.has_value());
-    auto it = std::ranges::find_if(all.value(), [](const collections::Collection& c) {
-        return c.name == "TEST_Silver";
-    });
+    auto it = std::ranges::find_if(
+        all.value(), [](const collections::Collection &c) { return c.name == "TEST_Silver"; });
 
     REQUIRE(it != all->end());
     CHECK(it->owner == "TEST_User2");
@@ -66,7 +64,7 @@ TEST_CASE("CollectionRepository adds a collection and validates input",
 
 TEST_CASE("CollectionRepository reports duplicates by SQLSTATE",
           "[collection_repository][integration]") {
-    
+
     auto ctx = test_db::make_context();
     test_db::ScopedCollectionsCleanup cleanup{ctx};
 

@@ -9,29 +9,27 @@
 #include <utility>
 #include <vector>
 
-namespace valuations
-{
+namespace valuations {
 
-    using repository::RepositoryError;
+using repository::RepositoryError;
 
-    class SnapshotRepository
-    {
-    public:
-        explicit SnapshotRepository(std::string connection_string);
+class SnapshotRepository {
+  public:
+    explicit SnapshotRepository(std::string connection_string);
 
-        // One transactional unit: all rows for one collection's compute pass.
-        auto save_snapshots(const std::vector<Snapshot> &rows) const
-            -> std::expected<int64_t, RepositoryError>;
+    // One transactional unit: all rows for one collection's compute pass.
+    auto save_snapshots(const std::vector<Snapshot> &rows) const
+        -> std::expected<int64_t, RepositoryError>;
 
-        // Latest-first history of collection-scoped rows.
-        // NotFound when the collection id is absent.
-        auto history_for_collection(int64_t collection_id) const
-            -> std::expected<std::vector<Snapshot>, RepositoryError>;
+    // Latest-first history of collection-scoped rows.
+    // NotFound when the collection id is absent.
+    auto history_for_collection(int64_t collection_id) const
+        -> std::expected<std::vector<Snapshot>, RepositoryError>;
 
-    private:
-        std::string connection_string_;
-    };
+  private:
+    std::string connection_string_;
+};
 
-}
+} // namespace valuations
 
 #endif // COINAPP_VALUATIONS_SNAPSHOT_REPOSITORY_HPP

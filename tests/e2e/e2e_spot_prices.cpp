@@ -3,9 +3,7 @@
 #include <format>
 #include "helpers/e2e_helpers.hpp"
 
-
-TEST_CASE("E2E: api serves and records spot prices per metal", "[e2e]")
-{
+TEST_CASE("E2E: api serves and records spot prices per metal", "[e2e]") {
     auto ctx = e2e::make_context();
 
     test_db::ScopedSpotPricesCleanup spot_cleanup{ctx.db};
@@ -23,12 +21,11 @@ TEST_CASE("E2E: api serves and records spot prices per metal", "[e2e]")
     CHECK(list.text.find("85.000000") != std::string::npos);
 
     // 2. Write path: manual entry, JSON shape like purchases (ADR-0012)
-    auto post = cpr::Post(
-        cpr::Url{ctx.base_url + "/api/spot_prices"},
-        cpr::Body{R"({"metal": "Silver", "currency": "USD", 
+    auto post = cpr::Post(cpr::Url{ctx.base_url + "/api/spot_prices"},
+                          cpr::Body{R"({"metal": "Silver", "currency": "USD", 
                       "price_per_oz": 31.000000, "price_per_g": 0.996607,
                       "source": "TEST_manual"})"},
-        cpr::Header{{"Content-Type", "application/json"}});
+                          cpr::Header{{"Content-Type", "application/json"}});
     CHECK(post.status_code == 201);
     CHECK(post.text.find("\"id\"") != std::string::npos);
 

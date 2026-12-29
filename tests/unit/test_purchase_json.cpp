@@ -1,11 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
 #include "web/purchase_json.hpp"
 
-TEST_CASE("parse_purchase_json enforces the invoice contract", "[purchase_json][unit]")
-{
+TEST_CASE("parse_purchase_json enforces the invoice contract", "[purchase_json][unit]") {
 
-    SECTION("parses a full invoice with cataloged and a free-text item")
-    {
+    SECTION("parses a full invoice with cataloged and a free-text item") {
         auto r = web::parse_purchase_json(R"({
             "dealer": "TEST_CoinShop", "date": "2027-01-15",
             "currency": "EUR", "shipping_fees": 10.00, "total_paid": 94.00,
@@ -24,8 +22,7 @@ TEST_CASE("parse_purchase_json enforces the invoice contract", "[purchase_json][
         CHECK(r->items[1].title_override == "Old Taler");
     }
 
-    SECTION("quantity defaults to 1")
-    {
+    SECTION("quantity defaults to 1") {
         auto r = web::parse_purchase_json(R"({
             "dealer": "D", "date": "2027-01-15", "currency": "EUR",
             "total_paid": 42.00,
@@ -35,8 +32,7 @@ TEST_CASE("parse_purchase_json enforces the invoice contract", "[purchase_json][
         CHECK(r->items[0].quantity == 1);
     }
 
-    SECTION("item without identity -> error")
-    {
+    SECTION("item without identity -> error") {
         auto r = web::parse_purchase_json(R"({
             "dealer": "D", "date": "2027-01-15", "currency": "EUR",
             "total_paid": 42.00,
@@ -46,15 +42,13 @@ TEST_CASE("parse_purchase_json enforces the invoice contract", "[purchase_json][
         CHECK(r.error().find("catalog_entry_id") != std::string::npos);
     }
 
-    SECTION("non-object body -> error")
-    {
+    SECTION("non-object body -> error") {
         auto r = web::parse_purchase_json("[1,2]");
         REQUIRE(!r.has_value());
         CHECK(r.error().find("JSON object") != std::string::npos);
     }
 
-    SECTION("empty items array -> error")
-    {
+    SECTION("empty items array -> error") {
         auto r = web::parse_purchase_json(R"({
             "dealer": "D", "date": "2027-01-15", "currency": "EUR",
             "total_paid": 0.00, "items": []    

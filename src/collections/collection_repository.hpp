@@ -9,23 +9,21 @@
 
 namespace collections {
 
-    using repository::RepositoryError;
+using repository::RepositoryError;
 
-    class CollectionRepository {
-        public:
-            explicit CollectionRepository(std::string connection_string);
+class CollectionRepository {
+  public:
+    explicit CollectionRepository(std::string connection_string);
 
-            auto list_all() const
-                -> std::expected<std::vector<Collection>, RepositoryError>;
+    auto list_all() const -> std::expected<std::vector<Collection>, RepositoryError>;
 
-            auto add_collection(const std::string& name, const std::string& owner) const 
-                -> std::expected<int64_t, RepositoryError>;
-            
+    auto add_collection(const std::string &name, const std::string &owner) const
+        -> std::expected<int64_t, RepositoryError>;
 
-        private:
-            std::string connection_string_;
-    };
+  private:
+    std::string connection_string_;
+};
 
-}
+} // namespace collections
 
 #endif // COINAPP_COLLECTIONS_COLLECTION_REPOSITORY_HPP

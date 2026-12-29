@@ -3,9 +3,7 @@
 #include <format>
 #include "helpers/e2e_helpers.hpp"
 
-
-TEST_CASE("E2E: health endpoint answers", "[e2e]")
-{
+TEST_CASE("E2E: health endpoint answers", "[e2e]") {
     auto ctx = e2e::make_context();
 
     e2e::AppProcess app;

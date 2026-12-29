@@ -9,18 +9,17 @@
 
 namespace catalog {
 
-    using repository::RepositoryError;
+using repository::RepositoryError;
 
-    class CatalogRepository {
-        public:
-            explicit CatalogRepository(std::string connection_string);
+class CatalogRepository {
+  public:
+    explicit CatalogRepository(std::string connection_string);
 
-            auto list_all() const
-                -> std::expected<std::vector<Catalog>, RepositoryError>;
+    auto list_all() const -> std::expected<std::vector<Catalog>, RepositoryError>;
 
-        private:
-            std::string connection_string_;
-    };
-}
+  private:
+    std::string connection_string_;
+};
+} // namespace catalog
 
 #endif // COINAPP_CATALOG_CATALOG_REPOSITORY_HPP

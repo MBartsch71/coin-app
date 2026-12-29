@@ -3,9 +3,7 @@
 #include <format>
 #include "helpers/e2e_helpers.hpp"
 
-
-TEST_CASE("E2E: api returns the collections as JSON", "[e2e]")
-{
+TEST_CASE("E2E: api returns the collections as JSON", "[e2e]") {
     auto ctx = e2e::make_context();
 
     // Seed: one collection in the disposable test databse
@@ -23,8 +21,7 @@ TEST_CASE("E2E: api returns the collections as JSON", "[e2e]")
     CHECK(response.text.find("TEST_User1") != std::string::npos);
 }
 
-TEST_CASE("E2E: creating a collection via POST", "[e2e]")
-{
+TEST_CASE("E2E: creating a collection via POST", "[e2e]") {
     auto ctx = e2e::make_context();
     test_db::ScopedCollectionsCleanup cleanup{ctx.db};
 
@@ -32,10 +29,8 @@ TEST_CASE("E2E: creating a collection via POST", "[e2e]")
     REQUIRE(ctx.wait_until_ready());
 
     // 1. Happy path: create, then visible in the list
-    auto post = cpr::Post(
-        cpr::Url{ctx.base_url + "/api/collections"},
-        cpr::Payload{{"name", "TEST_Silver"},
-                     {"owner", "TEST_User2"}});
+    auto post = cpr::Post(cpr::Url{ctx.base_url + "/api/collections"},
+                          cpr::Payload{{"name", "TEST_Silver"}, {"owner", "TEST_User2"}});
     CHECK(post.status_code == 201);
     CHECK(post.text.find("\"id\"") != std::string::npos);
 
@@ -44,22 +39,19 @@ TEST_CASE("E2E: creating a collection via POST", "[e2e]")
     CHECK(list.text.find("TEST_Silver") != std::string::npos);
 
     // 2. Contract violation: missing owner -> 400
-    auto bad = cpr::Post(
-        cpr::Url{ctx.base_url + "/api/collections"},
-        cpr::Payload{{"name", "TEST_Incomplete"}});
+    auto bad = cpr::Post(cpr::Url{ctx.base_url + "/api/collections"},
+                         cpr::Payload{{"name", "TEST_Incomplete"}});
     CHECK(bad.status_code == 400);
 }
 
-TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]")
-{
+TEST_CASE("E2E: duplicate collection answers 409 Conflict", "[e2e]") {
     auto ctx = e2e::make_context();
     test_db::ScopedCollectionsCleanup cleanup{ctx.db};
 
     e2e::AppProcess app;
     REQUIRE(ctx.wait_until_ready());
 
-    const cpr::Payload payload{{"name", "TEST_Decuplo"},
-                               {"owner", "TEST_User3"}};
+    const cpr::Payload payload{{"name", "TEST_Decuplo"}, {"owner", "TEST_User3"}};
 
     auto first = cpr::Post(cpr::Url{ctx.base_url + "/api/collections"}, payload);
     REQUIRE(first.status_code == 201);

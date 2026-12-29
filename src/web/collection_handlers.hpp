@@ -6,14 +6,12 @@
 
 namespace web {
 
-    // GET /api/collections -> JSON {"collections": [...]} or 500/503
-    auto list_collections(const collections::CollectionRepository& repo)
-        -> crow::response;
+// GET /api/collections -> JSON {"collections": [...]} or 500/503
+auto list_collections(const collections::CollectionRepository &repo) -> crow::response;
 
-    auto create_collection(const crow::request& req,
-                           const collections::CollectionRepository& repo)
-        -> crow::response;
+auto create_collection(const crow::request &req, const collections::CollectionRepository &repo)
+    -> crow::response;
 
-}
+} // namespace web
 
 #endif // COINAPP_WEB_COLLECTION_HANDLERS_HPP
