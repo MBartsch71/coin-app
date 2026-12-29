@@ -1,34 +1,9 @@
 #include "web/spot_json.hpp"
+#include "web/json_access.hpp"
 #include <crow.h>
 
 namespace web
 {
-
-    namespace
-    {
-
-        auto get_string(const crow::json::rvalue &node, const char *key)
-            -> std::optional<std::string>
-        {
-
-            if (!node.has(key) || node[key].t() == crow::json::type::Null)
-            {
-                return std::nullopt;
-            }
-            return std::string{node[key].s()};
-        }
-
-        auto get_double(const crow::json::rvalue &node, const char *key)
-            -> std::optional<double>
-        {
-
-            if (!node.has(key) || node[key].t() == crow::json::type::Null)
-            {
-                return std::nullopt;
-            }
-            return node[key].d();
-        }
-    } // namespace
 
     auto parse_spot_json(std::string_view body)
         -> std::expected<spot_prices::NewSpotPrice, std::string>
@@ -40,9 +15,9 @@ namespace web
             return std::unexpected{"body must be a JSON object: {...}"};
         }
 
-        auto metal = get_string(node, "metal");
-        auto currency = get_string(node, "currency");
-        auto source = get_string(node, "source");
+        auto metal = json_string(node, "metal");
+        auto currency = json_string(node, "currency");
+        auto source = json_string(node, "source");
 
         if (!metal)
             return std::unexpected{"metal is required"};
@@ -56,7 +31,7 @@ namespace web
         sample.currency = *currency;
         sample.source = *source;
 
-        if (auto oz = get_double(node, "price_per_oz"))
+        if (auto oz = json_double(node, "price_per_oz"))
         {
             if (*oz < 0.0)
                 return std::unexpected{"price_per_oz must not be negative"};
@@ -67,7 +42,7 @@ namespace web
             return std::unexpected{"price_per_oz is required"};
         }
 
-        if (auto g = get_double(node, "price_per_g"))
+        if (auto g = json_double(node, "price_per_g"))
         {
             if (*g < 0.0)
                 return std::unexpected{"price_per_g must not be negative"};

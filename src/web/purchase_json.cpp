@@ -1,45 +1,9 @@
 #include "web/purchase_json.hpp"
+#include "web/json_access.hpp"
 #include <crow.h>
 
 namespace web
 {
-
-    namespace
-    {
-
-        auto get_string(const crow::json::rvalue &node, const char *key)
-            -> std::optional<std::string>
-        {
-
-            if (!node.has(key) || node[key].t() == crow::json::type::Null)
-            {
-                return std::nullopt;
-            }
-            return std::string{node[key].s()};
-        }
-
-        auto get_double(const crow::json::rvalue &node, const char *key)
-            -> std::optional<double>
-        {
-
-            if (!node.has(key) || node[key].t() == crow::json::type::Null)
-            {
-                return std::nullopt;
-            }
-            return node[key].d();
-        }
-
-        auto get_int64(const crow::json::rvalue &node, const char *key)
-            -> std::optional<int64_t>
-        {
-
-            if (!node.has(key) || node[key].t() == crow::json::type::Null)
-            {
-                return std::nullopt;
-            }
-            return static_cast<int64_t>(node[key].i());
-        }
-    } // namespace
 
     auto parse_purchase_json(std::string_view body)
         -> std::expected<purchases::NewPurchase, std::string>
@@ -53,9 +17,9 @@ namespace web
 
         purchases::NewPurchase p;
 
-        auto dealer = get_string(node, "dealer");
-        auto date = get_string(node, "date");
-        auto currency = get_string(node, "currency");
+        auto dealer = json_string(node, "dealer");
+        auto date = json_string(node, "date");
+        auto currency = json_string(node, "currency");
 
         if (!dealer)
             return std::unexpected{"dealer is required"};
@@ -68,12 +32,12 @@ namespace web
         p.date = *date;
         p.currency = *currency;
 
-        if (auto fees = get_double(node, "shipping_fees"))
+        if (auto fees = json_double(node, "shipping_fees"))
         {
             p.shipping_fees = *fees;
         }
 
-        if (auto total = get_double(node, "total_paid"))
+        if (auto total = json_double(node, "total_paid"))
         {
             p.total_paid = *total;
         }
@@ -90,15 +54,15 @@ namespace web
         for (const auto &item : node["items"])
         {
             purchases::NewPurchaseItem line;
-            line.catalog_entry_id = get_int64(item, "catalog_entry_id");
-            line.title_override = get_string(item, "title_override");
+            line.catalog_entry_id = json_int64(item, "catalog_entry_id");
+            line.title_override = json_string(item, "title_override");
 
             if (!line.catalog_entry_id && !line.title_override)
             {
                 return std::unexpected{"each item needs catalog_entry_id or title_override"};
             }
 
-            if (auto q = get_int64(item, "quantity"))
+            if (auto q = json_int64(item, "quantity"))
             {
                 if (*q <= 0)
                 {
@@ -107,7 +71,7 @@ namespace web
                 line.quantity = static_cast<int>(*q);
             }
 
-            if (auto price = get_double(item, "unit_price"))
+            if (auto price = json_double(item, "unit_price"))
             {
                 if (*price < 0.0)
                 {
