@@ -82,6 +82,7 @@ target_link_libraries(spot_price_lib PRIVATE
 add_library(valuation_lib STATIC 
     src/valuations/melt.cpp 
     src/valuations/melt_repository.cpp 
+    src/valuations/snapshot_repository.cpp
 )
 target_include_directories(valuation_lib PUBLIC src)
 target_link_libraries(valuation_lib PRIVATE 

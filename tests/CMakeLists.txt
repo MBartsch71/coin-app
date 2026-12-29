@@ -36,6 +36,7 @@ add_executable(integration_tests
     test_purchase_repository.cpp
     test_spot_price_repository.cpp
     test_melt_repository.cpp
+    test_snapshot_repository.cpp
 )
 target_link_libraries(integration_tests PRIVATE 
     Catch2::Catch2WithMain

@@ -22,6 +22,7 @@ int main()
     purchases::PurchaseRepository purchase_repo{conn_str};
     spot_prices::SpotPriceRepository spot_repo{conn_str};
     valuations::MeltRepository melt_repo{conn_str};
+    valuations::SnapshotRepository snapshot_repo{conn_str};
 
     crow::SimpleApp app;
 
@@ -63,5 +64,10 @@ int main()
     CROW_ROUTE(app, "/api/valuations/collections/<int>")([&melt_repo](int id)
                                                          { return web::melt_valuation(id, melt_repo); });
 
+    CROW_ROUTE(app, "/api/valuations/snapshots").methods(crow::HTTPMethod::Post)([&collection_repo, &melt_repo, &snapshot_repo](const crow::request &)
+                                                                                 { return web::create_snapshots(collection_repo, melt_repo, snapshot_repo); });
+
+    CROW_ROUTE(app, "/api/valuations/history/collections/<int>")([&snapshot_repo](int id)
+                                                                 { return web::snapshot_history(id, snapshot_repo); });
     app.port(config.web_port).multithreaded().run();
 }

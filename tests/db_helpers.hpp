@@ -65,6 +65,18 @@ namespace test_db
         {
             exec("DELETE FROM spot_prices WHERE source LIKE 'TEST_%'");
         }
+
+        // Snapshot rows carry no TEST_ tag of their own: delete via joins on
+        // TEST-tagged coins and TEST-named collections
+        void clean_valuations() const
+        {
+            exec("DELETE FROM valuations WHERE coin_id IN("
+                 "      SELECT c.id FROM coins c "
+                 "      LEFT JOIN catalog_entries ce ON c.catalog_entry_id = ce.id "
+                 "      WHERE ce.title LIKE 'TEST_%' OR c.title_override LIKE 'TEST_%')");
+            exec("DELETE FROM valuations WHERE collection_id IN ("
+                 "      SELECT id FROM collections WHERE name LIKE 'TEST_%')");
+        }
     };
 
     // RAII fixture guard: cleans TEST_-prefixed collections on construction
@@ -158,6 +170,24 @@ namespace test_db
         auto config = config::EnvironmentLoader::load();
         return Context{.connection_string = static_cast<std::string>(config)};
     }
+
+    // Cleans TEST_-scoped valuation snapshot rows on destruction
+    class ScopedValuationsCleanup
+    {
+    public:
+        explicit ScopedValuationsCleanup(const Context &db) : db_{db}
+        {
+            db_.clean_valuations();
+        }
+        ~ScopedValuationsCleanup() { db_.clean_valuations(); }
+
+        ScopedValuationsCleanup(const ScopedValuationsCleanup &) = delete;
+        ScopedValuationsCleanup &operator=(const ScopedValuationsCleanup &) = delete;
+
+    private:
+        const Context &db_;
+    };
+
 } // namespace test_db
 
 #endif // COINAPP_TESTS_DB_HELPERS_HPP
