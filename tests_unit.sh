@@ -1,1 +1,0 @@
-ctest --test-dir ~/projects/coin-app/build -R unit --output-on-failure

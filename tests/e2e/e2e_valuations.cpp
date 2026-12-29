@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <cpr/cpr.h>
 #include <format>
-#include "e2e_helpers.hpp"
+#include "helpers/e2e_helpers.hpp"
 
 
 TEST_CASE("e2E: api computes the melt valuation of a collection", "[e2e]")

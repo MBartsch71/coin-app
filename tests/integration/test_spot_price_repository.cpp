@@ -3,7 +3,7 @@
 #include "spot_prices/spot_price.hpp"
 #include "spot_prices/spot_price_repository.hpp"
 #include "repository_error.hpp"
-#include "db_helpers.hpp"
+#include "helpers/db_helpers.hpp"
 #include <algorithm>
 #include <string>
 

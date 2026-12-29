@@ -3,7 +3,7 @@
 #include "config/app_config.hpp"
 #include "repository_error.hpp"
 #include "valuations/melt_repository.hpp"
-#include "db_helpers.hpp"
+#include "helpers/db_helpers.hpp"
 
 TEST_CASE("MeltRepository serves coins with melt data and latest spots per metal",
           "[melt_repository][integration]")

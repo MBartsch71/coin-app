@@ -2,7 +2,7 @@
 #include "config/app_config.hpp"
 #include "repository_error.hpp"
 #include "valuations/snapshot_repository.hpp"
-#include "db_helpers.hpp"
+#include "helpers/db_helpers.hpp"
 
 TEST_CASE("SnapshotRepository persists and serves snapshot history",
           "[snapshot_repository][integration]")

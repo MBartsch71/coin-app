@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include "config/app_config.hpp"
 #include "collections/collection_repository.hpp"
-#include "db_helpers.hpp"
+#include "helpers/db_helpers.hpp"
 #include "repository_error.hpp"
 
 #include <string>

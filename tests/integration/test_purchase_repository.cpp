@@ -5,7 +5,7 @@
 #include "purchases/purchase.hpp"
 #include "purchases/purchase_repository.hpp"
 #include "repository_error.hpp"
-#include "db_helpers.hpp"
+#include "helpers/db_helpers.hpp"
 
 #include <algorithm>
 #include <string>

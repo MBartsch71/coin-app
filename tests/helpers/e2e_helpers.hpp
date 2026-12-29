@@ -4,7 +4,7 @@
 #include <cpr/cpr.h>
 #include <pqxx/pqxx>
 #include "config/app_config.hpp"
-#include "db_helpers.hpp"
+#include "helpers/db_helpers.hpp"
 
 #include <chrono>
 #include <string>
