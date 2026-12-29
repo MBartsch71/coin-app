@@ -28,19 +28,19 @@ src/
   purchases/      invoices + line items aggregate (purchase_lib)
   spot_prices/    metal spot samples aggregate (spot_price_lib)
   valuations/     melt valuation + snapshots (valuation_lib)
-  web/            HTTP handlers + pure parsers, free functions (web_lib)
+  web/
+    handlers/     HTTP handlers, one file family per aggregate
+    json/         pure parsers + shared JSON accessors
+    support/      shared HTTP mapping (error_mapping.hpp)
   database/migrations/   numbered SQL migrations — schema source of truth
   main.cpp        composition root
 tests/
-  e2e_tests.cpp                real binary + cpr HTTP vs. disposable DB
-  test_*_repository.cpp        integration: repositories vs. test DB
-  test_coin_form.cpp           unit: pure form/JSON parsers
-  test_purchase_json.cpp       unit: purchase parser
-  test_spot_json.cpp           unit: spot price parser
-  test_melt.cpp                unit: melt valuation domain function
-  db_helpers.hpp               test_db::Context + RAII cleanup guards (ADR-0002)
-  e2e_helpers.hpp              e2e::Context + AppProcess
-  run_with_env.sh              env wrapper for app test subprocess
+  unit/           pure parser/domain tests (no DB)
+  integration/    repository tests vs. test DB
+  e2e/            end-to-end: real binary + cpr HTTP, per-aggregate files
+  helpers/        db_helpers.hpp (test_db::Context, RAII guards, DomainCleanup),
+                  e2e_helpers.hpp (e2e::Context, AppProcess)
+  run_with_env.sh   env wrapper for test suites
 docs/
   requirements.md   living requirements
   adr/              architecture decision records (+ README mapping to legacy)

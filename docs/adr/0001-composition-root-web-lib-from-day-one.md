@@ -13,7 +13,7 @@ The legacy coin-app started with all route handlers, form parsing, and error map
 **The new app starts with the composition-root structure immediately:**
 
 - `main.cpp` only wires: load config once, construct repositories, register routes as one-line delegations.
-- Route handlers live as free functions in `src/web/` (CMake target `web_lib`), each taking its repository by `const&`.
+- Route handlers live as free functions in `src/web/handlers/` (CMake target `web_lib`), each taking its repository by `const&`. The web layer groups by role since the R6 consolidation: `handlers/` (per-aggregate HTTP handlers), `json/` (pure parsers + shared accessors), `support/` (shared HTTP mapping), `pages/` (reserved for the UI slice).
 - Domain persistence lives in per-aggregate repositories under `src/<aggregate>/`, each its own CMake library (`collection_lib`, ...). All SQL stays inside repositories; errors cross the boundary as `std::expected` with a per-repository error enum.
 
 No mock/interface ceremony: handlers are tested against the real disposable test database via the integration suite.
