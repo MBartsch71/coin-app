@@ -17,6 +17,7 @@ add_executable(e2e_tests
     e2e/e2e_purchases.cpp
     e2e/e2e_spot_prices.cpp
     e2e/e2e_valuations.cpp
+    e2e/e2e_pages.cpp
 )
 target_compile_definitions(e2e_tests PRIVATE
     COINAPP_BINARY="$<TARGET_FILE:coin_app>"

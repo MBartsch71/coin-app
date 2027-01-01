@@ -46,6 +46,11 @@ add_library(web_lib STATIC
     src/web/json/spot_json.cpp 
     src/web/handlers/valuation_handlers.cpp
     src/web/api_routes.cpp
+    src/web/pages/collection_page.cpp
+    src/web/pages/page_routes.cpp
+)
+target_compile_definitions(web_lib PRIVATE 
+    COINAPP_TEMPLATE_DIR="${CMAKE_SOURCE_DIR}/src/ui/templates"
 )
 
 target_include_directories(collection_lib PUBLIC src)

@@ -1,6 +1,7 @@
 #include <crow.h>
 #include "config/app_config.hpp"
 #include "web/api_routes.hpp"
+#include "web/pages/page_routes.hpp"
 
 int main() {
     // configure
@@ -27,6 +28,9 @@ int main() {
 
     // build the API
     web::register_api_routes(app, repositories);
+
+    // build the UI
+    web::register_pages(app, repositories);
 
     // serve
     app.port(config.web_port).multithreaded().run();

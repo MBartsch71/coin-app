@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Numbering: 0001–0002 are native to this rewrite; 0003–0011 are ported from the
+Numbering: 0001–0002 native; 0003–0011 ported from legacy; 0012+ accumulate natively (API encoding, money strings, template plumbing). 0003–0011 was
 legacy coin-app project (each carries a "Ported from legacy ADR-XXX" note).
 
 The **full legacy ADR history (0001–0013)** remains in
