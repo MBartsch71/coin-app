@@ -45,6 +45,7 @@ add_library(web_lib STATIC
     src/web/handlers/spot_handlers.cpp 
     src/web/json/spot_json.cpp 
     src/web/handlers/valuation_handlers.cpp
+    src/web/api_routes.cpp
 )
 
 target_include_directories(collection_lib PUBLIC src)
