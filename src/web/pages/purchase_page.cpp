@@ -9,6 +9,7 @@ auto purchases_page(const purchases::PurchaseRepository &purchases) -> crow::res
     }
 
     crow::mustache::context data;
+    data["page_title"] = "Purchases";
     data["purchases"] = crow::json::wvalue::list();
     for (std::size_t i = 0; i < result->size(); ++i) {
         const auto &invoice = result->at(i);

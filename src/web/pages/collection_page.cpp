@@ -9,6 +9,7 @@ auto collections_page(const collections::CollectionRepository &collections) -> c
     }
 
     crow::mustache::context data;
+    data["page_title"] = "Collections";
     data["collections"] = crow::json::wvalue::list();
     for (std::size_t i = 0; i < result->size(); ++i) {
         data["collections"][i]["name"] = result->at(i).name;

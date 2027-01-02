@@ -9,6 +9,7 @@ auto coins_page(const coins::CoinRepository &coins) -> crow::response {
     }
 
     crow::mustache::context data;
+    data["page_title"] = "Coins";
     data["coins"] = crow::json::wvalue::list();
     for (std::size_t i = 0; i < result->size(); ++i) {
         const auto &coin = result->at(i);
