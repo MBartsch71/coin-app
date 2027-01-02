@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>coin-app - Coins</title>
+</head>
+
+<body>
+    <h1>Coins</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Collection</th>
+                <th>Year</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#coins}}
+            <tr>
+                <td>{{title}}</td>
+                <td>{{collection}}</td>
+                <td>{{year}}</td>
+                <td>{{grade}}</td>
+            </tr>
+            {{/coins}}
+        </tbody>
+    </table>
+</body>
+
+</html>

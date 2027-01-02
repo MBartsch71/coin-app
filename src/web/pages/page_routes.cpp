@@ -1,4 +1,5 @@
 #include "web/pages/page_routes.hpp"
+#include "web/pages/coin_page.hpp"
 #include "web/pages/collection_page.hpp"
 
 // CMAKE supplies the absolute path (source dir).
@@ -17,5 +18,7 @@ void register_pages(crow::SimpleApp &app, const Repositories &repos) {
     crow::mustache::set_global_base(template_base);
 
     CROW_ROUTE(app, "/collections")([&repos]() { return collections_page(repos.collections); });
+
+    CROW_ROUTE(app, "/coins")([&repos]() { return coins_page(repos.coins); });
 }
 } // namespace web
