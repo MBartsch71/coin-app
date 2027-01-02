@@ -29,11 +29,14 @@ src/
   spot_prices/    metal spot samples aggregate (spot_price_lib)
   valuations/     melt valuation + snapshots (valuation_lib)
   web/
-    handlers/     HTTP handlers, one file family per aggregate
+    handlers/     JSON API handlers, one file family per aggregate
     json/         pure parsers + shared JSON accessors
     support/      shared HTTP mapping (error_mapping.hpp)
+    pages/        HTML page handlers (Mustache renderers)
+    api_routes.cpp  one verb: register the JSON API (R7)
+  ui/templates/   Mustache templates (absolute dir via CMake, ADR-0014)
   database/migrations/   numbered SQL migrations — schema source of truth
-  main.cpp        composition root
+  main.cpp        composition root: configure / assemble / build / serve
 tests/
   unit/           pure parser/domain tests (no DB)
   integration/    repository tests vs. test DB
@@ -110,6 +113,13 @@ never from a test cycle.)
 - `GET  /api/valuations/collections/{id}`         — melt computation, live
 - `POST /api/valuations/snapshots`                — compute + persist all collections
 - `GET  /api/valuations/history/collections/{id}` — snapshot timeline
+
+## Pages (HTML, current surface)
+
+- `GET  /collections`   — collections overview
+- `GET  /coins`         — coins with resolved catalog title + collection
+
+Server-side Mustache (ADR-0014); templates in `src/ui/templates/`.
 
 See `docs/requirements.md` for the domain roadmap.
 
