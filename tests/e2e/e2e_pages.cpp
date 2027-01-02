@@ -42,3 +42,25 @@ TEST_CASE("E2E: the coins page lists coins with catalog title and collection", "
     CHECK(page.text.find("TEST_Maple Leaf 1oz") != std::string::npos);
     CHECK(page.text.find("TEST_Bullion") != std::string::npos);
 }
+
+TEST_CASE("E2E. the purchase page lists invoices with rollup", "[e2e]") {
+    auto ctx = e2e::make_context();
+    test_db::DomainCleanup housekeeping{ctx.db};
+
+    e2e::AppProcess app;
+    REQUIRE(ctx.wait_until_ready());
+
+    ctx.db.exec("INSERT INTO purchases (dealer, purchase_date, total_price, currency) "
+                "VALUES ('TEST_CoinShop', '2024-03-15', 94.00, 'EUR');"
+                "INSERT INTO purchase_items (purchase_id, title_override, quantity, unit_price, "
+                "line_total) "
+                "SELECT id, 'TEST_Krügerrand', 1, 94.00, 94.00 "
+                "FROM purchases WHERE dealer = 'TEST_CoinShop'");
+
+    auto page = cpr::Get(cpr::Url{ctx.base_url + "/purchases"});
+    REQUIRE(page.status_code == 200);
+    CHECK(page.header["Content-Type"].find("text/html") != std::string::npos);
+    CHECK(page.text.find("<title>coin-app - Purchases</title>") != std::string::npos);
+    CHECK(page.text.find("TEST_CoinShop") != std::string::npos);
+    CHECK(page.text.find("94.00") != std::string::npos);
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>coin-app - Purchases</title>
+</head>
+
+<body>
+    <h1>Purchases</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Dealer</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#purchases}}
+            <tr>
+                <td>{{dealer}}</td>
+                <td>{{date}}</td>
+                <td>{{item_count}}</td>
+                <td>{{computed_total}} {{currency}}</td>
+            </tr>
+            {{/purchases}}
+        </tbody>
+    </table>
+</body>
+
+</html>
