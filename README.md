@@ -118,6 +118,7 @@ never from a test cycle.)
 
 - `GET  /collections`   — collections overview
 - `GET  /coins`         — coins with resolved catalog title + collection
+- `GET  /purchases`     — invoices with rollup totals
 
 Server-side Mustache (ADR-0014); templates in `src/ui/templates/`.
 
